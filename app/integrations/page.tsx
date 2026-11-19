@@ -7,7 +7,7 @@ import HeroVisual from "@/components/HeroVisual";
 import { Fuel, Landmark, ReceiptText, Satellite, SquareParking } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Integrations | FleetArabia",
+  title: "Salik, Traffic Fines & Fuel Data Integrations | FleetArabia",
   description:
     "Bring Salik tolls, traffic fines, parking charges and fuel-card statements into FleetArabia and match them to the right vehicle and contract.",
   alternates: { canonical: "/integrations" },

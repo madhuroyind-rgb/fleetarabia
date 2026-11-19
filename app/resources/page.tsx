@@ -4,7 +4,7 @@ import { breadcrumbJsonLd, pageOpenGraph } from "@/lib/seo";
 import EnterprisePage from "@/components/EnterprisePage";
 
 export const metadata: Metadata = {
-  title: "Resources | FleetArabia",
+  title: "Fleet Management Guides & Checklists | FleetArabia",
   description:
     "Implementation guides and industry insights for rental, leasing, transportation and fleet organizations — two guides live now, more in progress.",
   alternates: { canonical: "/resources" },

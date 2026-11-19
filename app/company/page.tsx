@@ -6,7 +6,7 @@ import { Building2, Car, Layers, MapPin } from "lucide-react";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "Company | FleetArabia",
+  title: "About FleetArabia | Fleet ERP Company in Dubai & Patna",
   description:
     "FleetArabia is a technology company building a cloud ERP for vehicle rental, leasing, transport and workshop businesses in the UAE.",
   alternates: { canonical: "/company" },

@@ -5,7 +5,7 @@ import EnterprisePage from "@/components/EnterprisePage";
 import { Briefcase, Building2, Bus, Car, CarTaxiFront, KeyRound, Landmark, Wrench } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Industries | FleetArabia",
+  title: "Rental, Leasing & Transport Industries We Serve | FleetArabia",
   description:
     "Industry-specific software for rental, leasing, chauffeur, bus and school transport, corporate fleets, workshops and government fleets.",
   alternates: { canonical: "/industries" },

@@ -6,7 +6,7 @@ import { Clock, Presentation, Send } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact Us | FleetArabia",
+  title: "Contact FleetArabia | Book a Fleet ERP Demo",
   description:
     "Questions about rental, leasing, transport, workshop or billing? Tell us what you're working on and we'll help you find the right starting point.",
   alternates: { canonical: "/contact" },

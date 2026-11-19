@@ -40,19 +40,21 @@ const organizationJsonLd = {
     "FleetArabia is a cloud ERP platform built for mobility businesses, connecting rental, leasing, fleet, transport, workshop and business operations in one system.",
   email: "info@fleetarabia.com",
   sameAs: [LINKEDIN_URL],
+  // Dubai first: the UAE office is the primary market. addressRegion is the emirate
+  // ("Free Zone" is not a region). Street and free-zone name to be added when confirmed.
   address: [
+    {
+      "@type": "PostalAddress",
+      addressLocality: "Dubai",
+      addressRegion: "Dubai",
+      addressCountry: "AE",
+    },
     {
       "@type": "PostalAddress",
       addressLocality: "Patna",
       addressRegion: "Bihar",
       postalCode: "800002",
       addressCountry: "IN",
-    },
-    {
-      "@type": "PostalAddress",
-      addressLocality: "Dubai",
-      addressRegion: "Free Zone",
-      addressCountry: "AE",
     },
   ],
   contactPoint: [

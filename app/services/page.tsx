@@ -6,7 +6,7 @@ import { CalendarCheck, Compass, Database, Globe, GraduationCap, LifeBuoy, Link2
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "Services | FleetArabia",
+  title: "Fleet ERP Implementation & Support Services | FleetArabia",
   description:
     "End-to-end professional services — ERP implementation, integration, website and app development, training and managed support for mobility businesses.",
   alternates: { canonical: "/services" },

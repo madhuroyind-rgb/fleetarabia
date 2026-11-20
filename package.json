@@ -18,7 +18,7 @@
     "framer-motion": "^12.42.2",
     "geist": "^1.7.2",
     "lucide-react": "^1.47.0",
-    "next": "^16.3.5",
+    "next": "^16.4.6",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "resend": "^6.17.2"
@@ -30,7 +30,7 @@
     "@types/react-dom": "^19",
     "autoprefixer": "^10.5.0",
     "eslint": "^9",
-    "eslint-config-next": "^16.3.5",
+    "eslint-config-next": "^16.4.6",
     "postcss": "^8.5.15",
     "tailwindcss": "^4.3.0",
     "typescript": "^5"

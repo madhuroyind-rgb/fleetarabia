@@ -5,10 +5,8 @@ import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
 import {
   CarFront,
   CalendarDays,
-  ClipboardList,
   FileSignature,
   FileText,
-  GraduationCap,
   IdCard,
   Inbox,
   LayoutGrid,
@@ -121,19 +119,8 @@ export default function ChauffeurTransportPage() {
             ],
           },
           {
-            eyebrow: "School Transport",
-            title: "School runs planned around the school year",
-            text: "School transport has its own records: the students, the school terms and holidays, and the route schedules that trips are generated from.",
-            variant: "dark",
-            items: [
-              { icon: GraduationCap, title: "Students", text: "Each student with their pickup and drop-off points." },
-              { icon: CalendarDays, title: "Terms and holidays", text: "School terms and holidays, so trips are not generated on days off." },
-              { icon: Route, title: "Route schedules", text: "Route schedules with pickup times, from the route master." },
-              { icon: ClipboardList, title: "Generated trips", text: "Generate the trips from the schedules, with a vehicle clash check." },
-            ],
-          },
-          {
             eyebrow: "Related",
+            variant: "dark",
             title: "Where transport connects",
             text: "Transport shares its vehicles, drivers and finance with the rest of FleetArabia.",
             items: [
@@ -146,13 +133,10 @@ export default function ChauffeurTransportPage() {
             eyebrow: "FAQ",
             title: "Chauffeur and limousine: common questions",
             text: "Short answers about what the Transport module does.",
-            variant: "dark",
             columns: 2,
             items: [
               { title: "Is it suitable for a limousine company?", text: "Yes. Limousine and chauffeur jobs are quoted, booked, dispatched to a driver and billed in the same Transport module." },
               { title: "Can we run a monthly contract with a driver?", text: "Yes. A contract can be billed by the month or as a fixed amount, with its trips recorded under it." },
-              { title: "Can a quotation become a contract?", text: "Yes. A quotation can be converted into a single trip or into a contract for repeated work." },
-              { title: "How are school runs scheduled around terms and holidays?", text: "Trips are generated from route schedules, skipping the holidays set for the school term." },
               { title: "How do drivers see their trips?", text: "In the Android app, where they also move each trip to its next step." },
               { title: "Which billing bases are supported?", text: "Per trip, hour, day, kilometer or passenger, or a monthly or fixed amount." },
             ],

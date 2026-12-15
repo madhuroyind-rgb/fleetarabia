@@ -20,7 +20,7 @@ import {
 
 // Claims are limited to docs/seo/product-fact-validation.md (class A) and
 // final-page-implementation-spec.md §2.7. NOT claimed: card payments, payment links or a payment
-// gateway (not configured), e-invoicing, multi-currency, IFRS, automatic revenue recognition,
+// gateway (not configured), sending e-invoices (see finance-accounting), multi-currency, IFRS, automatic revenue recognition,
 // sync to another ERP, or the ledger as the customer's book of record (G5).
 const PATH = "/solutions/billing-finance";
 const TITLE = "Rental & Lease Billing and Finance Software | FleetArabia";
@@ -40,7 +40,7 @@ export default function BillingFinancePage() {
       <JsonLd data={webPageJsonLd(PATH, TITLE, DESCRIPTION)} />
       <JsonLd data={breadcrumbJsonLd(PATH)} />
       <EnterprisePage
-        eyebrow="Billing & Finance"
+        eyebrow="Billing & Invoicing"
         title="Billing and finance in the same system"
         highlight="as your fleet"
         description="Invoices are raised from the rental agreement, the lease, the toll import, the transport contract or the workshop job, with UAE VAT on every line. Credit notes, customer statements, the ledger and the VAT return live in the same cloud ERP."
@@ -100,8 +100,8 @@ export default function BillingFinancePage() {
             variant: "dark",
             columns: 2,
             items: [
-              { icon: BookOpen, title: "Chart of accounts and journals", text: "Accounts, journals and the trial balance." },
-              { icon: Landmark, title: "Month-end", text: "Month-end steps run in the same system as billing." },
+              { icon: BookOpen, title: "Chart of accounts and journals", text: "Accounts, journals and the trial balance.", href: "/solutions/finance-accounting", linkLabel: "Finance & Accounting →" },
+              { icon: Landmark, title: "Month-end", text: "Month-end steps run in the same system as billing.", href: "/solutions/finance-accounting#general-ledger", linkLabel: "Closing the Month →" },
             ],
           },
           {
@@ -110,7 +110,7 @@ export default function BillingFinancePage() {
             text: "Purchasing and supplier bills sit in the same system as the fleet they are for.",
             columns: 2,
             items: [
-              { icon: Building2, title: "Supplier invoices", text: "Record supplier invoices, match them to what was ordered and received, and record the payments." },
+              { icon: Building2, title: "Supplier invoices", text: "Record supplier invoices, match them to what was ordered and received, and record the payments.", href: "/solutions/procurement-inventory", linkLabel: "Procurement & Inventory →" },
               { icon: Wrench, title: "Workshop invoices", text: "Workshop jobs are invoiced from their recorded parts and labor.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
             ],
           },
@@ -121,7 +121,7 @@ export default function BillingFinancePage() {
             variant: "dark",
             columns: 2,
             items: [
-              { icon: FileText, title: "Invoices and statements", text: "Customers see and download their invoices and statements." },
+              { icon: FileText, title: "Invoices and statements", text: "Customers see and download their invoices and statements.", href: "/solutions/portals-mobile-apps", linkLabel: "Customer Portal →" },
               { icon: Layers, title: "The cloud ERP", text: "Billing, contracts and operations in one system.", href: "/platform", linkLabel: "Cloud ERP →" },
             ],
           },

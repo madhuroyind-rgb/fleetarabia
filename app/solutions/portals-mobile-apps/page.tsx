@@ -1,0 +1,155 @@
+import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import EnterprisePage from "@/components/EnterprisePage";
+import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
+import {
+  CalendarCheck,
+  CalendarSearch,
+  CarFront,
+  CheckCheck,
+  ClipboardCheck,
+  CloudUpload,
+  FileText,
+  Fingerprint,
+  Globe,
+  Headset,
+  Images,
+  KeyRound,
+  Laptop,
+  Lock,
+  MailCheck,
+  MonitorSmartphone,
+  ReceiptText,
+  Route,
+  Smartphone,
+  Tags,
+  Users,
+  Wrench,
+} from "lucide-react";
+
+// Claims checked in the ERP code and on the live sites on 2026-12-16
+// (docs/seo/product-fact-validation.md section I).
+// APPLE: the app project can be built for iPhone, but no iPhone build exists and nothing is
+// published. Do not write that an iPhone app is available until one is.
+// BOOKING: no card payment online; the customer pays at pick-up.
+const PATH = "/solutions/portals-mobile-apps";
+const TITLE = "B2B Portal, Online Booking & Mobile App | FleetArabia";
+const DESCRIPTION =
+  "A customer portal for business accounts, an online booking site for car rental, and an Android app for drivers and field staff, all connected to one cloud ERP.";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  openGraph: pageOpenGraph(PATH),
+};
+
+export default function PortalsMobileAppsPage() {
+  return (
+    <>
+      <JsonLd data={webPageJsonLd(PATH, TITLE, DESCRIPTION)} />
+      <JsonLd data={breadcrumbJsonLd(PATH)} />
+      <EnterprisePage
+        eyebrow="Portals & Mobile Apps"
+        title="Your customers, drivers and staff,"
+        highlight="connected to the same ERP"
+        description="Business customers use a portal, private customers book online, and drivers and field staff use an app. All of them read and write the same records as your office, so nothing is copied from one system to another."
+        secondaryCta={{ label: "See All Modules", href: "/solutions" }}
+        proofPoints={["B2B Customer Portal", "B2C Online Booking", "Android App"]}
+        visual={{
+          kind: "split",
+          caption: "Two doors into one ERP",
+          options: [
+            { title: "Customers", icon: Globe, points: ["Business portal (B2B)", "Online booking (B2C)", "Invoices and contracts", "Requests and tickets"] },
+            { title: "Your people", icon: Smartphone, points: ["Inspections", "Trips", "Workshop jobs", "Approvals"] },
+          ],
+          footer: "FleetArabia Cloud ERP",
+        }}
+        sections={[
+          {
+            id: "customer-portal",
+            eyebrow: "B2B Customer Portal",
+            title: "Business customers help themselves",
+            text: "A company with twenty leased cars asks for the same papers every month. In the portal they find them without calling you.",
+            items: [
+              { icon: ReceiptText, title: "Invoices and statements", text: "Download invoices, receipts and the statement of account as PDF, or export the list." },
+              { icon: KeyRound, title: "Contracts and vehicles", text: "See the contracts, their dates and the vehicles on them." },
+              { icon: Headset, title: "Requests and tickets", text: "Send a request with a file attached, follow the answer and reply in the same place." },
+              { icon: Users, title: "Several users per company", text: "One company can have more than one user, for example one for accounts and one for the fleet." },
+              { icon: FileText, title: "Fines and charges", text: "See the traffic fines, parking and other charges on their own contracts." },
+              { icon: Lock, title: "Sign-in by code", text: "A one-time code goes to the registered email address. There is no password to forget or share." },
+            ],
+          },
+          {
+            id: "online-booking",
+            eyebrow: "B2C Online Booking",
+            title: "Private customers book a car online",
+            text: "The booking site is connected to the ERP. You decide which cars are shown, at which price and in which branch.",
+            variant: "dark",
+            items: [
+              { icon: CalendarSearch, title: "Search by date and place", text: "The customer chooses the emirate, the dates and a car class, for a daily or a monthly rental." },
+              { icon: Tags, title: "The full price first", text: "Rate, extras, deposit and 5% VAT are shown before the customer sends the request." },
+              { icon: CalendarCheck, title: "Request becomes a reservation", text: "Your team confirms the request, and it becomes a normal reservation at the counter. Nobody types it again." },
+              { icon: Images, title: "You manage the cars", text: "Staff publish the car classes with photos, web prices and extras from inside the ERP." },
+              { icon: MailCheck, title: "My bookings", text: "The customer signs in with a code sent by email, sees the booking and can cancel it before pick-up." },
+              { icon: CarFront, title: "Pay at pick-up", text: "The customer pays at the counter. Paying on the site is not offered today." },
+            ],
+          },
+          {
+            id: "mobile-app",
+            eyebrow: "Mobile App",
+            title: "An Android app for the people on the road",
+            text: "The office works in a browser. Drivers, technicians and supervisors need something that fits in a pocket.",
+            items: [
+              { icon: ClipboardCheck, title: "Vehicle inspections", text: "Handover and return with photos, fuel level, damage marks and the customer's signature.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection →" },
+              { icon: Route, title: "Trips for drivers", text: "The driver sees the trips and school runs of the day and records each step.", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Transport →" },
+              { icon: Wrench, title: "Workshop jobs", text: "Receive a vehicle, follow the job card, and record quality check and release.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
+              { icon: CheckCheck, title: "Approvals", text: "Managers approve, reject or send back a request, with the papers in front of them." },
+              { icon: CloudUpload, title: "Weak signal", text: "Work that cannot be sent waits in an outbox on the phone and goes when the connection is back." },
+              { icon: Fingerprint, title: "Fingerprint sign-in", text: "After the first sign-in with a password, a fingerprint opens the app." },
+            ],
+          },
+          {
+            id: "android-apple",
+            eyebrow: "Android and Apple",
+            title: "Which phone can do what",
+            text: "So that you can plan the phones before you buy them.",
+            variant: "dark",
+            columns: 2,
+            items: [
+              { icon: Smartphone, title: "Android phones and tablets", text: "The FleetArabia app is available for Android today, with inspections, trips, workshop jobs and approvals." },
+              { icon: MonitorSmartphone, title: "iPhone and iPad", text: "An Apple version of the app is not available yet. The customer portal, online booking and employee self-service work in the phone's browser." },
+            ],
+          },
+          {
+            id: "connection",
+            eyebrow: "How It Is Connected",
+            title: "One set of records behind every screen",
+            text: "The portal, the booking site and the app are not separate systems with an overnight copy.",
+            items: [
+              { icon: Laptop, title: "Same data as the office", text: "An invoice posted in the ERP is the one the customer opens in the portal." },
+              { icon: Lock, title: "Separate sign-ins", text: "Customers, booking guests and staff each have their own way in. A customer sees only their own account." },
+              { icon: Globe, title: "Link from your website", text: "Put a button on your own website that opens the booking page or the customer portal." },
+              { icon: CloudUpload, title: "REST APIs", text: "FleetArabia runs on REST APIs, so other connections can be planned as a project.", href: "/integrations", linkLabel: "Integrations →" },
+            ],
+          },
+          {
+            eyebrow: "FAQ",
+            title: "Portals and apps: common questions",
+            text: "Short answers before you plan the rollout.",
+            variant: "dark",
+            columns: 2,
+            items: [
+              { title: "What is the difference between B2B and B2C here?", text: "The B2B portal is for companies that already have an account with you. The B2C site is for private customers who book a car themselves." },
+              { title: "Is there an iPhone app?", text: "Not yet. iPhone users work in the browser. Tell us if your team uses iPhones, so we can plan for it." },
+              { title: "Can customers pay online?", text: "Not today. The booking is paid at pick-up, and invoices are paid in the usual way and then recorded." },
+              { title: "Do we need all three?", text: "No. You can start with the app for inspections, and open the portal later." },
+            ],
+          },
+        ]}
+        finalCtaTitle="See it from your customer's side"
+        finalCtaText="Book a demo and we'll show you the same contract in the office, in the portal and in the app."
+      />
+    </>
+  );
+}

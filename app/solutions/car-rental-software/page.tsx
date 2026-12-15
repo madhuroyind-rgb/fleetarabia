@@ -111,7 +111,7 @@ export default function CarRentalSoftwarePage() {
             columns: 2,
             items: [
               { icon: ReceiptText, title: "Bulk and summary invoices", text: "Generate rental invoices in bulk, or a summary invoice for a corporate customer." },
-              { icon: FileText, title: "Credit notes and statements", text: "Issue credit notes and give customers statements of their account.", href: "/solutions/billing-finance", linkLabel: "Billing & Finance →" },
+              { icon: FileText, title: "Credit notes and statements", text: "Issue credit notes and give customers statements of their account.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
             ],
           },
           {

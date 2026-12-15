@@ -122,7 +122,7 @@ function Body({ spec }: { spec: HeroVisualSpec }) {
 
     case "groups":
       return (
-        <div className="grid grid-cols-3 gap-4">
+        <div className={`grid gap-x-4 gap-y-6 ${spec.groups.length === 4 ? "grid-cols-2" : "grid-cols-3"}`}>
           {spec.groups.map((group) => (
             <div key={group.title}>
               <p className="border-b border-white/15 pb-2 text-sm font-bold text-white">{group.title}</p>

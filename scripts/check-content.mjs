@@ -15,9 +15,10 @@ const textOf = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/styl
 const emojiPages = PAGES.filter((p) => /\p{Extended_Pictographic}/u.test(textOf(html[p]).replace(/©/g, "")));
 log("no emoji icons in the visible text of any page", emojiPages.length === 0, emojiPages.join(", "));
 
-// 2. module icons: the same 12 icons on the homepage cards and the Solutions cards, no letter-code tiles left
+// 2. module icons: the same 16 icons on the homepage cards and the Solutions cards, no letter-code tiles left
 // (GPS is not a module: only the tracking-server connection is verified, see docs/seo/product-fact-validation.md)
-const ICONS = ["car", "key-round", "car-taxi-front", "bus", "wrench", "chart-column", "shield-alert", "receipt-text", "plug", "id-card", "fuel", "users"];
+const ICONS = ["car", "key-round", "car-taxi-front", "bus", "wrench", "chart-column", "shield-alert", "receipt-text", "landmark", "building-2", "id-card", "fuel", "users",
+  "package", "briefcase-business", "user-check"];
 for (const p of ["/", "/solutions"]) {
   const missing = ICONS.filter((i) => !new RegExp(`lucide-${i}[" ]`).test(html[p]));
   log(`${p}: all ${ICONS.length} module icons rendered`, missing.length === 0, missing.join(", "));
@@ -30,7 +31,7 @@ for (const [p, n] of [["/platform", 8], ["/industries", 8], ["/services", 10]]) 
 }
 // One client is named on the homepage with the owner's approval (DRIV NXT, being set up,
 // 2026-12-16). Nothing may imply more clients than that, or that anyone is live yet.
-const implied = [/trusted/i, /our customers/i, /organizations choose/i, /industry experts/i, /proven operational/i];
+const implied = [/trusted/i, /\bour customers/i, /organizations choose/i, /industry experts/i, /proven operational/i];
 const impliedHits = [];
 for (const p of PAGES) for (const re of implied) if (re.test(textOf(html[p]))) impliedHits.push(`${p}: ${re}`);
 log("no wording that implies existing customers", impliedHits.length === 0, impliedHits.join("; "));
@@ -86,7 +87,9 @@ const GUARDRAILS = {
     /pulling toll/i, /(direct|live) (Salik|police)/i, /government (platforms?|services|systems)/i],
   "payments": [/payment gateways?/i, /online payments?/i, /card payments?/i, /charge customer cards/i, /payment rails/i,
     /digital wallets?/i, /\bMada\b/, /\bKNET\b/, /\bNAPS\b/],
-  "e-invoicing": [/\be-?invoic/i, /FTA[- ]approved/i, /\bPeppol\b/i, /\bZATCA\b/i, /\bFatoora\b/i],
+  // The ERP builds and checks the e-invoice; nothing sends it (fact document, section I).
+  "e-invoicing": [/FTA[- ]approved/i, /\bPeppol\b/i, /\bZATCA\b/i, /\bFatoora\b/i, /e-?invoic\w*[- ](compliant|ready|approved|accredited)/i,
+    /(sends?|submits?|transmits?|reports?) (the |your |an )?(e-?invoices?|invoices? to the FTA)\b(?! today)/i, /(we are|FleetArabia is) an? accredited/i],
   "geography": [/Middle East/i, /\bGCC\b/, /\bKSA\b/, /\bSaudi/i, /\bKuwait/i, /\bBahrain/i, /\bQatar/i, /\bOman\b/i,
     /multi-country/i, /across the region/i, /\bGulf\b/i],
   "transport": [/limousine/i, /\blimo\b/i, /staff transport/i, /employee transport/i, /executive transport/i, /airport transfer/i,
@@ -95,7 +98,7 @@ const GUARDRAILS = {
     /ERP-(ready|connected)/i, /seamless ERP integration/i, /pre-built connectors?/i, /low-code/i, /event-driven/i, /real-time (data )?sync/i,
     /integration (layer|hub)/i, /(sits|layer) (on top of|between) (your|other)/i, /connects? (FleetArabia |us )?(to|with) (another|other|your existing|third-party) ERP/i,
     /\bERP integration\b(?! checklist)/i],
-  "readiness / social proof": [/in use (at|by)/i, /trusted by/i, /our customers/i, /\bproven\b/i, /deployed at/i,
+  "readiness / social proof": [/in use (at|by)/i, /trusted by/i, /\bour customers/i, /\bproven\b/i, /deployed at/i,
     /used by (leading|many|top|\d)/i, /\d+\+? (customers|clients|companies|vehicles managed)/i, /reduce(s)? (operational )?costs by/i],
   "on-premises (not approved)": [/on-?premise/i, /your own servers/i, /own data cent(er|re)/i, /private cloud/i],
   "external workshop (not confirmed)": [/external customers?/i, /customers'? vehicles/i, /walk-in/i, /service cent(er|re)s/i],
@@ -112,8 +115,9 @@ const GUARDRAILS = {
   // workshop: G4 (external customers) above; O-6 group companies and O-8 approval link still open
   "workshop (not confirmed)": [/group compan/i, /approv\w* (by|via|through) (a )?link/i, /customers? approv\w* (the |an )?estimate/i,
     /warrant(y|ies)/i, /\brecalls?\b/i, /\bOBD\b/, /diagnostic/i],
-  // O-7: in the ERP code but not validated for marketing; HR backend incomplete (PFV-F)
-  "unvalidated modules": [/vehicle purchase/i, /\bdisposal\b/i, /car sales/i, /\bpayroll\b/i],
+  // Payroll and vehicle purchase were checked on 2026-12-16 (section I). Selling used vehicles was not:
+  // most of those screens are still placeholders.
+  "unvalidated modules": [/car sales/i, /used[- ](car|vehicle) sales?/i, /sell(ing)? used (cars|vehicles)/i],
   "transport (not verified)": [/passenger app/i, /parent app/i, /live trip/i, /flight tracking/i, /trip tracking/i, /student tracking/i],
   "leasing (not claimed)": [/IFRS/i, /residual value/i, /credit scor/i],
   "security certifications (none held)": [/\bISO[ -]?\d{4,5}/i, /\bSOC ?[12]\b/i, /\bPCI\b/, /certif(ied|ication)/i, /\bHIPAA\b/, /GDPR[- ]compliant/i],
@@ -123,7 +127,6 @@ const EXEMPT = {
   "generic (outside guides)": (p) => p.startsWith("/resources") || p === "/privacy" || p === "/terms",
   // These two guides explain UAE rules and name the authorities. They claim no connection to them.
   "government": (p) => p === "/resources/traffic-fines-on-rental-cars-uae",
-  "e-invoicing": (p) => p === "/resources/uae-vat-car-rental-lease-invoices",
   // the Terms disclaimer ("without warranties of any kind") is legal wording, not a workshop claim
   "workshop (not confirmed)": (p) => p === "/privacy" || p === "/terms",
 };
@@ -139,6 +142,11 @@ for (const [group, patterns] of Object.entries(GUARDRAILS)) {
   }
   log(`guardrail — no unsupported ${group} claims`, found.length === 0, found.join(" | "));
 }
+// the finance page must say that sending is missing, and the portal page that there is no iPhone app
+log("/solutions/finance-accounting says e-invoices are not sent yet",
+  /not connected to an Accredited Service Provider today/i.test(scanOf("/solutions/finance-accounting")));
+log("/solutions/portals-mobile-apps says the Apple app is not available yet",
+  /Apple version of the app is not available yet/i.test(scanOf("/solutions/portals-mobile-apps")));
 // the social image is a PNG, so check the words drawn into it at the source
 {
   const { readFileSync } = await import("node:fs");

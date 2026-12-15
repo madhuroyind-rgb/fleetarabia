@@ -20,7 +20,7 @@ const ecosystem: ({ id?: string; title: string; text: string } & Linked)[] = [
   {
     title: "Finance Built In",
     href: "/solutions/billing-finance",
-    linkLabel: "Billing & Finance →",
+    linkLabel: "Billing & Invoicing →",
     text: "Contracts, invoices, receipts and VAT are recorded in the same system as your operations.",
   },
   {

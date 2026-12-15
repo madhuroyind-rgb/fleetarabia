@@ -11,15 +11,26 @@ type FooterLink = {
 
 const columns: { title: string; items: FooterLink[] }[] = [
   {
-    title: "Solutions",
+    title: "Operations",
     items: [
       { label: "Car Rental Software", href: "/solutions/car-rental-software" },
       { label: "Fleet Leasing", href: "/solutions/fleet-leasing" },
+      { label: "Chauffeur & Transport", href: "/solutions/chauffeur-transport" },
       { label: "Fleet Management", href: "/solutions/fleet-management" },
       { label: "Vehicle Inspection", href: "/solutions/vehicle-inspection" },
       { label: "Workshop Management", href: "/solutions/workshop-management" },
-      { label: "Billing & Finance", href: "/solutions/billing-finance" },
-      { label: "Chauffeur & Transport", href: "/solutions/chauffeur-transport" },
+      { label: "Portals & Mobile Apps", href: "/solutions/portals-mobile-apps" },
+    ],
+  },
+  {
+    title: "Back Office",
+    items: [
+      { label: "Finance & Accounting", href: "/solutions/finance-accounting" },
+      { label: "Billing & Invoicing", href: "/solutions/billing-finance" },
+      { label: "CRM & Sales", href: "/solutions/crm-sales" },
+      { label: "Procurement & Inventory", href: "/solutions/procurement-inventory" },
+      { label: "HR & Payroll", href: "/solutions/hr-payroll" },
+      { label: "Employee Self-Service", href: "/solutions/employee-self-service" },
       { label: "All Modules", href: "/solutions" },
     ],
   },
@@ -29,7 +40,6 @@ const columns: { title: string; items: FooterLink[] }[] = [
       { label: "Platform Overview", href: "/platform" },
       { label: "Deployment Options", href: "/deployment" },
       { label: "Business Intelligence & Analytics", href: "/solutions#business-intelligence-analytics" },
-      { label: "Reporting & Dashboards", href: "/platform" },
       { label: "Integrations", href: "/integrations" },
       { label: "Implementation Support", href: "/services" },
     ],
@@ -80,7 +90,7 @@ export default function Footer() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_10%_0%,rgba(34,211,238,0.14),transparent_32%),radial-gradient(circle_at_90%_20%,rgba(37,99,235,0.16),transparent_30%)]" />
 
       <div className="relative mx-auto max-w-7xl px-5 py-9 sm:px-6 lg:pb-7 lg:pt-10">
-        <div className="grid gap-8 lg:grid-cols-[1.25fr_2fr_0.85fr]">
+        <div className="grid gap-8 lg:grid-cols-[1fr_2.5fr_0.95fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-3">
               <Logo className="h-12 w-12 shrink-0" />
@@ -114,7 +124,7 @@ export default function Footer() {
 
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
             {columns.map((column) => (
               <FooterColumn
                 key={column.title}

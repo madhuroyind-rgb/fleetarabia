@@ -104,7 +104,7 @@ export default function WorkshopManagementPage() {
               { icon: ClipboardCheck, title: "Quality checkpoints", text: "Check the work against the workshop's quality checkpoints." },
               { icon: Gauge, title: "Road test", text: "Record the road test; a pass needs the tester's explicit confirmation." },
               { icon: KeyRound, title: "Release and handover", text: "Mark the vehicle ready and hand it over with evidence. Exceptions need an approval." },
-              { icon: ReceiptText, title: "Workshop invoice", text: "The visit is invoiced from the parts and labor recorded on the job.", href: "/solutions/billing-finance", linkLabel: "Billing & Finance →" },
+              { icon: ReceiptText, title: "Workshop invoice", text: "The visit is invoiced from the parts and labor recorded on the job.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
             ],
           },
           {
@@ -134,7 +134,7 @@ export default function WorkshopManagementPage() {
             text: "The workshop shares vehicles and finance with the rest of FleetArabia.",
             items: [
               { icon: Truck, title: "Fleet management", text: "The vehicle register and its history.", href: "/solutions/fleet-management", linkLabel: "Fleet Management →" },
-              { icon: ReceiptText, title: "Billing & Finance", text: "Workshop invoices and UAE VAT.", href: "/solutions/billing-finance", linkLabel: "Billing & Finance →" },
+              { icon: ReceiptText, title: "Billing & Invoicing", text: "Workshop invoices and UAE VAT.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
               { icon: Layers, title: "The cloud ERP", text: "Workshop, contracts and finance in one system.", href: "/platform", linkLabel: "Cloud ERP →" },
             ],
           },

@@ -104,7 +104,7 @@ export default function ChauffeurTransportPage() {
             columns: 2,
             items: [
               { icon: FileText, title: "Billing bases", text: "Per trip, hour, day, kilometer or passenger, or a monthly or fixed amount." },
-              { icon: ReceiptText, title: "Invoices and payments", text: "Preview and generate contract invoices, and record payments against them.", href: "/solutions/billing-finance", linkLabel: "Billing & Finance →" },
+              { icon: ReceiptText, title: "Invoices and payments", text: "Preview and generate contract invoices, and record payments against them.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
             ],
           },
           {
@@ -136,7 +136,7 @@ export default function ChauffeurTransportPage() {
             text: "Transport shares its vehicles, drivers and finance with the rest of FleetArabia.",
             items: [
               { icon: IdCard, title: "Drivers", text: "Driver records, documents and expiry dates.", href: "/solutions/fleet-management#drivers", linkLabel: "Fleet Management →" },
-              { icon: ReceiptText, title: "Billing & Finance", text: "Invoices, UAE VAT and statements.", href: "/solutions/billing-finance", linkLabel: "Billing & Finance →" },
+              { icon: ReceiptText, title: "Billing & Invoicing", text: "Invoices, UAE VAT and statements.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
               { icon: Layers, title: "The cloud ERP", text: "Transport, contracts and finance in one system.", href: "/platform", linkLabel: "Cloud ERP →" },
             ],
           },

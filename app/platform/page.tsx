@@ -6,22 +6,25 @@ import { SITE_URL } from "@/lib/site";
 import EnterprisePage from "@/components/EnterprisePage";
 import {
   BookOpen,
+  BriefcaseBusiness,
   Building2,
   Bus,
   CarFront,
   ChartColumn,
   ClipboardCheck,
   Cloud,
+  Globe,
   Handshake,
   KeyRound,
   Layers,
   Lock,
-  Percent,
+  Package,
   Plug,
   ReceiptText,
   ShieldCheck,
   Smartphone,
   Truck,
+  UserCheck,
   Workflow,
   Wrench,
 } from "lucide-react";
@@ -29,7 +32,7 @@ import {
 // The Cloud ERP hub (docs/seo/final-page-implementation-spec.md §2.1). FleetArabia IS the ERP:
 // its own ledger, VAT, payables and procurement (docs/seo/product-fact-validation.md, class A).
 // NOT claimed: connecting to another ERP, HR/payroll as a module, on-premises, iOS, certifications,
-// AI, live tracking, card payments, e-invoicing, or any country but the UAE.
+// AI, live tracking, card payments, SENDING e-invoices (they are only prepared), or any country but the UAE.
 const PATH = "/platform";
 const TITLE = "Cloud ERP for Rental, Leasing & Fleet Businesses | FleetArabia";
 const DESCRIPTION =
@@ -87,15 +90,15 @@ export default function PlatformPage() {
           layers: [
             { tag: "Layer 01", label: "People", detail: "Web browser for the office, Android app for the field, portal for customers", icon: Smartphone },
             { tag: "Layer 02", label: "Operations", detail: "Rental, leasing, fleet, inspection, workshop and transport", icon: Workflow },
-            { tag: "Layer 03", label: "Finance", detail: "Billing, UAE VAT, ledger, payables and procurement", icon: BookOpen },
+            { tag: "Layer 03", label: "Back office", detail: "Ledger, VAT, purchasing, HR and payroll", icon: BookOpen },
             { tag: "Layer 04", label: "Control", detail: "Companies, branches, roles, approvals and audit trail", icon: ShieldCheck },
           ],
           footer: "Everything runs on the same data model",
         }}
         sections={[
           {
-            eyebrow: "What the ERP Covers",
-            title: "Seven solution areas, one set of records",
+            eyebrow: "Operations",
+            title: "The daily operation, on one set of records",
             text: "Each area has its own screens and its own page. They share vehicles, customers, contracts and finance, so a change made in one place does not have to be typed again in another.",
             items: [
               { icon: CarFront, title: "Car rental", text: "The car rental ERP: reservations, rental agreements, handover and return inspections, Salik and fine charges, invoices.", href: "/solutions/car-rental-software", linkLabel: "Car Rental Software →" },
@@ -103,21 +106,23 @@ export default function PlatformPage() {
               { icon: Truck, title: "Fleet management", text: "The vehicle and driver register, transfers between branches, fuel-card statements and accident cases.", href: "/solutions/fleet-management", linkLabel: "Fleet Management →" },
               { icon: ClipboardCheck, title: "Vehicle inspection", text: "Handover and return inspections with photos, signatures, fuel level and damage marked on a diagram.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection →" },
               { icon: Wrench, title: "Workshop management", text: "The workshop ERP: from service booking and receipt to estimate, job card, quality check, release and invoice.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
-              { icon: ReceiptText, title: "Billing & finance", text: "Invoices raised from the contract, UAE VAT on every line, credit notes, statements, the ledger and the VAT return.", href: "/solutions/billing-finance", linkLabel: "Billing & Finance →" },
+              { icon: ReceiptText, title: "Billing & invoicing", text: "Invoices raised from the contract, UAE VAT on every line, credit notes and customer statements.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
               { icon: Bus, title: "Chauffeur & transport", text: "The transport ERP: inquiries, quotations, dispatch, trips, school transport and contract billing.", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Transport →" },
-              { icon: Layers, title: "All modules", text: "Every module on one page, including dashboards, reports and CRM.", href: "/solutions", linkLabel: "All Modules →" },
+              { icon: Globe, title: "Portals & mobile app", text: "The customer portal, online booking for private customers, and the Android app for the field.", href: "/solutions/portals-mobile-apps", linkLabel: "Portals & Mobile Apps →" },
             ],
           },
           {
-            eyebrow: "Finance Built In",
-            title: "The ledger is part of the ERP",
-            text: "Finance is not a separate system the operation feeds. The accounts, journals and trial balance sit in the same ERP as the contracts that create the invoices.",
+            eyebrow: "Back Office",
+            title: "Finance, sales, purchasing and people",
+            text: "These are not separate systems that the operation feeds. They are part of the same ERP, with the same customers, suppliers, approvals and ledger.",
             variant: "dark",
             items: [
-              { icon: BookOpen, title: "Ledger", text: "Chart of accounts, journals, trial balance and month-end." },
-              { icon: Percent, title: "UAE VAT", text: "VAT decided for every invoice line, a VAT setup screen and a VAT return screen." },
-              { icon: ReceiptText, title: "Receivables", text: "Invoices, credit notes, customer statements with aging and receipts." },
-              { icon: Building2, title: "Payables and procurement", text: "Supplier invoices matched to what was ordered and received, and supplier payments." },
+              { icon: BookOpen, title: "Finance & accounting", text: "Ledger, payables, receivables, cash and bank, fixed assets, budgets, the VAT return and statements.", href: "/solutions/finance-accounting", linkLabel: "Finance & Accounting →" },
+              { icon: Handshake, title: "CRM & sales", text: "Leads, opportunities, quotations, sales orders, customer tickets and feedback.", href: "/solutions/crm-sales", linkLabel: "CRM & Sales →" },
+              { icon: Package, title: "Procurement & inventory", text: "From the purchase request to the LPO, receipt, supplier invoice and payment, with stock by location.", href: "/solutions/procurement-inventory", linkLabel: "Procurement & Inventory →" },
+              { icon: BriefcaseBusiness, title: "HR & payroll", text: "Employee records, leave, attendance, recruitment, UAE payroll, gratuity and the WPS salary file.", href: "/solutions/hr-payroll", linkLabel: "HR & Payroll →" },
+              { icon: UserCheck, title: "Self-service", text: "Employees ask for leave and see payslips. Managers approve from one list.", href: "/solutions/employee-self-service", linkLabel: "Employee & Manager Self-Service →" },
+              { icon: Layers, title: "All modules", text: "Every module on one page, including dashboards and reports.", href: "/solutions", linkLabel: "All Modules →" },
             ],
           },
           {

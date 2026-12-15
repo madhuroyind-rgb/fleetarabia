@@ -21,6 +21,7 @@ import {
   ReceiptText,
   Settings2,
   ShoppingCart,
+  Smartphone,
   Users,
   Workflow as WorkflowIcon,
   Wrench,
@@ -99,15 +100,21 @@ const solutions = [
   },
   {
     icon: MODULE_ICONS["Billing & Revenue Management"],
-    short: "Billing & Finance",
+    short: "Billing",
     title: "Billing & Revenue Management",
     text: "Rental and corporate invoices, customer charges, approvals and UAE VAT, generated in bulk.",
   },
   {
-    icon: MODULE_ICONS["Finance & Integrations"],
+    icon: MODULE_ICONS["Finance & Accounting"],
     short: "Finance",
-    title: "Finance & Integrations",
-    text: "Ledger, journals, trial balance and UAE VAT, plus imports for Salik, fines, parking and fuel-card statements.",
+    title: "Finance & Accounting",
+    text: "General ledger, payables, receivables, cash and bank, budgets, VAT return, e-invoice preparation and statements.",
+  },
+  {
+    icon: MODULE_ICONS["Fixed Assets"],
+    short: "Fixed Assets",
+    title: "Fixed Assets",
+    text: "Asset register for vehicles and equipment, monthly depreciation, transfer, revaluation, sale and write-off.",
   },
   {
     icon: MODULE_ICONS["Driver Management"],
@@ -122,10 +129,28 @@ const solutions = [
     text: "Import ENOC and ADNOC fuel-card statements and review fuel spend by vehicle, card and station.",
   },
   {
-    icon: MODULE_ICONS["CRM & Customer Experience"],
-    short: "CRM",
-    title: "CRM & Customer Experience",
-    text: "Manage leads, customer profiles, quotations, contracts, communications, service requests, digital agreements and customer feedback throughout the entire lifecycle.",
+    icon: MODULE_ICONS["CRM & Sales"],
+    short: "CRM & Sales",
+    title: "CRM & Sales",
+    text: "Leads, opportunities, quotations with discount approval, sales orders, customer tickets and feedback.",
+  },
+  {
+    icon: MODULE_ICONS["Procurement & Inventory"],
+    short: "Procurement",
+    title: "Procurement & Inventory",
+    text: "Purchase requests, supplier quotations, LPOs, goods receipts, supplier invoices and stock by location.",
+  },
+  {
+    icon: MODULE_ICONS["HR & Payroll"],
+    short: "HR & Payroll",
+    title: "HR & Payroll",
+    text: "Employee records, leave, attendance, recruitment, UAE payroll, gratuity and the WPS salary file.",
+  },
+  {
+    icon: MODULE_ICONS["Employee & Manager Self-Service"],
+    short: "Self-Service",
+    title: "Employee & Manager Self-Service",
+    text: "Employees ask for leave, see payslips and send claims. Managers approve from one list, also on a phone.",
   },
 ];
 
@@ -138,7 +163,12 @@ const SOLUTION_PAGES: Record<string, string> = {
   "Workshop Management": "/solutions/workshop-management",
   "Vehicle Damage & Claims (VDR)": "/solutions/vehicle-inspection",
   "Billing & Revenue Management": "/solutions/billing-finance",
-  "Finance & Integrations": "/solutions/billing-finance",
+  "Finance & Accounting": "/solutions/finance-accounting",
+  "Fixed Assets": "/solutions/finance-accounting#fixed-assets",
+  "CRM & Sales": "/solutions/crm-sales",
+  "Procurement & Inventory": "/solutions/procurement-inventory",
+  "HR & Payroll": "/solutions/hr-payroll",
+  "Employee & Manager Self-Service": "/solutions/employee-self-service",
   "Driver Management": "/solutions/fleet-management#drivers",
   "Fuel Management": "/solutions/fleet-management#fuel",
 };
@@ -151,7 +181,12 @@ const DESTINATION_NAMES: Record<string, string> = {
   "/solutions/chauffeur-transport": "Chauffeur & Transport",
   "/solutions/workshop-management": "Workshop Management",
   "/solutions/vehicle-inspection": "Vehicle Inspection",
-  "/solutions/billing-finance": "Billing & Finance",
+  "/solutions/billing-finance": "Billing & Invoicing",
+  "/solutions/finance-accounting": "Finance & Accounting",
+  "/solutions/crm-sales": "CRM & Sales",
+  "/solutions/procurement-inventory": "Procurement",
+  "/solutions/hr-payroll": "HR & Payroll",
+  "/solutions/employee-self-service": "Self-Service",
   "/solutions/fleet-management": "Fleet Management",
   "/solutions": "All Solutions",
 };
@@ -159,7 +194,7 @@ const DESTINATION_NAMES: Record<string, string> = {
 // Cards that land on a section or card rather than a whole page are named after that section.
 const SECTION_NAMES: Record<string, string> = {
   "Business Intelligence & Analytics": "Business Intelligence & Analytics",
-  "CRM & Customer Experience": "CRM",
+  "Fixed Assets": "Fixed Assets",
   "Driver Management": "Driver Management",
   "Fuel Management": "Fuel Management",
 };
@@ -168,6 +203,13 @@ function moduleLink(title: string) {
   const href = SOLUTION_PAGES[title] ?? `/solutions#${slugify(title)}`;
   return { href, label: `Explore ${SECTION_NAMES[title] ?? DESTINATION_NAMES[href.split("#")[0]]}` };
 }
+
+// Not modules: the doors for customers and field staff. There is no iPhone app yet.
+const portals = [
+  { label: "B2B Customer Portal", icon: Handshake, href: "/solutions/portals-mobile-apps" },
+  { label: "B2C Online Booking", icon: Globe, href: "/solutions/portals-mobile-apps#online-booking" },
+  { label: "Android App", icon: Smartphone, href: "/solutions/portals-mobile-apps#mobile-app" },
+];
 
 const workflow = [
   "Booking",
@@ -194,11 +236,12 @@ const industries = [
   { label: "Leasing", icon: KeyRound, href: "/solutions/fleet-leasing" },
   { label: "Chauffeur", icon: CarTaxiFront, href: "/solutions/chauffeur-transport" },
   { label: "Bus Transport", icon: Bus, href: "/solutions/chauffeur-transport" },
-  { label: "Billing & Finance", icon: ReceiptText, href: "/solutions/billing-finance" },
+  { label: "Finance", icon: Landmark, href: "/solutions/finance-accounting" },
   { label: "Workshop", icon: Wrench, href: "/solutions/workshop-management" },
-  { label: "CRM", icon: Users, href: "/platform" },
-  { label: "Customer Feedback", icon: MessageSquareText, href: "/platform" },
-  { label: "Procurement", icon: ShoppingCart, href: "/platform" },
+  { label: "CRM", icon: Users, href: "/solutions/crm-sales" },
+  { label: "Customer Feedback", icon: MessageSquareText, href: "/solutions/crm-sales#customer-service" },
+  { label: "Procurement", icon: ShoppingCart, href: "/solutions/procurement-inventory" },
+  { label: "HR & Payroll", icon: MODULE_ICONS["HR & Payroll"], href: "/solutions/hr-payroll" },
   { label: "Dashboards & Reports", icon: BarChart3, href: "/platform" },
   { label: "Approval Workflows", icon: WorkflowIcon, href: "/platform" },
 ];
@@ -303,9 +346,9 @@ function Hero() {
   );
 }
 
-// Twelve chips do not fit legibly on one ring in the hero column (they overlap and
+// Sixteen chips do not fit legibly on one ring in the hero column (they overlap and
 // clip their labels), so the hero shows the core eight and links to the full list.
-const HERO_MODULES = ["Car Rental", "Leasing", "Chauffeur", "Bus Transport", "Workshop", "Analytics", "Billing & Finance", "Finance"];
+const HERO_MODULES = ["Car Rental", "Leasing", "Chauffeur", "Workshop", "Finance", "CRM & Sales", "Procurement", "HR & Payroll"];
 
 function PremiumHeroVisual() {
   const productNodes = solutions
@@ -400,11 +443,10 @@ function Solutions() {
       <div className="relative mx-auto max-w-[77rem]">
         <SectionHeader
           eyebrow="Our Product Portfolio"
-          title="Twelve modules. One connected platform."
+          title="Sixteen modules. One connected platform."
           text="Run every module on its own, or plug in the ones you need and let them share the same data — no double entry, no reconciling spreadsheets at month end."
         />
 
-        {/* Flex rather than grid so the 13th card is centred, not orphaned left. */}
         <div className="flex flex-wrap justify-center gap-3 md:gap-5">
           {solutions.map((item, index) => (
             <Reveal
@@ -434,6 +476,30 @@ function Solutions() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal>
+          <div className="mt-3 flex flex-col gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 md:mt-5 md:p-6 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <h3 className="text-[17px] font-bold leading-snug tracking-tight">Portals and mobile app</h3>
+              <p className="mt-1.5 text-sm leading-6 text-cyan-50">
+                The same records for your customers and for the people on the road.
+              </p>
+            </div>
+            <ul className="grid gap-2 sm:grid-cols-3">
+              {portals.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="flex h-full items-center gap-2.5 rounded-xl border border-white/15 bg-[#043f3e]/40 px-4 py-3 text-sm font-bold transition hover:border-cyan-300/50 hover:bg-[#043f3e]/70"
+                  >
+                    <item.icon aria-hidden="true" className="h-5 w-5 shrink-0 text-cyan-200" strokeWidth={1.9} />
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

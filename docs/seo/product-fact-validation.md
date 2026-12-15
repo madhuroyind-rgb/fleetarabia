@@ -48,7 +48,7 @@ Separately, **"Production verified"** says whether it is known to work in produc
    - AED is the only currency in code, and UAE VAT is configured.
    - Multi-country is designed in (divisions, country profiles, tax jurisdictions) but not configured.
    - **No KSA, GCC or India claim is supported today.**
-9. **No UAE e-invoicing.** Nothing in code.
+9. ~~No UAE e-invoicing~~ Changed 2026-12-16: the e-invoice is prepared and checked, not sent. See section I.
 10. **Operational readiness is the real gap.** Earlier today only two users could log in, non-admin roles saw 0–7 menu tiles, and companies 002 (Transport) and 003 (Workshop) had no vehicles or customers *(earlier obs., 2026-09-25)*. SEO pages should describe what the software does, and must never imply that it is in use anywhere.
 
 ---
@@ -94,7 +94,7 @@ Production column key:
 | Bus routes, trips, scheduling | **A** | `transport.py` routes and trips, `school_transport.py` schedules | Not checked | "Route master, trips and schedules" |
 | Billing and invoicing | **A** | `/api/back-office/invoice-generation/generate`, `summary-invoice-generation`, `les-policy-billing`, `salik-invoice-generation`, `/api/transport/billing/generate`, workshop `post_native_invoice`; `invoice-collection` (14 screens, bulk email) | Partly. Company 001 invoicing is legacy-proven; others not checked | "Invoices for rentals, leases, tolls, transport contracts; bulk invoice email" |
 | VAT | **A** | `services/vat_resolver.py` (7-level hierarchy), `finance_vat.py`, `finance_vat_setup.py`, VAT return screen | Partly: VAT lookup for company 001 only *(earlier obs.)* | "UAE VAT on every invoice line" |
-| UAE e-invoicing | **C** | No `einvoic`, Peppol or ASP code | — | **DO NOT CLAIM** |
+| UAE e-invoicing | **B** | Built and checked, not sent (section I) | — | Claim preparation only |
 | Customer portal (B2B) | **A** | `routers/customer_portal.py` (invoices, statement, contracts, requests, tickets, users); payment config returns `CHEQUE`, `/pay` answers 410 | **Yes**: live at portal.fleetarabia.com *(earlier obs., 2026-09-24/25)* | "A customer portal for invoices, statements, contracts and service requests" |
 | Online booking (B2C) | **A** / **D** | `b2c-frontend` (cars, book, account); `routers/online_booking_admin.py` | Live, but **empty catalogue** *(earlier obs., 2026-09-25)* | Do not market until the catalogue is live |
 | Card payments (Network International) | **D** | `routers/payments_ni.py` (initiate, payment links, callback, saved cards, charge saved card); screens `front-office/payment-gateway`, `invoice-collection/payment-links` | **No**: `NI_OUTLET_REF` and `NI_API_KEY` unset in production | **DO NOT CLAIM** live card payments |
@@ -167,7 +167,7 @@ These can be used as written, or reworded without adding to them. They describe 
 | "Charge customer cards" for fines; live card payments | NI gateway not configured; portal is cheque only | **Live** /integrations, /solutions |
 | Mada, KNET, Benefit, NAPS | No code | **Live** /integrations |
 | TAMM/ELM permits, SATA and border transit | No code | **Live** /integrations |
-| UAE e-invoicing | No code | Not on site; never add until built |
+| Sending e-invoices | No provider connected (section I) | Finance page says so in plain words |
 | KSA, GCC, "Middle East" operation, multi-country | Only UAE configured; AED only | **Live** in many places ("across the Middle East", "Multi-Country Ready") |
 | India operation | Only a GST mention in a comment | Not claimed (the Patna office is a company fact, not a product market) |
 | Staff or employee transport as a feature | No distinct feature | **Live** /solutions, /industries |
@@ -286,3 +286,19 @@ These changes to `content-architecture.md` follow from the evidence:
 - **P2:** Transport page after company 002 goes live; GPS page only after G2.
 
 None of this has been implemented.
+
+---
+
+## I. Back office, portals and apps (checked in the ERP code, main a9bcf3a, 2026-12-16)
+
+| Area | In the code | Do not claim |
+|---|---|---|
+| Finance | Ledger, journals, period and year-end close, payables, receivables, cash and bank, cheques, statement import and reconciliation, currencies, fixed assets, budgets with control, deferred revenue, intercompany, VAT201 return, statements, consolidated and cost-center reports | IFRS, sync with another accounting system |
+| E-invoicing | Builds the PINT AE document from posted invoices and credit notes, checks it, shows ready and error lists | **Sending.** No Accredited Service Provider is connected |
+| Procurement and stock | Requisition, quotations and comparison, LPO, receipt, landed cost, supplier invoice with tolerance, payment, vehicle purchase, supplier master with two-person bank change, approval by amount, item master, stock by location, issue, return, adjustment | Stock posts to the ledger only when switched on |
+| CRM and sales | Leads, opportunities, pipeline, forecast, quotations, price lists, discount approval, sales orders, tickets, response times, feedback, knowledge base, campaigns, segments, customer 360 | Sending campaigns, WhatsApp, sales targets, used-vehicle sales (placeholder screens) |
+| HR and payroll | Employee master, organization chart, leave, attendance, overtime, loans, payroll run, gratuity, WPS file, final settlement, recruitment, training, performance, talent, headcount plan, benefits, safety, reports | That the bank or the ministry receives the file directly |
+| Self-service | Employee pages and manager approvals, also as phone pages in the browser | |
+| B2B portal | Invoices, statements, receipts, contracts, fines and charges, tickets, several users, sign-in by email code | Card payment |
+| B2C booking | Search, daily and monthly rentals, extras, deposit, VAT, request, confirmation becomes a reservation, my bookings. On 2026-12-16 no car was published on the live site, so do not link to it | Online payment |
+| Mobile app | Android: inspections, trips, school run, workshop, approvals, outbox, fingerprint | **iPhone app.** Only a bundle id in the project; no build and nothing published |

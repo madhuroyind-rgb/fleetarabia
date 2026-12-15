@@ -134,10 +134,10 @@ export default function Footer() {
               <p>Patna, Bihar, India 800002</p>
               <p>
                 <a
-                  href="mailto:info@fleetarabia.com"
+                  href="mailto:sales@fleetarabia.com"
                   className="transition hover:text-cyan-300"
                 >
-                  info@fleetarabia.com
+                  sales@fleetarabia.com
                 </a>
               </p>
               <p>

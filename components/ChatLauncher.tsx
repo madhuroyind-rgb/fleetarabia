@@ -22,8 +22,8 @@ const quickLinks = [
   },
   {
     label: "Email Us",
-    sub: "info@fleetarabia.com",
-    href: "mailto:info@fleetarabia.com",
+    sub: "sales@fleetarabia.com",
+    href: "mailto:sales@fleetarabia.com",
     external: true,
     icon: (
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>

@@ -80,8 +80,8 @@ export default function PrivacyPage() {
         <p className="mt-2">
           You can request access to, correction of, or deletion of any personal information
           you&apos;ve submitted to us by emailing{" "}
-          <a href="mailto:info@fleetarabia.com" className="font-bold text-[#087674]">
-            info@fleetarabia.com
+          <a href="mailto:sales@fleetarabia.com" className="font-bold text-[#087674]">
+            sales@fleetarabia.com
           </a>
           .
         </p>
@@ -99,8 +99,8 @@ export default function PrivacyPage() {
         <h2 className="text-base font-black text-slate-900">Contact</h2>
         <p className="mt-2">
           Questions about this policy can be sent to{" "}
-          <a href="mailto:info@fleetarabia.com" className="font-bold text-[#087674]">
-            info@fleetarabia.com
+          <a href="mailto:sales@fleetarabia.com" className="font-bold text-[#087674]">
+            sales@fleetarabia.com
           </a>
           .
         </p>

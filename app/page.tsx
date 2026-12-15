@@ -584,7 +584,7 @@ function CTA() {
             Book a Demo
             <ArrowRight aria-hidden="true" className={BUTTON_ARROW} />
           </Link>
-          <a href="mailto:info@fleetarabia.com" className={SECONDARY_BUTTON}>
+          <a href="mailto:sales@fleetarabia.com" className={SECONDARY_BUTTON}>
             Contact Sales
           </a>
         </div>

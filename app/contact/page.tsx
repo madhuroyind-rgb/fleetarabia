@@ -23,14 +23,14 @@ export default function ContactPage() {
       highlight="runs today"
       description="Whether it's rental, leasing, transport, workshop or billing, tell us what you're working on and we'll help you find the right starting point."
       primaryCta={{ label: "Book a Demo", href: "/contact#demo-form" }}
-      secondaryCta={{ label: "Email Us", href: "mailto:info@fleetarabia.com" }}
+      secondaryCta={{ label: "Email Us", href: "mailto:sales@fleetarabia.com" }}
       proofPoints={["Offices in UAE & India", "Enterprise Consulting", "24-Hour Response"]}
       childrenFirst
       visual={{
         kind: "flow",
         caption: "What happens next",
         steps: [
-          { label: "Tell us about your operation", detail: "Use the form below or email info@fleetarabia.com", icon: Send },
+          { label: "Tell us about your operation", detail: "Use the form below or email sales@fleetarabia.com", icon: Send },
           { label: "We reply within 24 hours", detail: "From our team in Dubai or Patna", icon: Clock },
           { label: "Personalized walkthrough", detail: "Of the modules that fit your operation — no obligation to buy", icon: Presentation },
         ],
@@ -62,7 +62,7 @@ export default function ContactPage() {
             {
               title: "Business Inquiry",
               text: "Partnerships, support, or anything else that doesn't fit neatly into the categories above.",
-              href: "mailto:info@fleetarabia.com",
+              href: "mailto:sales@fleetarabia.com",
               linkLabel: "Email Us →",
             },
           ],
@@ -99,7 +99,7 @@ export default function ContactPage() {
           items: [
             { title: "UAE Office", text: "Dubai, Free Zone, UAE" },
             { title: "India Office", text: "Patna, Bihar, India 800002" },
-            { title: "Email", text: "info@fleetarabia.com" },
+            { title: "Email", text: "sales@fleetarabia.com" },
             { title: "UAE Phone", text: "+971 58 586 8864" },
             { title: "India Phone", text: "+91 90600 02063" },
             { title: "Coverage", text: "UAE rental, leasing, transport, workshop and company fleets." },

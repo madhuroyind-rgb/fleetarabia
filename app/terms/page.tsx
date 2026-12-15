@@ -80,8 +80,8 @@ export default function TermsPage() {
         <h2 className="text-base font-black text-slate-900">Contact</h2>
         <p className="mt-2">
           Questions about these terms can be sent to{" "}
-          <a href="mailto:info@fleetarabia.com" className="font-bold text-[#087674]">
-            info@fleetarabia.com
+          <a href="mailto:sales@fleetarabia.com" className="font-bold text-[#087674]">
+            sales@fleetarabia.com
           </a>
           .
         </p>

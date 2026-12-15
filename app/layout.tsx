@@ -38,7 +38,7 @@ const organizationJsonLd = {
   image: `${SITE_URL}/opengraph-image`,
   description:
     "FleetArabia is a cloud ERP for rental, leasing, transport and workshop businesses in the UAE.",
-  email: "info@fleetarabia.com",
+  email: "sales@fleetarabia.com",
   sameAs: [LINKEDIN_URL],
   // Dubai first: the UAE office is the primary market. addressRegion is the emirate
   // ("Free Zone" is not a region). Street and free-zone name to be added when confirmed.
@@ -60,14 +60,14 @@ const organizationJsonLd = {
   contactPoint: [
     {
       "@type": "ContactPoint",
-      email: "info@fleetarabia.com",
+      email: "sales@fleetarabia.com",
       telephone: "+919060002063",
       contactType: "sales",
       areaServed: "IN",
     },
     {
       "@type": "ContactPoint",
-      email: "info@fleetarabia.com",
+      email: "sales@fleetarabia.com",
       telephone: "+971585868864",
       contactType: "sales",
       areaServed: "AE",

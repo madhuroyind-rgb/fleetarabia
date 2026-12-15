@@ -38,7 +38,7 @@ in the Hostinger panel for production. `.env.local` is ignored by git; never com
 | Name | Purpose |
 |---|---|
 | `RESEND_API_KEY` | Sends contact-form submissions by email. Without it the form answers 503. |
-| `CONTACT_TO_EMAIL` | Inbox that receives submissions (`info@fleetarabia.com`). |
+| `CONTACT_TO_EMAIL` | Inbox that receives submissions (`sales@fleetarabia.com`). |
 | `CONTACT_FROM_EMAIL` | Sender address; its domain must be verified in Resend (`no-reply@fleetarabia.com`). |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 id. Analytics only loads after the visitor accepts cookies. |
 | `NEXT_PUBLIC_SITE_URL` | Canonical address used in metadata, `sitemap.xml` and `robots.txt`. |

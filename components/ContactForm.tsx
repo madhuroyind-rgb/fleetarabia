@@ -84,8 +84,8 @@ export default function ContactForm() {
             <p className="mt-4 text-sm leading-6 text-slate-600">
               Our team will reach out within 24 hours to schedule your demo. If it&apos;s
               urgent, reach us directly at{" "}
-              <a href="mailto:info@fleetarabia.com" className="font-bold text-[#087674]">
-                info@fleetarabia.com
+              <a href="mailto:sales@fleetarabia.com" className="font-bold text-[#087674]">
+                sales@fleetarabia.com
               </a>
               .
             </p>
@@ -135,8 +135,8 @@ export default function ContactForm() {
 
           <p className="mt-8 hidden text-sm leading-6 text-cyan-50 lg:block">
             Prefer to email us directly? Reach us at{" "}
-            <a href="mailto:info@fleetarabia.com" className="font-bold text-white underline underline-offset-4">
-              info@fleetarabia.com
+            <a href="mailto:sales@fleetarabia.com" className="font-bold text-white underline underline-offset-4">
+              sales@fleetarabia.com
             </a>
             .
           </p>
@@ -268,8 +268,8 @@ export default function ContactForm() {
 
           <p className="mt-2 text-xs leading-5 text-slate-500 lg:hidden">
             Prefer to email us directly? Reach us at{" "}
-            <a href="mailto:info@fleetarabia.com" className="font-bold text-[#087674]">
-              info@fleetarabia.com
+            <a href="mailto:sales@fleetarabia.com" className="font-bold text-[#087674]">
+              sales@fleetarabia.com
             </a>
             .
           </p>

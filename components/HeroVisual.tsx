@@ -211,7 +211,7 @@ function Body({ spec }: { spec: HeroVisualSpec }) {
 
     case "facts":
       return (
-        <dl className="divide-y divide-white/10">
+        <div className="divide-y divide-white/10">
           {spec.facts.map((fact) => (
             <div key={fact.label} className="flex items-start gap-4 py-4 first:pt-0 last:pb-0">
               {fact.icon && (
@@ -219,13 +219,13 @@ function Body({ spec }: { spec: HeroVisualSpec }) {
                   <fact.icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.9} />
                 </span>
               )}
-              <div className="min-w-0">
+              <dl className="min-w-0">
                 <dt className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-100">{fact.label}</dt>
                 <dd className="mt-1 text-[15px] font-semibold leading-6 text-white">{fact.detail}</dd>
-              </div>
+              </dl>
             </div>
           ))}
-        </dl>
+        </div>
       );
   }
 }

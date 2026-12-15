@@ -101,7 +101,7 @@ function AdditionalServicesSection() {
           </h2>
         </Reveal>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {additionalServices.map((item, index) => (
             <Reveal key={item} delay={Math.min(index * 0.05, 0.3)}>
               <div className="h-full rounded-2xl border border-white/10 bg-white/[0.06] p-5 text-sm font-black text-white transition hover:-translate-y-1 hover:border-cyan-300/40 hover:bg-white/[0.09]">

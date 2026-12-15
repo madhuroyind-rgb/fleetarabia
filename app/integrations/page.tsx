@@ -130,7 +130,7 @@ function PageHeader() {
     <section className="relative overflow-hidden bg-[#087674] px-5 sm:px-6 py-10 text-white md:py-9">
       <TealPattern />
 
-      <div className="relative mx-auto grid max-w-[77rem] items-center gap-8 xl:grid-cols-[0.9fr_1.1fr]">
+      <div className="relative mx-auto grid max-w-[77rem] items-center xl:grid-cols-[0.9fr_1.1fr] xl:gap-8">
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-[0.28em] text-cyan-50">
             Integrations &amp; Data Imports

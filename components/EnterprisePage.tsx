@@ -134,7 +134,7 @@ function Hero({
       <div className={TEAL_PATTERN} />
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:54px_54px]" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 sm:px-6 xl:grid-cols-[0.88fr_1.12fr]">
+      <div className="relative mx-auto grid max-w-7xl items-center px-5 py-10 sm:px-6 xl:grid-cols-[0.88fr_1.12fr] xl:gap-8">
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-cyan-50">
             {eyebrow}

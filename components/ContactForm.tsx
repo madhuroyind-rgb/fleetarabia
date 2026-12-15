@@ -103,7 +103,7 @@ export default function ContactForm() {
   }
 
   return (
-    <section id="demo-form" className="relative scroll-mt-24 overflow-hidden bg-[#087674] px-5 sm:px-6 py-10 text-white md:py-9 lg:scroll-mt-20">
+    <section id="demo-form" className="relative scroll-mt-24 overflow-hidden bg-[#087674] px-5 sm:px-6 py-10 text-white md:py-9 lg:scroll-mt-0">
       <div className="relative mx-auto max-w-3xl lg:grid lg:w-full lg:max-w-6xl lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-5">
           <div className="mx-auto mb-6 max-w-2xl text-center lg:mx-0 lg:mb-0 lg:text-left">

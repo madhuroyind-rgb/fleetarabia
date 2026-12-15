@@ -248,7 +248,7 @@ function Hero() {
       <div className={TEAL_PATTERN} />
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:54px_54px]" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 pb-9 pt-8 sm:px-6 md:pb-8 md:pt-8 xl:grid-cols-2">
+      <div className="relative mx-auto grid max-w-7xl items-center px-5 pb-9 pt-8 sm:px-6 md:pb-8 md:pt-8 xl:grid-cols-2 xl:gap-8">
         {/* xl: top-aligned so the pill sits level with the diagram's top label (top-1). */}
         <Reveal className="xl:self-start xl:pt-1">
           <p className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-2xl border border-cyan-300/25 bg-[#043f3e]/40 px-4 py-2 text-xs font-semibold text-cyan-50 shadow-xl shadow-black/10 backdrop-blur sm:rounded-full sm:text-[13px]">
@@ -379,7 +379,7 @@ function ExecutiveOutcomes() {
                   <div className={ICON_TILE_ON_WHITE}>
                     <item.icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.9} />
                   </div>
-                  <span aria-hidden="true" className="text-sm font-bold tabular-nums text-slate-300">
+                  <span aria-hidden="true" className="text-sm font-bold tabular-nums text-slate-500">
                     0{index + 1}
                   </span>
                 </div>
@@ -574,7 +574,7 @@ function Clients() {
         <SectionHeader eyebrow="Our Clients" title="Who we are working with" />
 
         <Reveal>
-          <article className={`mx-auto grid max-w-4xl items-center gap-6 p-6 sm:p-8 md:grid-cols-[auto_1fr] md:gap-10 ${GLASS_CARD}`}>
+          <article className={`mx-auto grid max-w-4xl items-center gap-6 p-6 sm:p-8 md:grid-cols-[auto_1fr] rounded-2xl border border-white/15 bg-[#043f3e]/30 shadow-xl shadow-black/10 md:gap-10`}>
             <a
               href="https://drivnxt.com"
               target="_blank"
@@ -586,7 +586,7 @@ function Clients() {
             </a>
             <div>
               <h3 className="text-[19px] font-bold leading-snug tracking-tight">Car rental and vehicle leasing, Dubai</h3>
-              <p className="mt-2 text-base leading-relaxed text-cyan-50">
+              <p className="mt-2 text-base leading-relaxed text-white">
                 DRIV NXT offers daily, weekly and monthly rentals, and personal and corporate leasing. We are
                 setting up FleetArabia as the system behind its rental and leasing operation.
               </p>

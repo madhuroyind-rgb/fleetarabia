@@ -92,7 +92,6 @@ export default function PlatformPage() {
           ],
           footer: "Everything runs on the same data model",
         }}
-        screen="executive"
         sections={[
           {
             eyebrow: "What the ERP Covers",

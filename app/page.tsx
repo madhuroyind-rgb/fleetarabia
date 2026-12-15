@@ -29,8 +29,6 @@ import Reveal from "@/components/Reveal";
 import ConnectedVisual from "@/components/ConnectedVisual";
 import { slugify } from "@/lib/slug";
 import { MODULE_ICONS } from "@/lib/modules";
-import ScreenPicture from "@/components/ScreenPicture";
-import { SCREENS, type ScreenKey } from "@/lib/screens";
 
 // Title from docs/seo/final-page-implementation-spec.md §7; description and canonical come from the root layout.
 export const metadata: Metadata = {
@@ -233,7 +231,6 @@ export default function Home() {
     <main className="fleet-teal-page bg-[#087674] text-white">
       <Hero />
       <BuiltFor />
-      <InsideFleetArabia />
       <ExecutiveOutcomes />
       <Solutions />
       <Workflow />
@@ -363,53 +360,6 @@ function SectionHeader({ eyebrow, title, text }: { eyebrow: string; title: strin
     </Reveal>
   );
 }
-
-const INSIDE: ScreenKey[] = ["booking", "leasing", "workshop", "finance"];
-
-function InsideFleetArabia() {
-  return (
-    <section className={`bg-[#087674] text-slate-950 ${SECTION}`}>
-      <div className="mx-auto max-w-[77rem] rounded-3xl border border-white/40 bg-white p-5 shadow-2xl shadow-black/10 sm:p-8 md:p-10">
-        <Reveal className="mb-7 max-w-3xl md:mb-9">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#087674]">Inside FleetArabia</p>
-          <h2 className="mt-4 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
-            See the screens your team would work in
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
-            Start with the whole business on one page: revenue, collection, overdue balances and unrecovered
-            charges. Then go down to the vehicle, the quotation, the workshop bay and the ledger.
-          </p>
-        </Reveal>
-
-        <ScreenPicture screen="executive" sizes="(min-width: 1280px) 1150px, 92vw" />
-
-        <div className="mt-8 grid gap-x-6 gap-y-9 md:mt-10 md:grid-cols-2">
-          {INSIDE.map((key) => (
-            <div key={key}>
-              <ScreenPicture screen={key} sizes="(min-width: 1280px) 560px, (min-width: 768px) 45vw, 92vw" />
-              <h3 className="mt-4 text-[17px] font-bold leading-snug tracking-tight">{SCREENS[key].title}</h3>
-              <p className="mt-1.5 text-sm leading-6 text-slate-600">{SCREENS[key].text}</p>
-              <Link href={SCREENS[key].page} className="mt-2 inline-block py-1 text-sm font-bold text-[#087674] underline-offset-4 hover:underline">
-                {INSIDE_LINK[key]} →
-              </Link>
-            </div>
-          ))}
-        </div>
-
-        <p className="mt-8 border-t border-slate-200 pt-5 text-sm text-slate-600">
-          Real FleetArabia screens, shown with sample data. Select a picture to enlarge it.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-const INSIDE_LINK: Partial<Record<ScreenKey, string>> = {
-  booking: "Car Rental Software",
-  leasing: "Vehicle Leasing Software",
-  workshop: "Workshop Management",
-  finance: "Billing & Finance",
-};
 
 function ExecutiveOutcomes() {
   return (

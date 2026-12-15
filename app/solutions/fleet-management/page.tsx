@@ -61,7 +61,6 @@ export default function FleetManagementPage() {
           ],
           footer: "Everything is filed against the vehicle",
         }}
-        screen="fleet"
         sections={[
           {
             eyebrow: "Vehicles",

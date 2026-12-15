@@ -58,7 +58,6 @@ export default function FleetLeasingPage() {
           ],
           footer: "All connected through one platform",
         }}
-        screen="leasing"
         sections={[
           {
             eyebrow: "From Quotation to Agreement",

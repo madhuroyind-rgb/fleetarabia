@@ -59,7 +59,6 @@ export default function CarRentalSoftwarePage() {
           ],
           footer: "Every step reads and writes the same agreement",
         }}
-        screen="booking"
         sections={[
           {
             eyebrow: "Rental Agreements",

@@ -3,8 +3,6 @@ import Link from "next/link";
 import { ArrowRight, Check, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import HeroVisual, { type HeroVisualSpec } from "@/components/HeroVisual";
-import ScreenPicture from "@/components/ScreenPicture";
-import { SCREENS, type ScreenKey } from "@/lib/screens";
 import { slugify } from "@/lib/slug";
 
 type CardItem = {
@@ -52,8 +50,6 @@ type EnterprisePageProps = {
   proofPoints?: string[];
   // The hero's right-hand visual, specific to the page (see HeroVisual.tsx).
   visual: HeroVisualSpec;
-  // A picture of the real screen this page is about, shown straight after the hero.
-  screen?: ScreenKey;
   sections: Section[];
   finalCtaTitle?: string;
   finalCtaText?: string;
@@ -82,7 +78,6 @@ export default function EnterprisePage({
   secondaryCta = { label: "Explore Solutions", href: "/solutions" },
   proofPoints = ["Enterprise Ready", "Finance Built In", "Built for the UAE"],
   visual,
-  screen,
   sections,
   finalCtaTitle = "Ready to modernize your mobility operations?",
   finalCtaText = "Tell us how your rental, leasing, transport or workshop operation runs today, and we'll show you how it looks in one system.",
@@ -101,8 +96,6 @@ export default function EnterprisePage({
         proofPoints={proofPoints}
         visual={visual}
       />
-
-      {screen && <ScreenSection screen={screen} />}
 
       {childrenFirst && children}
 
@@ -185,24 +178,6 @@ function Hero({
         <Reveal delay={0.15}>
           <HeroVisual spec={visual} />
         </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function ScreenSection({ screen }: { screen: ScreenKey }) {
-  const item = SCREENS[screen];
-
-  return (
-    <section className="bg-[#087674] px-5 pb-14 pt-2 sm:px-6">
-      <div className="mx-auto max-w-[77rem] rounded-3xl border border-white/40 bg-white p-5 text-slate-950 shadow-2xl shadow-black/10 sm:p-8 md:p-10">
-        <div className="mb-6 max-w-3xl md:mb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#087674]">Inside FleetArabia</p>
-          <h2 className="mt-4 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">{item.title}</h2>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">{item.text}</p>
-        </div>
-        <ScreenPicture screen={screen} sizes="(min-width: 1280px) 1150px, 92vw" />
-        <p className="mt-4 text-sm text-slate-600">A real FleetArabia screen, shown with sample data. Select the picture to enlarge it.</p>
       </div>
     </section>
   );

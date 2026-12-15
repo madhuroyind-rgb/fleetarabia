@@ -134,6 +134,7 @@ export default function FleetLeasingPage() {
               { icon: ReceiptText, title: "Billing & Finance", text: "Ledger, UAE VAT and customer statements behind every lease invoice.", href: "/solutions/billing-finance", linkLabel: "Billing & Finance →" },
               { icon: CarFront, title: "Car rental", text: "Short and monthly rentals on the same fleet.", href: "/solutions/car-rental-software", linkLabel: "Car Rental Software →" },
               { icon: Layers, title: "The cloud ERP", text: "Finance, roles and approvals in the same system as your leases.", href: "/platform", linkLabel: "Cloud ERP →" },
+              { icon: FileText, title: "Guide: VAT on lease invoices", text: "What a UAE tax invoice must show, and when a customer can claim the VAT back.", href: "/resources/uae-vat-car-rental-lease-invoices", linkLabel: "Read the VAT Guide →" },
             ],
           },
           {

@@ -169,7 +169,8 @@ export default function RecoverSalikPage() {
             <Link className={GUIDE_LINK} href="/resources/vehicle-handover-inspection-checklist">
               vehicle handover and return checklist
             </Link>
-            , where those exact times are recorded.
+            , where those exact times are recorded, and the guide to{" "}
+            <Link className={GUIDE_LINK} href="/resources/traffic-fines-on-rental-cars-uae">traffic fines on rental cars</Link>.
           </p>
         </GuideSection>
 

@@ -121,6 +121,9 @@ const GUARDRAILS = {
 const EXEMPT = {
   "ERP framing": (p) => p.startsWith("/resources"),
   "generic (outside guides)": (p) => p.startsWith("/resources") || p === "/privacy" || p === "/terms",
+  // These two guides explain UAE rules and name the authorities. They claim no connection to them.
+  "government": (p) => p === "/resources/traffic-fines-on-rental-cars-uae",
+  "e-invoicing": (p) => p === "/resources/uae-vat-car-rental-lease-invoices",
   // the Terms disclaimer ("without warranties of any kind") is legal wording, not a workshop claim
   "workshop (not confirmed)": (p) => p === "/privacy" || p === "/terms",
 };

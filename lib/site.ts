@@ -23,6 +23,8 @@ export const SITE_ROUTES = [
   { path: "/company", label: "Company" },
   { path: "/resources", label: "Resources" },
   { path: "/resources/recover-salik-tolls-from-rental-customers", label: "Recovering Salik Tolls" },
+  { path: "/resources/traffic-fines-on-rental-cars-uae", label: "Traffic Fines on Rental Cars" },
+  { path: "/resources/uae-vat-car-rental-lease-invoices", label: "VAT on Rental Invoices" },
   { path: "/resources/vehicle-handover-inspection-checklist", label: "Vehicle Handover Checklist" },
   { path: "/resources/fleet-digital-transformation-guide", label: "Fleet Digital Transformation Guide" },
   { path: "/resources/erp-integration-checklist", label: "ERP Integration Checklist" },

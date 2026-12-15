@@ -78,7 +78,7 @@ export default function BillingFinancePage() {
             variant: "dark",
             columns: 2,
             items: [
-              { icon: Percent, title: "VAT setup", text: "Set VAT defaults by company, region and location, and by charge code." },
+              { icon: Percent, title: "VAT setup", text: "Set VAT defaults by company, region and location, and by charge code.", href: "/resources/uae-vat-car-rental-lease-invoices", linkLabel: "Guide: VAT on Rental Invoices →" },
               { icon: Scale, title: "VAT return", text: "The finance module includes a VAT return screen." },
             ],
           },

@@ -28,7 +28,8 @@ for (const [p, n] of [["/platform", 8], ["/industries", 8], ["/services", 10]]) 
   const count = (html[p].match(/<svg[^>]*class="lucide /g) || []).length;
   log(`${p}: icon tiles present (>= ${n})`, count >= n, String(count));
 }
-// the company has no customers yet: nothing may imply otherwise
+// One client is named on the homepage with the owner's approval (DRIV NXT, being set up,
+// 2026-12-16). Nothing may imply more clients than that, or that anyone is live yet.
 const implied = [/trusted/i, /our customers/i, /organizations choose/i, /industry experts/i, /proven operational/i];
 const impliedHits = [];
 for (const p of PAGES) for (const re of implied) if (re.test(textOf(html[p]))) impliedHits.push(`${p}: ${re}`);

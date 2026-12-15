@@ -55,3 +55,19 @@ export function breadcrumbJsonLd(path: string) {
     })),
   };
 }
+
+export function articleJsonLd(path: string, headline: string, description: string, published: string, modified = published) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline,
+    description,
+    datePublished: published,
+    dateModified: modified,
+    image: `${SITE_URL}/opengraph-image`,
+    author: { "@type": "Organization", name: "FleetArabia", url: SITE_URL },
+    publisher: { "@id": ORGANIZATION_ID },
+    mainEntityOfPage: `${SITE_URL}${path}`,
+    inLanguage: "en",
+  };
+}

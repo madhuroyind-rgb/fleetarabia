@@ -124,6 +124,7 @@ export default function VehicleInspectionPage() {
               { icon: CarFront, title: "Car rental", text: "Handover and return inspections are steps of every rental agreement.", href: "/solutions/car-rental-software", linkLabel: "Car Rental Software →" },
               { icon: FileText, title: "Billing", text: "Invoices, credit notes and UAE VAT for the agreement the inspection belongs to.", href: "/solutions/billing-finance", linkLabel: "Billing & Finance →" },
               { icon: Layers, title: "The cloud ERP", text: "Inspections, contracts, workshop and finance in one system.", href: "/platform", linkLabel: "Cloud ERP →" },
+              { icon: ClipboardCheck, title: "Free handover checklist", text: "What to check and photograph when a car goes out and when it comes back.", href: "/resources/vehicle-handover-inspection-checklist", linkLabel: "Open the Checklist →" },
             ],
           },
           {

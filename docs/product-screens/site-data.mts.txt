@@ -1,0 +1,95 @@
+import { FIXTURES, EXECUTIVE_SUMMARY, SYNTHETIC_USER, SYNTHETIC_CONTEXT } from "./tests/visual/fixtures.ts";
+// Everything here is invented. Plates use leading zeros, which no UAE plate has.
+export const USER = { ...SYNTHETIC_USER, username: "demo", full_name: "Demo User", email: "demo@example.invalid" };
+export const CONTEXT = { ...SYNTHETIC_CONTEXT, ccode: "001", company_code: "001", company_name: "Demo Company", region_name: "Dubai", location_name: "Main Branch" };
+const CUST = ["Sample Trading LLC", "Demo Contracting LLC", "Sample Logistics LLC", "Demo Hospitality LLC", "Walk-in Customer 014", "Sample Events LLC", "Demo Engineering LLC", "Walk-in Customer 027"];
+const CARS: [string, string, string, number][] = [
+  ["Toyota", "Yaris", "Economy", 2025], ["Nissan", "Sunny", "Economy", 2024], ["Toyota", "Corolla", "Compact", 2025], ["Hyundai", "Elantra", "Compact", 2025],
+  ["Kia", "K5", "Midsize", 2024], ["Toyota", "Camry", "Midsize", 2025], ["Nissan", "X-Trail", "SUV", 2025], ["Toyota", "RAV4", "SUV", 2024],
+  ["Mitsubishi", "Pajero Sport", "SUV", 2024], ["Toyota", "Hiace", "Van", 2023], ["Nissan", "Patrol", "SUV", 2025], ["Toyota", "Hilux", "Pickup", 2024], ["Hyundai", "Tucson", "SUV", 2025], ["Nissan", "Urvan", "Van", 2024],
+];
+const flt = (i: number) => `FA-${String(101 + i * 7).padStart(4, "0")}`;
+const reg = (i: number) => `DXB ${"ABDFHKLMNPRSTW"[i % 14]} 00${String(312 + i * 37).slice(0, 3)}`;
+const day = (n: number) => { const d = new Date(Date.UTC(2026, 10, 16 + n)); return d.toISOString().slice(0, 10); };
+const ev = (car: number, from: number, to: number, t: string, c: number, no: number, mstat = "O") => ({
+  docno: String(no), fltno: flt(car), regno: reg(car), targrp: CARS[car][2], cntyp: t, date_out: day(from), date_in: day(to),
+  mstat, customer: CUST[c], customer_name: CUST[c], vehicle_desc: `${CARS[car][0]} ${CARS[car][1]}`, myear: CARS[car][3],
+});
+const CHART = [
+  ev(0, 0, 3, "RAC", 4, 2101), ev(0, 5, 9, "RES", 7, 884), ev(0, 11, 16, "RAC", 0, 2119),
+  ev(1, -4, 6, "RAC", 0, 2094), ev(1, 8, 14, "RES", 5, 889),
+  ev(2, -10, 20, "MRA", 1, 731), ev(3, 1, 7, "RAC", 7, 2108), ev(3, 9, 19, "RAC", 2, 2121),
+  ev(4, -2, 4, "RAC", 5, 2099), ev(4, 7, 12, "RES", 4, 891),
+  ev(5, -20, 20, "LES", 3, 318), ev(6, -20, 20, "LES", 6, 322), ev(7, 2, 10, "RAC", 4, 2110), ev(7, 13, 18, "RES", 0, 893),
+  ev(8, -12, 15, "MRA", 2, 728), ev(9, 0, 1, "DEL", 5, 416, "D"), ev(9, 2, 13, "RAC", 5, 2112),
+  ev(10, 3, 8, "RES", 3, 886), ev(10, 10, 20, "RAC", 3, 2125), ev(11, -20, 20, "LES", 1, 305),
+];
+const S = EXECUTIVE_SUMMARY as any;
+const months = [["2026-06-01", "Jun"], ["2026-07-01", "Jul"], ["2026-08-01", "Aug"], ["2026-09-01", "Sep"], ["2026-10-01", "Oct"], ["2026-11-01", "Nov"]];
+const INV = [3.42, 3.58, 3.71, 3.96, 4.26, 4.515], ACC = [3.61, 3.83, 3.98, 4.2, 4.41, 4.82];
+const EXEC = { ...S,
+  period: { month: "2026-11", label: "November 2026", from_date: "2026-11-01", to_date: "2026-11-30", previous_label: "October 2026" },
+  charts: { ...S.charts, revenue_trend: months.map(([date, label], i) => ({ date, label, invoiced: INV[i] * 1e6, accrued: ACC[i] * 1e6 })),
+    branch_breakdown: [{ branch: "Dubai", amount: 2_180_000 }, { branch: "Abu Dhabi", amount: 1_460_000 }, { branch: "Sharjah", amount: 875_000 }] },
+  tables: { top_customers: S.tables.top_customers.slice(0, 4).map((c: any, i: number) => ({ ...c, customer_name: CUST[[0, 1, 2, 3][i]] })) },
+  alerts: [{ tone: "critical", message: "Balance over 90 days is above the limit for Sample Trading LLC." }, { tone: "warning", message: "48 contracts end within 30 days." }, { tone: "info", message: "Collection efficiency improved 1.7 points on last month." }],
+};
+const ST = ["O", "A", "O", "O", "U", "O", "V", "O", "O", "A", "O", "O", "A", "N"], SL: any = { O: "On Hire", A: "Available", U: "Maintenance", V: "On Delivery", N: "Not Ready" };
+const VEH = CARS.map((c, i) => ({ veh_file_id: i + 1, fltno: flt(i), fleet_no: flt(i), regno: reg(i), full_regno: reg(i), manufacturer: c[0], model: c[1], model_year: c[3],
+  vehicle_description: `${c[0]} ${c[1]}`, mstat: ST[i], sstat: ST[i], status_label: SL[ST[i]], region_code: ["DXB", "AUH", "SHJ"][i % 3], location_code: ["01", "02", "01"][i % 3], region_name: ["Dubai", "Abu Dhabi", "Sharjah"][i % 3], location_name: ["Main Branch", "Airport Desk", "City Branch"][i % 3],
+  company_code: "001", contract_no: ST[i] === "O" ? String(2094 + i) : "", contract_type: ST[i] === "O" ? "RAC" : "",
+  reg_expiry_date: `2027-0${1 + (i % 9)}-1${i % 9}`, insurance_expiry_date: `2027-0${1 + ((i + 3) % 9)}-2${i % 9}` }));
+const dated = (i: number, d: string) => { VEH[i].reg_expiry_date = d; }; dated(1, "2026-12-04"); dated(6, "2026-12-09");
+const bay = (id: number, code: string, name: string, type: string, st: string, x: any = {}) => ({ bay_id: id, bay_code: code, bay_name: name, bay_type: type, vehicle_class: null, derived_status: st, ...x });
+const job = (no: number, reg: string, s: string, from: string, to: string, el: string, x: any = {}) => ({ job_card_no: `JC-${no}`, job_card_id: no, regno: reg, job_status: s, assigned_from: `2026-11-16T${from}:00`, expected_release: `2026-11-16T${to}:00`, current_elapsed_occupancy: el, ...x });
+const BAYS = { success: true, data: { date: "2026-11-16", counts: { AVAILABLE: 3, OCCUPIED: 6, RESERVED: 1, OUT_OF_SERVICE: 0 },
+  utilization: { utilization_percent: 70, occupied_hours: 56, available_hours: 80, hours_per_day: 8, active_bays: 10 }, bays: [
+  bay(1, "BAY-01", "General Service 1", "SERVICE", "OCCUPIED", job(1042, reg(4), "IN_PROGRESS", "08:30", "14:30", "5h 00m")),
+  bay(2, "BAY-02", "General Service 2", "SERVICE", "OCCUPIED", job(1045, reg(1), "WAITING_PARTS", "09:15", "16:00", "4h 15m")),
+  bay(3, "BAY-03", "Quick Service", "QUICK_SERVICE", "AVAILABLE"),
+  bay(4, "BAY-04", "Tyres & Alignment", "TYRE", "OCCUPIED", job(1047, reg(9), "IN_PROGRESS", "11:00", "13:45", "2h 30m", { priority: "URGENT" })),
+  bay(5, "BAY-05", "Electrical & AC", "ELECTRICAL", "OCCUPIED", job(1039, reg(8), "QUALITY_CHECK", "08:00", "14:00", "5h 30m")),
+  bay(6, "BAY-06", "Body Repair", "BODY_SHOP", "OCCUPIED", job(1031, reg(11), "IN_PROGRESS", "08:00", "17:00", "5h 30m")),
+  bay(7, "BAY-07", "Paint Booth", "PAINT", "RESERVED", { notes: "JC-1031 moves here after body repair." }),
+  bay(8, "BAY-08", "Final Inspection", "INSPECTION", "AVAILABLE"),
+  bay(9, "BAY-09", "General Service 3", "SERVICE", "OCCUPIED", job(1049, reg(12), "IN_PROGRESS", "12:00", "15:30", "1h 30m")),
+  bay(10, "BAY-10", "Wash & Detailing", "WASH", "AVAILABLE"),
+] } };
+const tb = (acc_type: string, acc_code: string, acc_name: string, acc_group: string, dr: number, cr: number) => ({ acc_type, acc_code, acc_name, acc_group, total_dr: dr, total_cr: cr, balance: dr - cr });
+const TB = [
+  tb("ASSET", "110101", "Main Bank Account", "Cash & Bank", 4_126_500, 2_981_340), tb("ASSET", "110201", "Petty Cash", "Cash & Bank", 25_000, 18_640),
+  tb("ASSET", "120101", "Trade Receivables", "Receivables", 4_740_750, 3_980_000), tb("ASSET", "130101", "Input VAT", "Tax", 92_415, 0),
+  tb("ASSET", "150101", "Rental Vehicles", "Fixed Assets", 12_480_000, 0), tb("ASSET", "150901", "Accumulated Depreciation", "Fixed Assets", 0, 2_184_000),
+  tb("LIABILITY", "210101", "Trade Payables", "Payables", 1_320_400, 1_940_715), tb("LIABILITY", "220101", "Output VAT", "Tax", 0, 225_750),
+  tb("LIABILITY", "230101", "Customer Deposits", "Deposits", 146_000, 412_500),
+  tb("REVENUE", "410101", "Car Rental Revenue", "Revenue", 0, 2_740_000), tb("REVENUE", "410201", "Lease Revenue", "Revenue", 0, 1_320_000), tb("REVENUE", "410301", "Monthly Rental Revenue", "Revenue", 0, 455_000),
+  tb("EXPENSE", "510101", "Vehicle Depreciation", "Direct Costs", 364_000, 0), tb("EXPENSE", "510201", "Maintenance & Repairs", "Direct Costs", 287_600, 0), tb("EXPENSE", "510301", "Vehicle Insurance", "Direct Costs", 148_300, 0), tb("EXPENSE", "520101", "Salaries", "Overheads", 612_800, 0),
+];
+const gap = TB.reduce((t, r) => t + r.total_dr - r.total_cr, 0);
+TB.splice(9, 0, tb("EQUITY", "310101", "Share Capital", "Equity", 0, gap));
+const Q = (i: number, client: number, d: string, qty: number, ten: number, status: string, auth: boolean, val: string) => ({ id: `q${i}`, quotationNo: `LQ-${640 + i}`, client: CUST[client], customerCode: 1200 + client, docDate: d, leaseType: "Corporate LES", quantity: qty, tenureMonths: ten, purchasePrice: 82000, status: "O", approvalStatus: status, authorised: auth, validity: val, fromDate: "2026-12-01", toDate: ten === 36 ? "2029-11-30" : ten === 24 ? "2028-11-30" : "2027-11-30", startDate: "2026-12-01", endDate: ten === 36 ? "2029-11-30" : ten === 24 ? "2028-11-30" : "2027-11-30" });
+const QUOTES = { success: true, total: 9, data: { quotations: [
+  Q(9, 1, "2026-11-15", 24, 36, "Ready", true, "2026-12-15"), Q(8, 3, "2026-11-12", 8, 24, "Pending", false, "2026-12-12"), Q(7, 6, "2026-11-11", 15, 36, "Ready", true, "2026-12-11"),
+  Q(6, 0, "2026-11-09", 5, 12, "Ready", true, "2026-12-09"), Q(5, 2, "2026-11-05", 32, 36, "Ready", true, "2026-12-05"), Q(4, 5, "2026-11-04", 4, 12, "Pending", false, "2026-12-04"),
+  Q(3, 1, "2026-11-02", 12, 24, "Ready", true, "2026-12-02"), Q(2, 6, "2026-10-29", 6, 36, "Ready", true, "2026-11-28"), Q(1, 2, "2026-10-27", 10, 24, "Ready", true, "2026-11-26"),
+  Q(0, 3, "2026-10-26", 7, 36, "Ready", true, "2026-11-25"), Q(-1, 0, "2026-10-22", 18, 36, "Ready", true, "2026-11-21"), Q(-2, 5, "2026-10-20", 3, 12, "Pending", false, "2026-11-19"), Q(-3, 1, "2026-10-19", 14, 24, "Ready", true, "2026-11-18"), Q(-4, 6, "2026-10-15", 9, 36, "Ready", true, "2026-11-14") ] } };
+const ok = (data: any) => ({ success: true, data });
+export const DATA: Record<string, any> = {
+  "/api/auth/me": { success: true, user: USER, context: CONTEXT, data: { user: USER, context: CONTEXT } },
+  "/api/v2/brand": ok({ brand_name: "FleetArabia", primary_color: "#0f766e", logo_url: null }),
+  "/api/dashboard/executive-summary": EXEC,
+  "/api/operations/booking-chart": ok(CHART),
+  "/api/fleet/vehicle-master": { success: true, data: VEH, rows: VEH, total: VEH.length },
+  "/api/workshop/bays/board": BAYS,
+  "/api/finance/trial-balance": { success: true, data: TB, rows: TB },
+  "/api/les/lease-quotations": QUOTES,
+  "/api/auth/context-options": { regions: [{ code: "1", name: "Dubai" }], locations: [{ code: "1", name: "Main Branch", region_code: "1", company_code: "1" }] },
+  "/api/les/customers": { data: CUST.map((name, i) => ({ pscode: 1200 + i, name })) },
+};
+import { MY_PERMISSIONS } from "./tests/visual/fixtures.ts";
+DATA["/api/auth/my-permissions"] = { ...MY_PERMISSIONS, username: "demo" };
+DATA["/api/les/capex-quotation-link"] = ok({ links: [649, 647, 646, 645, 643, 642, 641, 640, 639, 637, 636].map((n, i) => ({ requestId: `capex-${i}`, capexNo: `CPX-2026-0${62 - i}`, status: "APPROVED", quotationNo: `LQ-${n}`, source: {} })) });
+// The text that marks the top of the useful part of each screen.
+export const CLIP: Record<string, string> = { exec: "text=Show Filters", chart: ".bcht-filters", status: ".fleet-process-toolbar", tb: ".gl-totals", lesq: "text=Head and detail quotation preparation.", bays: "text=Available" };
+export const PAD: Record<string, number> = { exec: 30, chart: 10, status: 18, tb: 12, lesq: 48, bays: 22 };
+export const WIDTH: Record<string, number> = { lesq: 1500 };

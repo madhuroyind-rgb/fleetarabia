@@ -14,6 +14,49 @@
   }
 }
 
+/* Shown until Geist has loaded: Arial, sized to the same width at each weight, so lines do
+   not re-wrap and the page does not jump when the real font arrives. The single regular
+   weight that next/font makes for this is too narrow for our extra-bold headings. */
+@font-face {
+  font-family: "Geist Stand-in";
+  font-weight: 100 599;
+  src: local("Arial");
+  size-adjust: 101.96%;
+  ascent-override: 98.57%;
+  descent-override: 28.93%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Stand-in";
+  font-weight: 600 799;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 101.59%;
+  ascent-override: 98.93%;
+  descent-override: 29.04%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Stand-in";
+  font-weight: 800 899;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 103.83%;
+  ascent-override: 96.79%;
+  descent-override: 28.41%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Stand-in";
+  font-weight: 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 106.07%;
+  ascent-override: 94.75%;
+  descent-override: 27.81%;
+  line-gap-override: 0%;
+}
+
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
@@ -25,7 +68,7 @@ body {
   max-width: 100vw;
   background: #f8fafc;
   color: #020617;
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: "GeistSans", "Geist Stand-in", var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
 a {

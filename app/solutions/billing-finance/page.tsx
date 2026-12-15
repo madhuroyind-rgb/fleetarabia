@@ -59,6 +59,7 @@ export default function BillingFinancePage() {
           ],
           footer: "Nothing is re-keyed into a separate finance system",
         }}
+        screen="finance"
         sections={[
           {
             eyebrow: "Invoicing",

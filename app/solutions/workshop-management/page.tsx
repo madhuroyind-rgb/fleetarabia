@@ -61,6 +61,7 @@ export default function WorkshopManagementPage() {
           ],
           footer: "Each step opens from the one before it",
         }}
+        screen="workshop"
         sections={[
           {
             eyebrow: "Booking and Receipt",

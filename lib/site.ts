@@ -22,6 +22,8 @@ export const SITE_ROUTES = [
   { path: "/services", label: "Services" },
   { path: "/company", label: "Company" },
   { path: "/resources", label: "Resources" },
+  { path: "/resources/recover-salik-tolls-from-rental-customers", label: "Recovering Salik Tolls" },
+  { path: "/resources/vehicle-handover-inspection-checklist", label: "Vehicle Handover Checklist" },
   { path: "/resources/fleet-digital-transformation-guide", label: "Fleet Digital Transformation Guide" },
   { path: "/resources/erp-integration-checklist", label: "ERP Integration Checklist" },
   { path: "/contact", label: "Contact" },

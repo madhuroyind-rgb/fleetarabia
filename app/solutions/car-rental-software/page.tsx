@@ -59,6 +59,7 @@ export default function CarRentalSoftwarePage() {
           ],
           footer: "Every step reads and writes the same agreement",
         }}
+        screen="booking"
         sections={[
           {
             eyebrow: "Rental Agreements",
@@ -133,6 +134,7 @@ export default function CarRentalSoftwarePage() {
               { icon: KeyRound, title: "Long-term rentals and leases", text: "Corporate leases with quotations, acceptance and recurring billing.", href: "/solutions/fleet-leasing", linkLabel: "Vehicle Leasing Software →" },
               { icon: Wrench, title: "Workshop", text: "Damage found at return can go to the workshop for repair.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
               { icon: Layers, title: "The cloud ERP", text: "Finance, VAT, roles and approvals in the same system as the counter.", href: "/platform", linkLabel: "Cloud ERP →" },
+              { icon: ReceiptText, title: "Guide: recovering Salik tolls", text: "How to match each crossing to the right customer and bill it in time.", href: "/resources/recover-salik-tolls-from-rental-customers", linkLabel: "Read the Salik Guide →" },
             ],
           },
           {

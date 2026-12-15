@@ -17,7 +17,7 @@ log("no emoji icons in the visible text of any page", emojiPages.length === 0, e
 
 // 2. module icons: the same 16 icons on the homepage cards and the Solutions cards, no letter-code tiles left
 // (GPS is not a module: only the tracking-server connection is verified, see docs/seo/product-fact-validation.md)
-const ICONS = ["car", "key-round", "car-taxi-front", "bus", "wrench", "chart-column", "shield-alert", "receipt-text", "landmark", "building-2", "id-card", "fuel", "users",
+const ICONS = ["car", "key-round", "car-taxi-front", "car-front", "wrench", "chart-column", "shield-alert", "receipt-text", "landmark", "building-2", "id-card", "fuel", "users",
   "package", "briefcase-business", "user-check"];
 for (const p of ["/", "/solutions"]) {
   const missing = ICONS.filter((i) => !new RegExp(`lucide-${i}[" ]`).test(html[p]));
@@ -92,7 +92,8 @@ const GUARDRAILS = {
     /(sends?|submits?|transmits?|reports?) (the |your |an )?(e-?invoices?|invoices? to the FTA)\b(?! today)/i, /(we are|FleetArabia is) an? accredited/i],
   "geography": [/Middle East/i, /\bGCC\b/, /\bKSA\b/, /\bSaudi/i, /\bKuwait/i, /\bBahrain/i, /\bQatar/i, /\bOman\b/i,
     /multi-country/i, /across the region/i, /\bGulf\b/i],
-  "transport": [/limousine/i, /\blimo\b/i, /staff transport/i, /employee transport/i, /executive transport/i, /airport transfer/i,
+  // Limousine is allowed since 2026-12-16 (owner): jobs run in the Transport module.
+  "transport": [/limousine (module|screen|app)/i, /staff transport/i, /employee transport/i, /executive transport/i, /airport transfer/i,
     /optimi[sz]e (routes|schedules)/i],
   "ERP framing": [/connect(s|ed|ing)? (to|with) your (ERP|finance system|existing)/i, /your existing (ERP|accounting)/i,
     /ERP-(ready|connected)/i, /seamless ERP integration/i, /pre-built connectors?/i, /low-code/i, /event-driven/i, /real-time (data )?sync/i,
@@ -115,9 +116,9 @@ const GUARDRAILS = {
   // workshop: G4 (external customers) above; O-6 group companies and O-8 approval link still open
   "workshop (not confirmed)": [/group compan/i, /approv\w* (by|via|through) (a )?link/i, /customers? approv\w* (the |an )?estimate/i,
     /warrant(y|ies)/i, /\brecalls?\b/i, /\bOBD\b/, /diagnostic/i],
-  // Payroll and vehicle purchase were checked on 2026-12-16 (section I). Selling used vehicles was not:
-  // most of those screens are still placeholders.
-  "unvalidated modules": [/car sales/i, /used[- ](car|vehicle) sales?/i, /sell(ing)? used (cars|vehicles)/i],
+  // Car sales was checked on 2026-12-16 (section I). Buyers, bids, ownership transfer and auctions
+  // for fleet cars are still placeholder screens.
+  "unvalidated modules": [/\bauctions?\b/i, /\bbids?\b/i, /ownership transfer/i],
   "transport (not verified)": [/passenger app/i, /parent app/i, /live trip/i, /flight tracking/i, /trip tracking/i, /student tracking/i],
   "leasing (not claimed)": [/IFRS/i, /residual value/i, /credit scor/i],
   "security certifications (none held)": [/\bISO[ -]?\d{4,5}/i, /\bSOC ?[12]\b/i, /\bPCI\b/, /certif(ied|ication)/i, /\bHIPAA\b/, /GDPR[- ]compliant/i],
@@ -147,6 +148,8 @@ log("/solutions/finance-accounting says e-invoices are not sent yet",
   /not connected to an Accredited Service Provider today/i.test(scanOf("/solutions/finance-accounting")));
 log("/solutions/portals-mobile-apps says the Apple app is not available yet",
   /Apple version of the app is not available yet/i.test(scanOf("/solutions/portals-mobile-apps")));
+log("/solutions/car-sales says dealer deals are not posted to the ledger by themselves",
+  /Dealer deals are posted by finance today/i.test(scanOf("/solutions/car-sales")));
 // the social image is a PNG, so check the words drawn into it at the source
 {
   const { readFileSync } = await import("node:fs");

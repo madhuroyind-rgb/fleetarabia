@@ -5,15 +5,15 @@ import { MODULE_ICONS } from "@/lib/modules";
 import { SITE_URL } from "@/lib/site";
 import EnterprisePage from "@/components/EnterprisePage";
 import {
+  BadgeDollarSign,
   BookOpen,
   BriefcaseBusiness,
   Building2,
-  Bus,
   CarFront,
+  CarTaxiFront,
   ChartColumn,
   ClipboardCheck,
   Cloud,
-  Globe,
   Handshake,
   KeyRound,
   Layers,
@@ -107,8 +107,8 @@ export default function PlatformPage() {
               { icon: ClipboardCheck, title: "Vehicle inspection", text: "Handover and return inspections with photos, signatures, fuel level and damage marked on a diagram.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection →" },
               { icon: Wrench, title: "Workshop management", text: "The workshop ERP: from service booking and receipt to estimate, job card, quality check, release and invoice.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
               { icon: ReceiptText, title: "Billing & invoicing", text: "Invoices raised from the contract, UAE VAT on every line, credit notes and customer statements.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
-              { icon: Bus, title: "Chauffeur & transport", text: "The transport ERP: inquiries, quotations, dispatch, trips, school transport and contract billing.", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Transport →" },
-              { icon: Globe, title: "Portals & mobile app", text: "The customer portal, online booking for private customers, and the Android app for the field.", href: "/solutions/portals-mobile-apps", linkLabel: "Portals & Mobile Apps →" },
+              { icon: CarTaxiFront, title: "Chauffeur & limousine", text: "The transport ERP: inquiries, quotations, dispatch, trips with a driver, and contract billing.", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Limousine →" },
+              { icon: BadgeDollarSign, title: "Car sales", text: "Sell the cars that leave your fleet, or run a dealership with stock, quotations and trade-in.", href: "/solutions/car-sales", linkLabel: "Car Sales →" },
             ],
           },
           {
@@ -139,11 +139,11 @@ export default function PlatformPage() {
           {
             eyebrow: "In the Field and for Customers",
             title: "Beyond the office browser",
-            text: "Staff in the field use the Android app; business customers use the customer portal; new customers can be onboarded by scanning their documents.",
+            text: "Staff in the field use the Android app; business customers use the customer portal, and private customers can book online; new customers can be onboarded by scanning their documents.",
             variant: "dark",
             items: [
               { icon: Smartphone, title: "Android app", text: "Vehicle inspections, trips, workshop jobs and approvals for drivers, technicians and operations staff." },
-              { icon: Handshake, title: "Customer portal", text: "Business customers see their invoices, statements and contracts and raise requests." },
+              { icon: Handshake, title: "Customer portal", text: "Business customers see their invoices, statements and contracts and raise requests.", href: "/solutions/portals-mobile-apps", linkLabel: "Portals & Mobile Apps →" },
               { icon: ClipboardCheck, title: "Document scanning", text: "Customer ID and license scans fill in the onboarding form; a person confirms the values." },
               { icon: ChartColumn, title: "Dashboards and reports", text: "Dashboards and reports that read the same records the teams work in." },
             ],

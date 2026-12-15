@@ -1,8 +1,8 @@
 import {
   BriefcaseBusiness,
   Building2,
-  Bus,
   Car,
+  CarFront,
   CarTaxiFront,
   ChartColumn,
   Fuel,
@@ -23,8 +23,8 @@ import {
 export const MODULE_ICONS: Record<string, LucideIcon> = {
   "Car Rental Management": Car,
   "Leasing Management": KeyRound,
-  "Chauffeur & Transport": CarTaxiFront,
-  "Bus Transportation": Bus,
+  "Chauffeur & Limousine": CarTaxiFront,
+  "Car Sales": CarFront,
   "Workshop Management": Wrench,
   "Business Intelligence & Analytics": ChartColumn,
   "Vehicle Damage & Claims (VDR)": ShieldAlert,

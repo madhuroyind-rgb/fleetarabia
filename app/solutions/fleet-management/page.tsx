@@ -138,6 +138,7 @@ export default function FleetManagementPage() {
             items: [
               { icon: Wrench, title: "Workshop", text: "Servicing and repairs for the vehicles in the register.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
               { icon: MapPin, title: "GPS tracking server", text: "A Traccar GPS tracking server can be connected, configured during implementation.", href: "/integrations#gps", linkLabel: "Integrations →" },
+              { icon: CarFront, title: "Car sales", text: "Valuation, price approval and invoice when a car leaves the fleet.", href: "/solutions/car-sales", linkLabel: "Car Sales →" },
               { icon: Layers, title: "The cloud ERP", text: "Vehicles, contracts and finance in one system.", href: "/platform", linkLabel: "Cloud ERP →" },
             ],
           },

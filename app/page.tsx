@@ -4,8 +4,8 @@ import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
-  Bus,
   Car,
+  CarFront,
   CarTaxiFront,
   Check,
   Cloud,
@@ -69,16 +69,16 @@ const solutions = [
     text: "Lease contracts, corporate billing, renewals, installments, long-term agreements and lifecycle control.",
   },
   {
-    icon: MODULE_ICONS["Chauffeur & Transport"],
+    icon: MODULE_ICONS["Chauffeur & Limousine"],
     short: "Chauffeur",
-    title: "Chauffeur & Transport",
+    title: "Chauffeur & Limousine",
     text: "Transport inquiries, quotations, bookings, dispatch board and trips, billed per trip, hour, day or kilometer.",
   },
   {
-    icon: MODULE_ICONS["Bus Transportation"],
-    short: "Bus Transport",
-    title: "Bus Transportation",
-    text: "Route planning, schedules, driver allocation, vehicle assignment and transport operations control.",
+    icon: MODULE_ICONS["Car Sales"],
+    short: "Car Sales",
+    title: "Car Sales",
+    text: "Sell fleet cars with valuation, price approval, sales order and invoice, or run a dealership with stock and trade-in.",
   },
   {
     icon: MODULE_ICONS["Workshop Management"],
@@ -158,8 +158,8 @@ const solutions = [
 const SOLUTION_PAGES: Record<string, string> = {
   "Car Rental Management": "/solutions/car-rental-software",
   "Leasing Management": "/solutions/fleet-leasing",
-  "Chauffeur & Transport": "/solutions/chauffeur-transport",
-  "Bus Transportation": "/solutions/chauffeur-transport",
+  "Chauffeur & Limousine": "/solutions/chauffeur-transport",
+  "Car Sales": "/solutions/car-sales",
   "Workshop Management": "/solutions/workshop-management",
   "Vehicle Damage & Claims (VDR)": "/solutions/vehicle-inspection",
   "Billing & Revenue Management": "/solutions/billing-finance",
@@ -178,7 +178,8 @@ const SOLUTION_PAGES: Record<string, string> = {
 const DESTINATION_NAMES: Record<string, string> = {
   "/solutions/car-rental-software": "Car Rental Software",
   "/solutions/fleet-leasing": "Fleet Leasing",
-  "/solutions/chauffeur-transport": "Chauffeur & Transport",
+  "/solutions/chauffeur-transport": "Chauffeur & Limousine",
+  "/solutions/car-sales": "Car Sales",
   "/solutions/workshop-management": "Workshop Management",
   "/solutions/vehicle-inspection": "Vehicle Inspection",
   "/solutions/billing-finance": "Billing & Invoicing",
@@ -229,13 +230,14 @@ const integrations = [
   { label: "Cloud-Hosted", icon: Cloud },
 ];
 
-// Owner's order (2026-09-27). Left out until true: Limousine (placeholder screen) and
+// Owner's order (2026-09-27). Limousine runs in the Transport module (owner, 2026-12-16). Left out until true:
 // Loyalty (unmerged branch); "AI Analytics" is shown as Dashboards & Reports (no AI).
 const industries = [
   { label: "Car Rental", icon: Car, href: "/solutions/car-rental-software" },
   { label: "Leasing", icon: KeyRound, href: "/solutions/fleet-leasing" },
   { label: "Chauffeur", icon: CarTaxiFront, href: "/solutions/chauffeur-transport" },
-  { label: "Bus Transport", icon: Bus, href: "/solutions/chauffeur-transport" },
+  { label: "Limousine", icon: CarTaxiFront, href: "/solutions/chauffeur-transport" },
+  { label: "Car Sales", icon: CarFront, href: "/solutions/car-sales" },
   { label: "Finance", icon: Landmark, href: "/solutions/finance-accounting" },
   { label: "Workshop", icon: Wrench, href: "/solutions/workshop-management" },
   { label: "CRM", icon: Users, href: "/solutions/crm-sales" },

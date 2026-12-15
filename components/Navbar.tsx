@@ -27,11 +27,12 @@ const nav: NavItem[] = [
     href: "/solutions",
     groups: [
       {
-        title: "Rental & Leasing",
+        title: "Rental & Car Sales",
         links: [
           { label: "Car Rental", href: "/solutions/car-rental-software" },
           { label: "Fleet Leasing", href: "/solutions/fleet-leasing" },
-          { label: "Chauffeur & Transport", href: "/solutions/chauffeur-transport" },
+          { label: "Chauffeur & Limousine", href: "/solutions/chauffeur-transport" },
+          { label: "Car Sales", href: "/solutions/car-sales" },
         ],
       },
       {

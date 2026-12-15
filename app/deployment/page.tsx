@@ -128,7 +128,7 @@ export default function DeploymentPage() {
               { title: "Vehicle Rental & Leasing" },
               { title: "Fleet & Driver Management" },
               { title: "Workshop Management" },
-              { title: "Chauffeur & Transport" },
+              { title: "Chauffeur & Limousine" },
               { title: "Finance & Billing" },
               { title: "Fuel-Card Statement Imports" },
               { title: "Dashboards & Reporting" },

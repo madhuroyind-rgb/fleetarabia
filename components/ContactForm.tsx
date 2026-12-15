@@ -7,6 +7,8 @@ const inquiryAreas = [
   "Book a Demo",
   "Car Rental Software",
   "Fleet Leasing",
+  "Chauffeur & Limousine",
+  "Car Sales",
   "Workshop Management",
   "Finance & Accounting",
   "CRM & Sales",

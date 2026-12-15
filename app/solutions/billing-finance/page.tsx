@@ -68,7 +68,7 @@ export default function BillingFinancePage() {
               { icon: CarFront, title: "Rental invoices", text: "Generate rental invoices in bulk, or a summary invoice for a customer.", href: "/solutions/car-rental-software", linkLabel: "Car Rental Software →" },
               { icon: FileText, title: "Lease billing", text: "Preview and generate recurring lease invoices from the lease agreements.", href: "/solutions/fleet-leasing", linkLabel: "Fleet Leasing →" },
               { icon: ReceiptText, title: "Salik invoicing", text: "Invoice imported Salik crossings to the agreement that had the vehicle." },
-              { icon: Truck, title: "Transport contracts", text: "Preview and generate invoices for transport contracts, per trip, hour, day or kilometer.", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Transport →" },
+              { icon: Truck, title: "Transport contracts", text: "Preview and generate invoices for transport contracts, per trip, hour, day or kilometer.", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Limousine →" },
             ],
           },
           {

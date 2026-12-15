@@ -30,12 +30,12 @@ export default function SolutionsPage() {
         caption: "Sixteen modules, one platform",
         groups: [
           {
-            title: "Rental & Transport",
+            title: "Rental, Transport & Sales",
             items: [
               { label: "Car Rental", icon: MODULE_ICONS["Car Rental Management"] },
               { label: "Leasing", icon: MODULE_ICONS["Leasing Management"] },
-              { label: "Chauffeur", icon: MODULE_ICONS["Chauffeur & Transport"] },
-              { label: "Bus Transport", icon: MODULE_ICONS["Bus Transportation"] },
+              { label: "Chauffeur & Limousine", icon: MODULE_ICONS["Chauffeur & Limousine"] },
+              { label: "Car Sales", icon: MODULE_ICONS["Car Sales"] },
             ],
           },
           {
@@ -70,15 +70,15 @@ export default function SolutionsPage() {
       finalCtaTitle="Not sure which modules you need? Ask us."
       sections={[
         {
-          eyebrow: "Rental and Transport",
+          eyebrow: "Rental, Transport and Sales",
           anchors: true,
           title: "The business your customers see",
-          text: "From the first booking to the last invoice of a contract.",
+          text: "From the first booking until the car is sold.",
           items: [
             { icon: MODULE_ICONS["Car Rental Management"], title: "Car Rental Management", href: "/solutions/car-rental-software", linkLabel: "Car Rental Software →", text: "Manage reservations, quotations, agreements, vehicle allocation, pricing, invoicing, extensions, returns, replacements, toll and traffic fine charges, and customer billing." },
             { icon: MODULE_ICONS["Leasing Management"], title: "Leasing Management", href: "/solutions/fleet-leasing", linkLabel: "Fleet Leasing →", text: "Corporate leasing from quotation and customer acceptance to lease agreements, recurring billing with excess mileage, replacement vehicles, workshop visits and return inspection." },
-            { icon: MODULE_ICONS["Chauffeur & Transport"], title: "Chauffeur & Transport", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Transport →", text: "Take transport inquiries, send quotations, book and dispatch trips to drivers, and bill per trip, hour, day or kilometer." },
-            { icon: MODULE_ICONS["Bus Transportation"], title: "Bus Transportation", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Transport →", text: "Plan routes and school-run schedules, generate trips, assign drivers and vehicles, record driver attendance and bill transport contracts." },
+            { icon: MODULE_ICONS["Chauffeur & Limousine"], title: "Chauffeur & Limousine", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Limousine →", text: "Take chauffeur and limousine inquiries, send quotations, book and dispatch trips to drivers, and bill per trip, hour, day or kilometer." },
+            { icon: MODULE_ICONS["Car Sales"], title: "Car Sales", href: "/solutions/car-sales", linkLabel: "Car Sales →", text: "Sell the cars that leave your fleet with valuation, approval levels, sales order and invoice. For dealers: stock, leads, quotations, trade-in and delivery." },
           ],
         },
         {

@@ -136,7 +136,7 @@ export default function FinanceAccountingPage() {
               { icon: Building2, title: "Asset register", text: "Vehicles, IT, furniture, equipment and buildings, with plate or serial number, location and supplier." },
               { icon: TrendingDown, title: "Monthly depreciation", text: "Straight line or declining balance by category. Preview the month, then post one journal for all assets." },
               { icon: RefreshCw, title: "Transfer and revalue", text: "Move an asset to another location, change its cost or revalue it, with the reason on record." },
-              { icon: Trash2, title: "Sale or write-off", text: "Record the date and the amount received. The gain or loss is worked out and posted." },
+              { icon: Trash2, title: "Sale or write-off", text: "Record the date and the amount received. The gain or loss is worked out and posted.", href: "/solutions/car-sales", linkLabel: "Car Sales →" },
             ],
           },
           {

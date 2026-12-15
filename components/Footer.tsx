@@ -15,7 +15,8 @@ const columns: { title: string; items: FooterLink[] }[] = [
     items: [
       { label: "Car Rental Software", href: "/solutions/car-rental-software" },
       { label: "Fleet Leasing", href: "/solutions/fleet-leasing" },
-      { label: "Chauffeur & Transport", href: "/solutions/chauffeur-transport" },
+      { label: "Chauffeur & Limousine", href: "/solutions/chauffeur-transport" },
+      { label: "Car Sales", href: "/solutions/car-sales" },
       { label: "Fleet Management", href: "/solutions/fleet-management" },
       { label: "Vehicle Inspection", href: "/solutions/vehicle-inspection" },
       { label: "Workshop Management", href: "/solutions/workshop-management" },

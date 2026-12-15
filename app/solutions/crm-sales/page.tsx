@@ -29,7 +29,7 @@ import {
 
 // Claims checked in the ERP code on 2026-12-16 (docs/seo/product-fact-validation.md section I).
 // Not claimed: sending campaigns, WhatsApp or social inboxes (no channel is connected), and
-// selling used vehicles (several of those screens are still placeholders).
+// selling vehicles (that is its own page: /solutions/car-sales).
 const PATH = "/solutions/crm-sales";
 const TITLE = "CRM & Sales Software for Car Rental and Leasing | FleetArabia";
 const DESCRIPTION =

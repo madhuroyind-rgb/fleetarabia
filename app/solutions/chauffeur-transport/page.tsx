@@ -3,7 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import EnterprisePage from "@/components/EnterprisePage";
 import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
 import {
-  Bus,
+  CarFront,
   CalendarDays,
   ClipboardList,
   FileSignature,
@@ -21,13 +21,15 @@ import {
 
 // Priority 2 (final-page-implementation-spec.md §2.8): capability language only, no availability
 // or go-live claim. Everything here is class A code in docs/seo/product-fact-validation.md.
-// NOT claimed: limousine as a product, airport transfers, flight tracking, a passenger or parent
+// LIMOUSINE (owner, 2026-12-16): a limousine job runs through the same inquiry, quotation, booking,
+// dispatch, trip and invoice. There is no separate limousine screen, so do not describe one.
+// NOT claimed: airport transfers, flight tracking, a passenger or parent
 // app, staff transport as a feature, route optimisation, live trip tracking or GPS, student
 // tracking or RFID attendance.
 const PATH = "/solutions/chauffeur-transport";
-const TITLE = "Chauffeur & Bus Transport Software | FleetArabia";
+const TITLE = "Chauffeur & Limousine Management Software | FleetArabia";
 const DESCRIPTION =
-  "Transport inquiries, quotations, bookings, dispatch, trips, driver attendance and school-run schedules, billed per trip, hour, day or kilometer, in one system.";
+  "Chauffeur and limousine jobs from inquiry to invoice: quotations, bookings, dispatch, trips and driver attendance, billed per trip, hour, day or kilometer.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -42,12 +44,12 @@ export default function ChauffeurTransportPage() {
       <JsonLd data={webPageJsonLd(PATH, TITLE, DESCRIPTION)} />
       <JsonLd data={breadcrumbJsonLd(PATH)} />
       <EnterprisePage
-        eyebrow="Chauffeur & Transport"
-        title="Chauffeur and bus transport,"
+        eyebrow="Chauffeur & Limousine"
+        title="Chauffeur and limousine services,"
         highlight="from inquiry to billed trip"
-        description="The Transport module takes a job from the first inquiry to the invoice: quotation, booking, dispatch to a driver and vehicle, the trip itself, and billing per trip, hour, day, kilometer or passenger. School transport has its own students, terms and route schedules."
+        description="The Transport module takes a job from the first inquiry to the invoice: quotation, booking, dispatch to a driver and vehicle, the trip itself, and billing per trip, hour, day, kilometer or passenger. A single limousine ride and a monthly contract with a driver use the same steps."
         secondaryCta={{ label: "See the Cloud ERP", href: "/platform" }}
-        proofPoints={["Inquiry to Invoice", "Dispatch Board", "School Transport"]}
+        proofPoints={["Inquiry to Invoice", "Dispatch Board", "Trips in the Driver App"]}
         visual={{
           kind: "flow",
           caption: "One transport job",
@@ -79,28 +81,16 @@ export default function ChauffeurTransportPage() {
             text: "Vehicles are assigned with a check for clashes, and drivers see and update their trips in the Android app.",
             variant: "dark",
             items: [
-              { icon: Bus, title: "Vehicle assignment", text: "Assign vehicles to trips, with a check that the vehicle is not already booked at that time." },
+              { icon: CarFront, title: "Vehicle assignment", text: "Assign vehicles to trips, with a check that the vehicle is not already booked at that time." },
               { icon: IdCard, title: "Driver master", text: "Keep the transport drivers and their details.", href: "/solutions/fleet-management#drivers", linkLabel: "Driver records →" },
               { icon: UserCheck, title: "Driver attendance", text: "Record driver attendance for each day." },
               { icon: Smartphone, title: "Trips in the driver app", text: "Drivers see their trips in the Android app and move each trip to its next step." },
             ],
           },
           {
-            eyebrow: "School Transport",
-            title: "School runs planned around the school year",
-            text: "School transport has its own records: the students, the school terms and holidays, and the route schedules that trips are generated from.",
-            items: [
-              { icon: GraduationCap, title: "Students", text: "Each student with their pickup and drop-off points." },
-              { icon: CalendarDays, title: "Terms and holidays", text: "School terms and holidays, so trips are not generated on days off." },
-              { icon: Route, title: "Route schedules", text: "Route schedules with pickup times, from the route master." },
-              { icon: ClipboardList, title: "Generated trips", text: "Generate the trips from the schedules, with a vehicle clash check." },
-            ],
-          },
-          {
             eyebrow: "Contracts and Billing",
             title: "Billed the way the contract says",
             text: "Transport contracts carry their billing basis. Preview what will be invoiced, generate the invoice, and record the payment against it.",
-            variant: "dark",
             columns: 2,
             items: [
               { icon: FileText, title: "Billing bases", text: "Per trip, hour, day, kilometer or passenger, or a monthly or fixed amount." },
@@ -109,6 +99,7 @@ export default function ChauffeurTransportPage() {
           },
           {
             eyebrow: "Who Uses It",
+            variant: "dark",
             title: "The people behind a transport job",
             text: "Each role works on the same job, from inquiry to invoice.",
             items: [
@@ -122,12 +113,23 @@ export default function ChauffeurTransportPage() {
             eyebrow: "What Changes Day to Day",
             title: "Jobs that do not fall between teams",
             text: "Each of these follows directly from how the Transport module is built.",
-            variant: "dark",
             items: [
               { icon: FileSignature, title: "The quotation becomes the work", text: "An accepted quotation is converted into the trip or the contract." },
-              { icon: Bus, title: "No vehicle booked twice", text: "Vehicle assignment checks for a clash before it is saved." },
-              { icon: CalendarDays, title: "School holidays are respected", text: "School trips are not generated on holidays or outside the term." },
+              { icon: CarFront, title: "No vehicle booked twice", text: "Vehicle assignment checks for a clash before it is saved." },
+              { icon: Smartphone, title: "The driver knows the job", text: "The trip is in the driver's app, so nobody reads it out on the phone." },
               { icon: FileText, title: "Contracts bill as agreed", text: "Each contract is invoiced on its own billing basis." },
+            ],
+          },
+          {
+            eyebrow: "School Transport",
+            title: "School runs planned around the school year",
+            text: "School transport has its own records: the students, the school terms and holidays, and the route schedules that trips are generated from.",
+            variant: "dark",
+            items: [
+              { icon: GraduationCap, title: "Students", text: "Each student with their pickup and drop-off points." },
+              { icon: CalendarDays, title: "Terms and holidays", text: "School terms and holidays, so trips are not generated on days off." },
+              { icon: Route, title: "Route schedules", text: "Route schedules with pickup times, from the route master." },
+              { icon: ClipboardList, title: "Generated trips", text: "Generate the trips from the schedules, with a vehicle clash check." },
             ],
           },
           {
@@ -142,11 +144,13 @@ export default function ChauffeurTransportPage() {
           },
           {
             eyebrow: "FAQ",
-            title: "Chauffeur and transport: common questions",
+            title: "Chauffeur and limousine: common questions",
             text: "Short answers about what the Transport module does.",
             variant: "dark",
             columns: 2,
             items: [
+              { title: "Is it suitable for a limousine company?", text: "Yes. Limousine and chauffeur jobs are quoted, booked, dispatched to a driver and billed in the same Transport module." },
+              { title: "Can we run a monthly contract with a driver?", text: "Yes. A contract can be billed by the month or as a fixed amount, with its trips recorded under it." },
               { title: "Can a quotation become a contract?", text: "Yes. A quotation can be converted into a single trip or into a contract for repeated work." },
               { title: "How are school runs scheduled around terms and holidays?", text: "Trips are generated from route schedules, skipping the holidays set for the school term." },
               { title: "How do drivers see their trips?", text: "In the Android app, where they also move each trip to its next step." },
@@ -155,7 +159,7 @@ export default function ChauffeurTransportPage() {
           },
         ]}
         finalCtaTitle="See a transport job from inquiry to invoice"
-        finalCtaText="Tell us how chauffeur or bus work is booked and billed today, and we'll walk you through the Transport module."
+        finalCtaText="Tell us how chauffeur or limousine work is booked and billed today, and we'll walk you through the Transport module."
       />
     </>
   );

@@ -40,7 +40,7 @@ export default function ErpSelectionChecklistPage() {
         <GuideSection title="1. Write down what you need before you see a demo">
           <p>One page is enough. Include:</p>
           <ul className="list-disc space-y-1.5 pl-5">
-            <li>What you do: daily rental, monthly rental, leasing, chauffeur, buses, your own workshop.</li>
+            <li>What you do: daily rental, monthly rental, leasing, chauffeur, limousine, your own workshop.</li>
             <li>How many vehicles, branches, companies and users you have now, and expect in three years.</li>
             <li>The three problems that cost you the most today.</li>
             <li>What must stay as it is, and what you are happy to change.</li>

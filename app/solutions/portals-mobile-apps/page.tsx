@@ -102,7 +102,7 @@ export default function PortalsMobileAppsPage() {
             text: "The office works in a browser. Drivers, technicians and supervisors need something that fits in a pocket.",
             items: [
               { icon: ClipboardCheck, title: "Vehicle inspections", text: "Handover and return with photos, fuel level, damage marks and the customer's signature.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection →" },
-              { icon: Route, title: "Trips for drivers", text: "The driver sees the trips and school runs of the day and records each step.", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Transport →" },
+              { icon: Route, title: "Trips for drivers", text: "The driver sees the trips of the day and records each step.", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Limousine →" },
               { icon: Wrench, title: "Workshop jobs", text: "Receive a vehicle, follow the job card, and record quality check and release.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
               { icon: CheckCheck, title: "Approvals", text: "Managers approve, reject or send back a request, with the papers in front of them." },
               { icon: CloudUpload, title: "Weak signal", text: "Work that cannot be sent waits in an outbox on the phone and goes when the connection is back." },

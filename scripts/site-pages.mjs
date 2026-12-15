@@ -8,6 +8,7 @@ export const SOLUTION_PAGES = [
   "/solutions/workshop-management",
   "/solutions/billing-finance",
   "/solutions/chauffeur-transport",
+  "/solutions/car-sales",
   "/solutions/finance-accounting",
   "/solutions/crm-sales",
   "/solutions/procurement-inventory",

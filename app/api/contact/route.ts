@@ -89,7 +89,9 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL || "sales@fleetarabia.com";
+  // Fixed on purpose (owner, 2026-12-15): every enquiry goes to sales@. A host setting
+  // still pointing at the removed info@ mailbox silently lost enquiries.
+  const toEmail = "sales@fleetarabia.com";
   const fromEmail = process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
 
   if (!apiKey) {

@@ -40,9 +40,9 @@ export default function FleetLeasingPage() {
       <JsonLd data={breadcrumbJsonLd(PATH)} />
       <EnterprisePage
         eyebrow="Fleet Leasing Software"
-        title="Fleet leasing software,"
-        highlight="from quotation to financial reporting"
-        description="FleetArabia takes a corporate lease from the first quotation to recurring billing: the customer accepts the quotation by link, the quotation becomes lease agreements, and the lease is billed, serviced and closed in the same cloud ERP as the rest of your fleet."
+        title="Vehicle and fleet leasing software,"
+        highlight="from quotation to recurring billing"
+        description="FleetArabia is vehicle leasing software that takes a corporate lease from the first quotation to its recurring invoices: the customer accepts the quotation by link, the quotation becomes lease agreements, and the lease is billed, serviced and closed in the same cloud ERP as the rest of your fleet."
         secondaryCta={{ label: "See the Cloud ERP", href: "/platform" }}
         proofPoints={["Lease Lifecycle Management", "Finance Built In", "Multi-Company & Multi-Branch Support"]}
         visual={{
@@ -138,11 +138,13 @@ export default function FleetLeasingPage() {
           },
           {
             eyebrow: "FAQ",
-            title: "Fleet leasing software: common questions",
+            title: "Vehicle leasing software: common questions",
             text: "Short answers about what the leasing module does.",
             variant: "dark",
             columns: 2,
             items: [
+              { title: "Does it handle long-term vehicle leases?", text: "Yes. A long-term vehicle lease is billed period by period from its lease agreement, and its replacement vehicles and workshop visits are recorded against it." },
+              { title: "Can vehicle leasing and car rental run in one system?", text: "Yes. Leases and short or monthly rentals share the same vehicles, customers and finance." },
               { title: "Can the customer accept a quotation online?", text: "Yes. The quotation is sent with a link; the customer accepts it there and can attach their purchase order." },
               { title: "Can one quotation cover several vehicles?", text: "Yes. A quotation holds a fleet composition, and on acceptance it is converted into the lease agreements." },
               { title: "How is a replacement vehicle handled?", text: "A replacement vehicle is allocated against the lease, so the contract continues while the original vehicle is away." },

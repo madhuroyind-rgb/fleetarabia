@@ -43,7 +43,7 @@ export default function CarRentalSoftwarePage() {
         eyebrow="Car Rental Software"
         title="Car rental software,"
         highlight="from reservation to closed agreement"
-        description="FleetArabia runs a rental from the first reservation to the final invoice: rental agreements, handover and return inspections, replacement vehicles, Salik and traffic-fine charges, and UAE VAT on every invoice line, in one cloud ERP."
+        description="FleetArabia is a car rental system that runs a rental from the first booking to the final invoice: rental agreements, handover and return inspections, replacement vehicles, Salik and traffic-fine charges, and UAE VAT on every invoice line, in one cloud ERP."
         secondaryCta={{ label: "See the Cloud ERP", href: "/platform" }}
         proofPoints={["Daily & Monthly Rentals", "Salik & Fines Matched", "UAE VAT Invoicing"]}
         visual={{
@@ -65,7 +65,7 @@ export default function CarRentalSoftwarePage() {
             title: "Agreements that follow the vehicle",
             text: "A rental agreement is the record everything else hangs off: the vehicle, the customer, the inspections, the charges and the invoice. Counter staff open it from a reservation and keep it current until the vehicle comes back.",
             items: [
-              { icon: CalendarCheck, title: "Reservations", text: "Record reservations, and open the rental agreement when the customer arrives." },
+              { icon: CalendarCheck, title: "Reservations", text: "Staff record each booking as a reservation, and open the rental agreement when the customer arrives." },
               { icon: FileText, title: "Daily and monthly agreements", text: "Short rentals and monthly rental agreements are both handled as agreements against a vehicle and a customer." },
               { icon: RefreshCw, title: "Extensions and replacements", text: "Extend an open agreement, or swap in a replacement vehicle without closing the contract." },
               { icon: KeyRound, title: "Available vehicles and accessories", text: "See which vehicles are available at the branch and add accessories to the agreement." },
@@ -130,7 +130,7 @@ export default function CarRentalSoftwarePage() {
             title: "Where car rental connects",
             text: "Car rental shares its vehicles, customers and finance with the rest of FleetArabia.",
             items: [
-              { icon: KeyRound, title: "Long-term rentals and leases", text: "Corporate leases with quotations, acceptance and recurring billing.", href: "/solutions/fleet-leasing", linkLabel: "Fleet Leasing →" },
+              { icon: KeyRound, title: "Long-term rentals and leases", text: "Corporate leases with quotations, acceptance and recurring billing.", href: "/solutions/fleet-leasing", linkLabel: "Vehicle Leasing Software →" },
               { icon: Wrench, title: "Workshop", text: "Damage found at return can go to the workshop for repair.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
               { icon: Layers, title: "The cloud ERP", text: "Finance, VAT, roles and approvals in the same system as the counter.", href: "/platform", linkLabel: "Cloud ERP →" },
             ],

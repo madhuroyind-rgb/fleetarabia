@@ -44,8 +44,8 @@ export default function ResourcesPage() {
             { tag: "Guide", title: "Traffic Fines on Rental Cars", text: "Find who was driving, charge the fine and your fee correctly, and deal with black points and objections.", href: "/resources/traffic-fines-on-rental-cars-uae", linkLabel: "Read the Fines Guide →" },
             { tag: "Guide", title: "UAE VAT on Rental and Lease Invoices", text: "What a tax invoice must show, the 14-day rule, and how to treat tolls, fines, deposits and leases.", href: "/resources/uae-vat-car-rental-lease-invoices", linkLabel: "Read the VAT Guide →" },
             { tag: "Checklist", title: "Vehicle Handover Checklist", text: "What to check, which photos to take, and how to describe damage when a car goes out and when it comes back.", href: "/resources/vehicle-handover-inspection-checklist", linkLabel: "Open the Checklist →" },
-            { tag: "Guide", title: "Fleet Digital Transformation Guide", text: "Learn how to modernize rental, leasing, transportation, workshops and fleet operations using connected digital technologies.", href: "/resources/fleet-digital-transformation-guide", linkLabel: "Read Guide →" },
-            { tag: "Checklist", title: "ERP Integration Checklist", text: "A practical checklist for bringing fleet operations and finance together: process mapping, master data, what to connect, approvals and month-end testing.", href: "/resources/erp-integration-checklist", linkLabel: "Read Checklist →" },
+            { tag: "Guide", title: "Moving Off Spreadsheets", text: "Which file to replace first, how to clean your data, a plan for the first month, and five numbers to measure.", href: "/resources/fleet-digital-transformation-guide", linkLabel: "Read the Guide →" },
+            { tag: "Checklist", title: "How to Choose an ERP", text: "Questions for every supplier, seven cases to test in the demo, and what to agree before you sign.", href: "/resources/erp-integration-checklist", linkLabel: "Open the ERP Checklist →" },
           ],
         },
       ]}

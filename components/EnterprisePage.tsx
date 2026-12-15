@@ -134,7 +134,7 @@ function Hero({
       <div className={TEAL_PATTERN} />
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:54px_54px]" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-6 xl:grid-cols-[0.88fr_1.12fr]">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 sm:px-6 xl:grid-cols-[0.88fr_1.12fr]">
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-cyan-50">
             {eyebrow}
@@ -151,7 +151,7 @@ function Hero({
             {description}
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <Link href={primaryCta.href} className={PRIMARY_BUTTON}>
               {primaryCta.label}
               <ArrowRight aria-hidden="true" className={BUTTON_ARROW} />
@@ -163,7 +163,7 @@ function Hero({
             </Link>
           </div>
 
-          <div className="mt-8 grid max-w-2xl gap-4 border-t border-white/10 pt-6 sm:grid-cols-3">
+          <div className="mt-6 grid max-w-2xl gap-4 border-t border-white/10 pt-5 sm:grid-cols-3">
             {proofPoints.map((item) => (
               <div key={item} className="flex items-center gap-3">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-300/50 text-cyan-300">
@@ -192,6 +192,13 @@ function isTileTag(tag: string) {
 function PageSection({ section }: { section: Section }) {
   const variant = section.variant ?? "light";
   const onWhite = variant === "light";
+  // Three per row when that fills the rows and needs no more of them than four would.
+  const cardWidth =
+    section.columns === 2
+      ? ""
+      : [3, 5, 6, 9].includes(section.items.length)
+        ? "lg:w-[calc(33.333%-14px)]"
+        : "lg:w-[calc(25%-15px)]";
 
   const cardClass = onWhite
     ? "border-white/40 bg-white text-slate-950 shadow-xl shadow-black/[0.08] hover:shadow-2xl hover:shadow-black/15"
@@ -200,23 +207,23 @@ function PageSection({ section }: { section: Section }) {
   return (
     <section
       id={section.id}
-      className={`relative scroll-mt-24 overflow-hidden px-5 py-16 text-white sm:px-6 md:py-12 ${
+      className={`relative scroll-mt-24 overflow-hidden px-5 py-10 text-white sm:px-6 md:py-9 ${
         variant === "dark" ? "bg-[#065f5e]" : "bg-[#087674]"
       }`}
     >
       {variant !== "dark" && <div className={TEAL_PATTERN} />}
 
       <div className="relative mx-auto max-w-[77rem]">
-        <Reveal className="mx-auto mb-12 max-w-3xl text-center md:mb-9">
+        <Reveal className="mx-auto mb-7 max-w-3xl text-center md:mb-6">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-50">
             {section.eyebrow}
           </p>
 
-          <h2 className="mt-4 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
+          <h2 className="mt-2.5 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
             {section.title}
           </h2>
 
-          <p className="mt-5 leading-relaxed text-cyan-50">
+          <p className="mt-3 leading-relaxed text-cyan-50">
             {section.text}
           </p>
         </Reveal>
@@ -242,7 +249,7 @@ function PageSection({ section }: { section: Section }) {
             <Reveal
               key={item.title}
               delay={Math.min(index * 0.06, 0.24)}
-              className={`w-full md:w-[calc(50%-10px)] ${section.columns === 2 ? "" : "lg:w-[calc(25%-15px)]"}`}
+              className={`w-full md:w-[calc(50%-10px)] ${cardWidth}`}
             >
               <article
                 id={section.anchors ? slugify(item.title) : undefined}
@@ -251,7 +258,7 @@ function PageSection({ section }: { section: Section }) {
                 {item.icon ? (
                   <div
                     aria-hidden="true"
-                    className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl ${
+                    className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl ${
                       onWhite ? "bg-[#087674]/10 text-[#087674] ring-1 ring-[#087674]/10" : "bg-white/15 text-white ring-1 ring-white/20"
                     }`}
                   >
@@ -307,7 +314,7 @@ function PageSection({ section }: { section: Section }) {
 
 function FinalCTA({ title, text }: { title: string; text: string }) {
   return (
-    <section className="relative overflow-hidden bg-[#087674] px-5 py-16 text-center text-white sm:px-6 md:py-12">
+    <section className="relative overflow-hidden bg-[#087674] px-5 py-10 text-center text-white sm:px-6 md:py-9">
       <div className={TEAL_PATTERN} />
 
       <Reveal className="relative mx-auto max-w-4xl">
@@ -315,13 +322,13 @@ function FinalCTA({ title, text }: { title: string; text: string }) {
           Start the Conversation
         </p>
 
-        <h2 className="mt-5 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
+        <h2 className="mt-2.5 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
           {title}
         </h2>
 
-        <p className="mt-5 text-base leading-relaxed text-cyan-50">{text}</p>
+        <p className="mt-3 text-base leading-relaxed text-cyan-50">{text}</p>
 
-        <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+        <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
           <Link href="/contact#demo-form" className={PRIMARY_BUTTON}>
             Book a Demo
             <ArrowRight aria-hidden="true" className={BUTTON_ARROW} />

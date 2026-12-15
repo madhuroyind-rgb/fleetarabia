@@ -127,10 +127,10 @@ export default function IntegrationsPage() {
 
 function PageHeader() {
   return (
-    <section className="relative overflow-hidden bg-[#087674] px-5 sm:px-6 py-16 text-white md:py-12">
+    <section className="relative overflow-hidden bg-[#087674] px-5 sm:px-6 py-10 text-white md:py-9">
       <TealPattern />
 
-      <div className="relative mx-auto grid max-w-[77rem] items-center gap-12 xl:grid-cols-[0.9fr_1.1fr]">
+      <div className="relative mx-auto grid max-w-[77rem] items-center gap-8 xl:grid-cols-[0.9fr_1.1fr]">
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-[0.28em] text-cyan-50">
             Integrations &amp; Data Imports
@@ -146,7 +146,7 @@ function PageHeader() {
             a Traccar GPS tracking server, and runs on REST APIs.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <Link href="/contact#demo-form" className="inline-flex justify-center rounded-md bg-white px-7 py-3 text-sm font-black text-[#087674] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-cyan-50">
               Talk to an Integration Expert →
             </Link>
@@ -156,7 +156,7 @@ function PageHeader() {
             </Link>
           </div>
 
-          <div className="mt-8 grid max-w-2xl gap-4 border-t border-white/15 pt-6 sm:grid-cols-3">
+          <div className="mt-6 grid max-w-2xl gap-4 border-t border-white/15 pt-6 sm:grid-cols-3">
             {["REST APIs", "File & Data Imports", "Enterprise Ready"].map((item) => (
               <div key={item} className="flex items-center gap-3">
                 <span className="h-2 w-2 rounded-full bg-cyan-200" />
@@ -214,7 +214,7 @@ function IntegrationVisual() {
 
 function EcosystemSection() {
   return (
-    <section className="relative overflow-hidden bg-[#087674] px-5 sm:px-6 py-16 text-white md:py-12">
+    <section className="relative overflow-hidden bg-[#087674] px-5 sm:px-6 py-10 text-white md:py-9">
       <TealPattern />
 
       <div className="relative mx-auto max-w-[77rem]">
@@ -250,7 +250,7 @@ function EcosystemSection() {
 
 function PlatformIntegrationsSection() {
   return (
-    <section className="relative overflow-hidden bg-[#087674] px-5 sm:px-6 py-16 text-white md:py-12">
+    <section className="relative overflow-hidden bg-[#087674] px-5 sm:px-6 py-10 text-white md:py-9">
       <div className="relative mx-auto max-w-[77rem]">
         <SectionHeader
           eyebrow="Platform Integrations"
@@ -259,7 +259,7 @@ function PlatformIntegrationsSection() {
           light
         />
 
-        <div className="mt-10">
+        <div className="mt-7">
           <h3 className="text-xs font-black uppercase tracking-[0.22em] text-cyan-50">
             Supported Imports &amp; Connections
           </h3>
@@ -274,7 +274,7 @@ function PlatformIntegrationsSection() {
           </div>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-8">
           <h3 className="text-xs font-black uppercase tracking-[0.22em] text-cyan-50">
             Why FleetArabia Integration?
           </h3>
@@ -295,7 +295,7 @@ function PlatformIntegrationsSection() {
 
 function UaeImportsSection() {
   return (
-    <section className="relative overflow-hidden bg-[#087674] px-5 sm:px-6 py-16 text-white md:py-12">
+    <section className="relative overflow-hidden bg-[#087674] px-5 sm:px-6 py-10 text-white md:py-9">
       <div className="relative mx-auto max-w-[77rem]">
         <SectionHeader
           eyebrow="Built for the UAE"
@@ -304,7 +304,7 @@ function UaeImportsSection() {
           light
         />
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-7 grid gap-6 md:grid-cols-2">
           {uaeImports.map((item, index) => (
             <Reveal key={item.title} delay={Math.min(index * 0.06, 0.3)}>
               <article id={item.id} className="h-full scroll-mt-28 rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:bg-white/[0.09]">
@@ -331,7 +331,7 @@ function UaeImportsSection() {
 
 function FinalCTA() {
   return (
-    <section className="relative overflow-hidden bg-[#087674] px-5 sm:px-6 py-16 text-center text-white md:py-12">
+    <section className="relative overflow-hidden bg-[#087674] px-5 sm:px-6 py-10 text-center text-white md:py-9">
       <TealPattern />
 
       <Reveal className="relative mx-auto max-w-4xl">
@@ -339,16 +339,16 @@ function FinalCTA() {
           Digital Connectivity
         </p>
 
-        <h2 className="mt-5 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
+        <h2 className="mt-2.5 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
           One system for your fleet and its data
         </h2>
 
-        <p className="mt-5 text-base leading-relaxed text-cyan-50">
+        <p className="mt-3 text-base leading-relaxed text-cyan-50">
           FleetArabia brings operations, finance, vehicles, drivers and customers into one
           cloud ERP, with outside data imported and matched instead of re-keyed.
         </p>
 
-        <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+        <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
           <Link href="/contact#demo-form" className="inline-flex justify-center rounded-md bg-white px-7 py-3 text-sm font-black text-[#087674] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-cyan-50">
             Book a Demo →
           </Link>
@@ -375,7 +375,7 @@ function SectionHeader({
   center?: boolean;
 }) {
   return (
-    <Reveal className={center ? "mx-auto mb-12 max-w-3xl text-center md:mb-9" : "max-w-3xl"}>
+    <Reveal className={center ? "mx-auto mb-7 max-w-3xl text-center md:mb-6" : "max-w-3xl"}>
       <p
         className={`text-xs font-bold uppercase tracking-[0.24em] ${
           light ? "text-cyan-50" : "text-blue-700"
@@ -383,11 +383,11 @@ function SectionHeader({
       >
         {eyebrow}
       </p>
-      <h2 className="mt-4 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
+      <h2 className="mt-2.5 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
         {title}
       </h2>
       <p
-        className={`mt-5 leading-relaxed ${
+        className={`mt-3 leading-relaxed ${
           light ? "text-cyan-50" : "text-slate-600"
         }`}
       >

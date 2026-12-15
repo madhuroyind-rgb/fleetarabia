@@ -15,7 +15,7 @@ export default function SitemapPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd("/sitemap")} />
-    <main className="fleet-teal-page bg-[#087674] px-5 sm:px-6 py-16 text-white">
+    <main className="fleet-teal-page bg-[#087674] px-5 sm:px-6 py-10 text-white">
       <div className="mx-auto max-w-3xl">
         <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-50">
           Sitemap
@@ -24,7 +24,7 @@ export default function SitemapPage() {
           All FleetArabia Pages
         </h1>
 
-        <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-7 grid gap-3 sm:grid-cols-2">
           {SITE_ROUTES.map((route) => (
             <li key={route.path}>
               <Link

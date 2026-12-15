@@ -66,7 +66,7 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <section id="demo-form" className="relative scroll-mt-24 overflow-hidden bg-[#087674] px-5 sm:px-6 py-14 text-white">
+      <section id="demo-form" className="relative scroll-mt-24 overflow-hidden bg-[#087674] px-5 sm:px-6 py-10 text-white">
         <div className="relative mx-auto max-w-3xl text-center">
           <div
             role="status"
@@ -103,26 +103,26 @@ export default function ContactForm() {
   }
 
   return (
-    <section id="demo-form" className="relative scroll-mt-24 overflow-hidden bg-[#087674] px-5 sm:px-6 py-14 text-white lg:flex lg:min-h-[100svh] lg:scroll-mt-0 lg:items-center lg:py-12">
+    <section id="demo-form" className="relative scroll-mt-24 overflow-hidden bg-[#087674] px-5 sm:px-6 py-10 text-white md:py-9 lg:scroll-mt-20">
       <div className="relative mx-auto max-w-3xl lg:grid lg:w-full lg:max-w-6xl lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-5">
-          <div className="mx-auto mb-10 max-w-2xl text-center lg:mx-0 lg:mb-0 lg:text-left">
+          <div className="mx-auto mb-6 max-w-2xl text-center lg:mx-0 lg:mb-0 lg:text-left">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-50">
               Get Started
             </p>
-            <h2 className="mt-4 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
+            <h2 className="mt-2.5 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
               Book your free demo
             </h2>
-            <p className="mt-5 leading-7 text-cyan-50 lg:hidden">
+            <p className="mt-3 leading-7 text-cyan-50 lg:hidden">
               See how FleetArabia fits your operations. Fill in the form below and our team
               will respond within 24 hours.
             </p>
-            <p className="mt-5 hidden text-lg leading-7 text-cyan-50 lg:block">
+            <p className="mt-3 hidden text-lg leading-7 text-cyan-50 lg:block">
               Tell us about your operation
             </p>
           </div>
 
-          <div className="mx-auto mb-8 grid max-w-xl gap-4 sm:grid-cols-3 lg:mx-0 lg:mb-0 lg:mt-8 lg:grid-cols-1 lg:gap-5">
+          <div className="mx-auto mb-6 grid max-w-xl gap-4 sm:grid-cols-3 lg:mx-0 lg:mb-0 lg:mt-6 lg:grid-cols-1 lg:gap-4">
             {trustPoints.map((item) => (
               <div key={item} className="flex items-center gap-2.5 lg:gap-3.5">
                 <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-cyan-300/50 text-xs text-cyan-300 lg:h-9 lg:w-9 lg:text-base">
@@ -133,7 +133,7 @@ export default function ContactForm() {
             ))}
           </div>
 
-          <p className="mt-8 hidden text-sm leading-6 text-cyan-50 lg:block">
+          <p className="mt-6 hidden text-sm leading-6 text-cyan-50 lg:block">
             Prefer to email us directly? Reach us at{" "}
             <a href="mailto:sales@fleetarabia.com" className="font-bold text-white underline underline-offset-4">
               sales@fleetarabia.com

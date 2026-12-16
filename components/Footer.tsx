@@ -171,7 +171,7 @@ export default function Footer() {
 
             <Link
               href="/contact#demo-form"
-              className="group mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-[#087674] shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-cyan-50"
+              className="group mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#ffc233] px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-[#ffd166]"
             >
               Book a Demo
               <ArrowRight aria-hidden="true" className="h-4 w-4 transition group-hover:translate-x-0.5" />

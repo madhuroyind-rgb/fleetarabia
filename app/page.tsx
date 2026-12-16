@@ -1,209 +1,90 @@
 import type { Metadata } from "next";
-import { pageOpenGraph } from "@/lib/seo";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BarChart3,
-  Car,
-  CarFront,
-  CarTaxiFront,
-  Check,
-  Cloud,
-  Eye,
-  Globe,
-  Handshake,
-  KeyRound,
-  Landmark,
-  MapPin,
-  MessageSquareText,
-  Network,
-  Plug,
-  ReceiptText,
-  Settings2,
-  ShoppingCart,
-  Smartphone,
-  Users,
-  Workflow as WorkflowIcon,
-  Wrench,
-} from "lucide-react";
+import { ArrowRight, Globe, Handshake, Smartphone } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import ConnectedVisual from "@/components/ConnectedVisual";
+import { pageOpenGraph } from "@/lib/seo";
 import { slugify } from "@/lib/slug";
 import { MODULE_ICONS } from "@/lib/modules";
+import dubaiRoad from "./_photos/dubai-road.jpg";
+import dubaiAerial from "./_photos/dubai-aerial.jpg";
+import carKeys from "./_photos/car-keys.jpg";
+import workshop from "./_photos/workshop.jpg";
+import officeDesk from "./_photos/office-desk.jpg";
 
+// Photos are CC0 (free for business use, no credit needed). Sources: docs/photos.md.
 // Title from docs/seo/final-page-implementation-spec.md §7; description and canonical come from the root layout.
 export const metadata: Metadata = {
   title: "Car Rental, Leasing & Fleet Management Software | FleetArabia",
   openGraph: pageOpenGraph("/"),
 };
 
-const outcomes = [
+type Module = { name: string; href: string };
+
+// The six modules most visitors come for, with room to explain them. The first three have a photo.
+const mainModules: (Module & { title: string; text: string; link: string; photo?: StaticImageData; alt?: string })[] = [
   {
-    icon: Settings2,
-    title: "Operational Control",
-    text: "Standardize rental, leasing, dispatch and workshop workflows across branches.",
+    name: "Car Rental Management",
+    title: "Car rental",
+    text: "Reservation, agreement, handover, return and invoice, for daily and monthly rentals.",
+    href: "/solutions/car-rental-software",
+    link: "Car Rental Software",
+    photo: carKeys,
+    alt: "A hand holding a car key",
   },
   {
-    icon: ReceiptText,
-    title: "Finance Built In",
-    text: "Billing, approvals, customer charges and VAT live in the same system as operations.",
+    name: "Workshop Management",
+    title: "Workshop",
+    text: "Service bookings, estimates, job cards and quality checks, until the car is back on the road.",
+    href: "/solutions/workshop-management",
+    link: "Workshop Management",
+    photo: workshop,
+    alt: "A technician in gloves working under a car",
   },
   {
-    icon: Eye,
-    title: "Management Visibility",
-    text: "Give leadership live dashboards of fleet status, utilization, revenue and performance.",
+    name: "Finance & Accounting",
+    title: "Finance",
+    text: "Ledger, payables, receivables, bank, fixed assets and the UAE VAT return.",
+    href: "/solutions/finance-accounting",
+    link: "Finance & Accounting",
+    photo: officeDesk,
+    alt: "A person writing in a notebook next to a laptop",
+  },
+  {
+    name: "Leasing Management",
+    title: "Leasing",
+    text: "From the quotation your customer accepts online to the monthly lease invoice.",
+    href: "/solutions/fleet-leasing",
+    link: "Fleet Leasing",
+  },
+  {
+    name: "Chauffeur & Limousine",
+    title: "Chauffeur and limousine",
+    text: "Bookings, dispatch board and trips, billed per trip, hour, day or kilometer.",
+    href: "/solutions/chauffeur-transport",
+    link: "Chauffeur & Limousine",
+  },
+  {
+    name: "Car Sales",
+    title: "Car sales",
+    text: "Sell cars from your fleet with valuation and price approval, or run a dealership.",
+    href: "/solutions/car-sales",
+    link: "Car Sales",
   },
 ];
 
-const solutions = [
-  {
-    icon: MODULE_ICONS["Car Rental Management"],
-    short: "Car Rental",
-    title: "Car Rental Management",
-    text: "Reservations, agreements, fleet availability, counter operations, billing and returns.",
-  },
-  {
-    icon: MODULE_ICONS["Leasing Management"],
-    short: "Leasing",
-    title: "Leasing Management",
-    text: "Lease contracts, corporate billing, renewals, installments, long-term agreements and lifecycle control.",
-  },
-  {
-    icon: MODULE_ICONS["Chauffeur & Limousine"],
-    short: "Chauffeur",
-    title: "Chauffeur & Limousine",
-    text: "Transport inquiries, quotations, bookings, dispatch board and trips, billed per trip, hour, day or kilometer.",
-  },
-  {
-    icon: MODULE_ICONS["Car Sales"],
-    short: "Car Sales",
-    title: "Car Sales",
-    text: "Sell fleet cars with valuation, price approval, sales order and invoice, or run a dealership with stock and trade-in.",
-  },
-  {
-    icon: MODULE_ICONS["Workshop Management"],
-    short: "Workshop",
-    title: "Workshop Management",
-    text: "Service bookings, estimates and approvals, job cards, technicians, quality checks and vehicle release.",
-  },
-  {
-    icon: MODULE_ICONS["Business Intelligence & Analytics"],
-    short: "Analytics",
-    title: "Business Intelligence & Analytics",
-    text: "Live dashboards, utilization trends, revenue and fleet performance reporting across branches and business units.",
-  },
-  {
-    icon: MODULE_ICONS["Vehicle Damage & Claims (VDR)"],
-    short: "Damage & Claims",
-    title: "Vehicle Damage & Claims (VDR)",
-    text: "Digital inspection, damage photos, condition reports, customer charges, claims and repair follow-up.",
-  },
-  {
-    icon: MODULE_ICONS["Billing & Revenue Management"],
-    short: "Billing",
-    title: "Billing & Revenue Management",
-    text: "Rental and corporate invoices, customer charges, approvals and UAE VAT, generated in bulk.",
-  },
-  {
-    icon: MODULE_ICONS["Finance & Accounting"],
-    short: "Finance",
-    title: "Finance & Accounting",
-    text: "General ledger, payables, receivables, cash and bank, budgets, VAT return, e-invoice preparation and statements.",
-  },
-  {
-    icon: MODULE_ICONS["Fixed Assets"],
-    short: "Fixed Assets",
-    title: "Fixed Assets",
-    text: "Asset register for vehicles and equipment, monthly depreciation, transfer, revaluation, sale and write-off.",
-  },
-  {
-    icon: MODULE_ICONS["Driver Management"],
-    short: "Driver Management",
-    title: "Driver Management",
-    text: "Driver profiles, license and document tracking, performance monitoring, trip assignment and compliance checks.",
-  },
-  {
-    icon: MODULE_ICONS["Fuel Management"],
-    short: "Fuel Management",
-    title: "Fuel Management",
-    text: "Import ENOC and ADNOC fuel-card statements and review fuel spend by vehicle, card and station.",
-  },
-  {
-    icon: MODULE_ICONS["CRM & Sales"],
-    short: "CRM & Sales",
-    title: "CRM & Sales",
-    text: "Leads, opportunities, quotations with discount approval, sales orders, customer tickets and feedback.",
-  },
-  {
-    icon: MODULE_ICONS["Procurement & Inventory"],
-    short: "Procurement",
-    title: "Procurement & Inventory",
-    text: "Purchase requests, supplier quotations, LPOs, goods receipts, supplier invoices and stock by location.",
-  },
-  {
-    icon: MODULE_ICONS["HR & Payroll"],
-    short: "HR & Payroll",
-    title: "HR & Payroll",
-    text: "Employee records, leave, attendance, recruitment, UAE payroll, gratuity and the WPS salary file.",
-  },
-  {
-    icon: MODULE_ICONS["Employee & Manager Self-Service"],
-    short: "Self-Service",
-    title: "Employee & Manager Self-Service",
-    text: "Employees ask for leave, see payslips and send claims. Managers approve from one list, also on a phone.",
-  },
+const moreModules: Module[] = [
+  { name: "Billing & Revenue Management", href: "/solutions/billing-finance" },
+  { name: "Vehicle Damage & Claims (VDR)", href: "/solutions/vehicle-inspection" },
+  { name: "CRM & Sales", href: "/solutions/crm-sales" },
+  { name: "Procurement & Inventory", href: "/solutions/procurement-inventory" },
+  { name: "HR & Payroll", href: "/solutions/hr-payroll" },
+  { name: "Employee & Manager Self-Service", href: "/solutions/employee-self-service" },
+  { name: "Fixed Assets", href: "/solutions/finance-accounting#fixed-assets" },
+  { name: "Driver Management", href: "/solutions/fleet-management#drivers" },
+  { name: "Fuel Management", href: "/solutions/fleet-management#fuel" },
+  { name: "Business Intelligence & Analytics", href: `/solutions#${slugify("Business Intelligence & Analytics")}` },
 ];
-
-// Modules with their own solution page; the rest keep their card on /solutions.
-const SOLUTION_PAGES: Record<string, string> = {
-  "Car Rental Management": "/solutions/car-rental-software",
-  "Leasing Management": "/solutions/fleet-leasing",
-  "Chauffeur & Limousine": "/solutions/chauffeur-transport",
-  "Car Sales": "/solutions/car-sales",
-  "Workshop Management": "/solutions/workshop-management",
-  "Vehicle Damage & Claims (VDR)": "/solutions/vehicle-inspection",
-  "Billing & Revenue Management": "/solutions/billing-finance",
-  "Finance & Accounting": "/solutions/finance-accounting",
-  "Fixed Assets": "/solutions/finance-accounting#fixed-assets",
-  "CRM & Sales": "/solutions/crm-sales",
-  "Procurement & Inventory": "/solutions/procurement-inventory",
-  "HR & Payroll": "/solutions/hr-payroll",
-  "Employee & Manager Self-Service": "/solutions/employee-self-service",
-  "Driver Management": "/solutions/fleet-management#drivers",
-  "Fuel Management": "/solutions/fleet-management#fuel",
-};
-
-// Link text names the destination ("Explore Fleet Leasing"), so every card link is descriptive
-// on its own; a generic "Learn More" fails the Lighthouse link-text audit.
-const DESTINATION_NAMES: Record<string, string> = {
-  "/solutions/car-rental-software": "Car Rental Software",
-  "/solutions/fleet-leasing": "Fleet Leasing",
-  "/solutions/chauffeur-transport": "Chauffeur & Limousine",
-  "/solutions/car-sales": "Car Sales",
-  "/solutions/workshop-management": "Workshop Management",
-  "/solutions/vehicle-inspection": "Vehicle Inspection",
-  "/solutions/billing-finance": "Billing & Invoicing",
-  "/solutions/finance-accounting": "Finance & Accounting",
-  "/solutions/crm-sales": "CRM & Sales",
-  "/solutions/procurement-inventory": "Procurement",
-  "/solutions/hr-payroll": "HR & Payroll",
-  "/solutions/employee-self-service": "Self-Service",
-  "/solutions/fleet-management": "Fleet Management",
-  "/solutions": "All Solutions",
-};
-
-// Cards that land on a section or card rather than a whole page are named after that section.
-const SECTION_NAMES: Record<string, string> = {
-  "Business Intelligence & Analytics": "Business Intelligence & Analytics",
-  "Fixed Assets": "Fixed Assets",
-  "Driver Management": "Driver Management",
-  "Fuel Management": "Fuel Management",
-};
-
-function moduleLink(title: string) {
-  const href = SOLUTION_PAGES[title] ?? `/solutions#${slugify(title)}`;
-  return { href, label: `Explore ${SECTION_NAMES[title] ?? DESTINATION_NAMES[href.split("#")[0]]}` };
-}
 
 // Not modules: the doors for customers and field staff. There is no iPhone app yet.
 const portals = [
@@ -212,75 +93,37 @@ const portals = [
   { label: "Android App", icon: Smartphone, href: "/solutions/portals-mobile-apps#mobile-app" },
 ];
 
-const workflow = [
-  "Booking",
-  "Agreement",
-  "Vehicle Handover",
-  "Billing",
-  "Finance & VAT",
-  "Reporting",
+const workflow = ["Booking", "Agreement", "Vehicle handover", "Billing", "Finance and VAT", "Reports"];
+
+const outsideData = [
+  { title: "Salik and parking", text: "Each crossing and parking charge goes to the agreement that had the car." },
+  { title: "Traffic fines", text: "The system finds who had the car, so you can charge the right customer." },
+  { title: "Fuel cards", text: "ENOC and ADNOC statements, reviewed by vehicle, card and station." },
+  { title: "UAE VAT", text: "Decided for each line, so a fine and a rental are treated differently on one invoice." },
 ];
 
-const integrations = [
-  { label: "Salik Toll Files", icon: ReceiptText },
-  { label: "Traffic Fines", icon: Landmark },
-  { label: "Fuel-Card Statements", icon: MODULE_ICONS["Fuel Management"] },
-  { label: "GPS Tracking Server", icon: MapPin },
-  { label: "REST APIs", icon: Network },
-  { label: "Cloud-Hosted", icon: Cloud },
+const roles = [
+  { who: "Owners", text: "See fleet status, utilization and revenue today, not at the end of the month." },
+  { who: "Operations", text: "Every branch works the same way, from the counter to the workshop." },
+  { who: "Finance", text: "Invoices come from the contract. Nobody types the same number twice." },
 ];
 
-// Owner's order (2026-09-27). Limousine runs in the Transport module (owner, 2026-12-16). Left out until true:
-// Loyalty (unmerged branch); "AI Analytics" is shown as Dashboards & Reports (no AI).
-const industries = [
-  { label: "Car Rental", icon: Car, href: "/solutions/car-rental-software" },
-  { label: "Leasing", icon: KeyRound, href: "/solutions/fleet-leasing" },
-  { label: "Chauffeur", icon: CarTaxiFront, href: "/solutions/chauffeur-transport" },
-  { label: "Limousine", icon: CarTaxiFront, href: "/solutions/chauffeur-transport" },
-  { label: "Car Sales", icon: CarFront, href: "/solutions/car-sales" },
-  { label: "Finance", icon: Landmark, href: "/solutions/finance-accounting" },
-  { label: "Workshop", icon: Wrench, href: "/solutions/workshop-management" },
-  { label: "CRM", icon: Users, href: "/solutions/crm-sales" },
-  { label: "Customer Feedback", icon: MessageSquareText, href: "/solutions/crm-sales#customer-service" },
-  { label: "Procurement", icon: ShoppingCart, href: "/solutions/procurement-inventory" },
-  { label: "HR & Payroll", icon: MODULE_ICONS["HR & Payroll"], href: "/solutions/hr-payroll" },
-  { label: "Dashboards & Reports", icon: BarChart3, href: "/platform" },
-  { label: "Approval Workflows", icon: WorkflowIcon, href: "/platform" },
-];
-
-const TEAL_PATTERN =
-  "absolute inset-0 bg-[radial-gradient(circle_at_0_0,transparent_23px,rgba(255,255,255,0.08)_24px,transparent_25px),radial-gradient(circle_at_100%_0,transparent_23px,rgba(255,255,255,0.08)_24px,transparent_25px),linear-gradient(135deg,rgba(0,65,70,0.36),rgba(8,118,116,0.96))] bg-[size:130px_130px,130px_130px,cover]";
-
-const SECTION = "px-5 py-10 sm:px-6 md:py-9";
-const EYEBROW = "text-xs font-bold uppercase tracking-[0.2em] text-cyan-50";
-const H2 = "mt-2.5 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl md:leading-[1.2]";
-const LEAD = "mt-3 text-base leading-relaxed text-cyan-50 md:text-[17px]";
-
-const PRIMARY_BUTTON =
-  "group inline-flex items-center justify-center gap-2 rounded-lg bg-white px-7 py-3.5 text-sm font-bold text-[#087674] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-cyan-50";
-const SECONDARY_BUTTON =
-  "group inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-[#087674]";
-const BUTTON_ARROW = "h-4 w-4 transition group-hover:translate-x-0.5";
-
-const WHITE_CARD =
-  "rounded-2xl border border-white/40 bg-white text-slate-950 shadow-xl shadow-black/[0.08] transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/15";
-const GLASS_CARD =
-  "rounded-2xl border border-white/15 bg-white/10 shadow-xl shadow-black/10 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:bg-white/15";
-const ICON_TILE_ON_WHITE =
-  "flex h-12 w-12 items-center justify-center rounded-xl bg-[#087674]/10 text-[#087674] ring-1 ring-[#087674]/10 transition group-hover:bg-[#087674] group-hover:text-white";
-const ICON_TILE_ON_GLASS =
-  "flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20";
+const WRAP = "mx-auto max-w-[77rem]";
+const SECTION = "px-5 py-9 sm:px-6 md:py-14";
+const H2 = "text-[1.625rem] font-extrabold leading-[1.2] tracking-tight md:text-[2.125rem]";
+// The one strong color on the page. Keep it for "Book a Demo" only.
+const DEMO_BUTTON =
+  "group inline-flex items-center justify-center gap-2 rounded-lg bg-[#ffc233] px-7 py-3.5 text-base font-bold text-slate-950 transition hover:bg-[#ffd166]";
+const ARROW = "h-4 w-4 shrink-0 transition group-hover:translate-x-1";
 
 export default function Home() {
   return (
-    <main className="fleet-teal-page bg-[#087674] text-white">
+    <main className="bg-white text-slate-950">
       <Hero />
-      <BuiltFor />
-      <ExecutiveOutcomes />
-      <Solutions />
-      <Workflow />
-      <Integrations />
-      <WhyFleetArabia />
+      <Steps />
+      <Modules />
+      <OutsideData />
+      <Roles />
       <Clients />
       <CTA />
     </main>
@@ -289,353 +132,204 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#087674]">
-      <div className={TEAL_PATTERN} />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:54px_54px]" />
-
-      <div className="relative mx-auto grid max-w-7xl items-center px-5 pb-9 pt-8 sm:px-6 md:pb-8 md:pt-8 xl:grid-cols-2 xl:gap-8">
-        {/* xl: top-aligned so the pill sits level with the diagram's top label (top-1). */}
-        <Reveal className="xl:self-start xl:pt-1">
-          <p className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-2xl border border-cyan-300/25 bg-[#043f3e]/40 px-4 py-2 text-xs font-semibold text-cyan-50 shadow-xl shadow-black/10 backdrop-blur sm:rounded-full sm:text-[13px]">
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.9)]" />
-            <span>Cloud ERP for UAE rental &amp; leasing</span>
-          </p>
-
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.24em] text-cyan-50">
-            For Rental, Leasing &amp; Fleet Operators
-          </p>
-
-          <h1 className="max-w-4xl text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl md:text-[2.5rem]">
-            One cloud ERP for rental, leasing and fleet operations{" "}
-            <span className="whitespace-nowrap bg-gradient-to-r from-cyan-200 to-cyan-300 bg-clip-text text-transparent">in the UAE</span>
+    <section className="bg-[#065f5e] text-white">
+      <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="px-5 pb-8 pt-9 sm:px-6 lg:flex lg:flex-col lg:justify-center lg:py-16 lg:pr-12 xl:pl-[max(1.5rem,calc((100vw-77rem)/2))]">
+          <h1 className="max-w-2xl text-[2rem] font-extrabold leading-[1.1] tracking-tight sm:text-[2.75rem] xl:text-[3.25rem]">
+            One cloud ERP for rental, leasing and fleet operations in the UAE
           </h1>
-
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-cyan-50 md:text-[17px]">
-            FleetArabia replaces spreadsheets and disconnected systems with one cloud ERP for rental, leasing, transport and workshop operations, with finance built in and live dashboards for the people running the business.
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-cyan-50 md:text-lg">
+            The counter, the workshop and the accounts work on the same car, the same contract and the same customer. No
+            spreadsheets in between.
           </p>
-
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <Link href="/contact#demo-form" className={PRIMARY_BUTTON}>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+            <Link href="/contact#demo-form" className={DEMO_BUTTON}>
               Book a Demo
-              <ArrowRight aria-hidden="true" className={BUTTON_ARROW} />
+              <ArrowRight aria-hidden="true" className={ARROW} />
             </Link>
-
-            <Link href="/solutions" className={SECONDARY_BUTTON}>
-              Explore Solutions
-              <ArrowRight aria-hidden="true" className={BUTTON_ARROW} />
-            </Link>
-          </div>
-
-          <div className="mt-7 grid max-w-2xl gap-4 border-t border-white/10 pt-6 sm:grid-cols-3">
-            {['Rental & Leasing Operations', 'Finance Built In', 'Fleet Lifecycle Visibility'].map(
-              (item) => (
-                <div key={item} className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-300/50 text-cyan-300">
-                    <Check aria-hidden="true" className="h-4 w-4" strokeWidth={2.5} />
-                  </span>
-                  <span className="text-sm text-cyan-50">{item}</span>
-                </div>
-              )
-            )}
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.15}>
-          <PremiumHeroVisual />
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-// Sixteen chips do not fit legibly on one ring in the hero column (they overlap and
-// clip their labels), so the hero shows the core eight and links to the full list.
-const HERO_MODULES = ["Car Rental", "Leasing", "Chauffeur", "Workshop", "Finance", "CRM & Sales", "Procurement", "HR & Payroll"];
-
-function PremiumHeroVisual() {
-  const productNodes = solutions
-    .filter((item) => HERO_MODULES.includes(item.short))
-    .map((item) => ({ icon: item.icon, title: item.short }));
-
-  return (
-    <div className="hidden min-w-0 justify-center overflow-hidden xl:flex">
-      <ConnectedVisual
-        nodes={productNodes}
-        size={560}
-        centerLabel="F"
-        centerSub="FleetArabia"
-        topLabel="Connected Fleet Operations"
-        bottomLabel={`+${solutions.length - productNodes.length} more modules · See the platform →`}
-        bottomHref="/platform"
-      />
-    </div>
-  );
-}
-
-function BuiltFor() {
-  return (
-    <section aria-label="Industries" className="border-y border-white/10 bg-[#065f5e] px-5 py-5 sm:px-6">
-      <div className="mx-auto flex max-w-[77rem] flex-col items-center gap-5 lg:flex-row lg:gap-8">
-        <p className="shrink-0 text-xs font-bold uppercase tracking-[0.24em] text-cyan-100">Built for</p>
-
-        <ul className="flex flex-wrap justify-center gap-2.5 lg:justify-start">
-          {industries.map((item) => (
-            <li key={item.label}>
-              <Link
-                href={item.href}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 text-sm font-semibold text-white transition hover:border-cyan-300/50 hover:bg-white/15"
-              >
-                <item.icon aria-hidden="true" className="h-4 w-4 text-cyan-200" strokeWidth={2} />
-                {item.label}
-              </Link>
-            </li>
-          ))}
-          <li>
             <Link
-              href="/industries"
-              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white hover:text-[#087674]"
+              href="/solutions"
+              className="group inline-flex items-center justify-center gap-2 py-2 text-base font-bold text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
             >
-              All industries <span aria-hidden="true">→</span>
+              See the modules
+              <ArrowRight aria-hidden="true" className={ARROW} />
             </Link>
-          </li>
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-function SectionHeader({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
-  return (
-    <Reveal className="mx-auto mb-7 max-w-3xl text-center md:mb-6">
-      <p className={EYEBROW}>{eyebrow}</p>
-      <h2 className={H2}>{title}</h2>
-      {text && <p className={LEAD}>{text}</p>}
-    </Reveal>
-  );
-}
-
-function ExecutiveOutcomes() {
-  return (
-    <section className={`bg-[#087674] text-white ${SECTION}`}>
-      <div className="mx-auto max-w-[77rem]">
-        <SectionHeader
-          eyebrow="Executive Outcomes"
-          title="Made for the people running the business"
-          text="Owners who need visibility, operations leaders who need control, and finance teams who need clean numbers at close."
-        />
-
-        <div className="grid gap-4 lg:grid-cols-3">
-          {outcomes.map((item, index) => (
-            <Reveal key={item.title} delay={index * 0.08}>
-              <article className={`group h-full p-6 ${WHITE_CARD}`}>
-                <div className="flex items-center justify-between">
-                  <div className={ICON_TILE_ON_WHITE}>
-                    <item.icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.9} />
-                  </div>
-                  <span aria-hidden="true" className="text-sm font-bold tabular-nums text-slate-500">
-                    0{index + 1}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-xl font-bold tracking-tight">{item.title}</h3>
-                <p className="mt-3 leading-relaxed text-slate-600">{item.text}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Solutions() {
-  return (
-    <section className={`relative overflow-hidden bg-[#065f5e] text-white ${SECTION}`}>
-      <div className="relative mx-auto max-w-[77rem]">
-        <SectionHeader
-          eyebrow="Our Product Portfolio"
-          title="Sixteen modules. One connected platform."
-          text="Run every module on its own, or plug in the ones you need and let them share the same data — no double entry, no reconciling spreadsheets at month end."
-        />
-
-        <div className="flex flex-wrap justify-center gap-3 md:gap-5">
-          {solutions.map((item, index) => (
-            <Reveal
-              key={item.title}
-              delay={Math.min(index * 0.05, 0.3)}
-              className="w-full md:w-[calc(50%-10px)] xl:w-[calc(25%-15px)]"
-            >
-              {/* Phones: icon beside the text and a two-line summary (the full
-                  description stays in the page and on /solutions). md and up:
-                  the original tall card. */}
-              <article className={`group flex h-full gap-4 p-5 md:flex-col md:gap-0 md:p-6 ${WHITE_CARD}`}>
-                <div className={`shrink-0 md:mb-4 ${ICON_TILE_ON_WHITE}`}>
-                  <item.icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.9} />
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <h3 className="text-[17px] font-bold leading-snug tracking-tight">{item.title}</h3>
-                  <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-slate-600 md:mt-3 md:line-clamp-none">{item.text}</p>
-                  <Link
-                    href={moduleLink(item.title).href}
-                    className="mt-3 inline-flex items-center gap-1.5 py-1 text-sm font-bold text-[#087674] md:mt-4"
-                  >
-                    {moduleLink(item.title).label}
-                    <ArrowRight aria-hidden="true" className="h-4 w-4 transition group-hover:translate-x-1" />
-                  </Link>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal>
-          <div className="mt-3 flex flex-col gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 md:mt-5 md:p-6 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <h3 className="text-[17px] font-bold leading-snug tracking-tight">Portals and mobile app</h3>
-              <p className="mt-1.5 text-sm leading-6 text-cyan-50">
-                The same records for your customers and for the people on the road.
-              </p>
-            </div>
-            <ul className="grid gap-2 sm:grid-cols-3">
-              {portals.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="flex h-full items-center gap-2.5 rounded-xl border border-white/15 bg-[#043f3e]/40 px-4 py-3 text-sm font-bold transition hover:border-cyan-300/50 hover:bg-[#043f3e]/70"
-                  >
-                    <item.icon aria-hidden="true" className="h-5 w-5 shrink-0 text-cyan-200" strokeWidth={1.9} />
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function Workflow() {
-  return (
-    <section className={`bg-[#087674] text-slate-950 ${SECTION}`}>
-      <div className="mx-auto max-w-[77rem] rounded-3xl border border-white/40 bg-white p-6 shadow-2xl shadow-black/10 md:p-8">
-        <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#087674]">
-              Enterprise Workflow
-            </p>
-            <h2 className="mt-2.5 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
-              From booking to finance
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
-              Build a connected digital process across front office, operations,
-              finance and management reporting.
-            </p>
-          </div>
-
-          <Link
-            href="/platform"
-            className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-[#087674] px-7 py-3.5 text-sm font-bold text-[#087674] transition hover:bg-[#087674] hover:text-white"
-          >
-            Explore Platform
-            <ArrowRight aria-hidden="true" className={BUTTON_ARROW} />
-          </Link>
-        </Reveal>
-
-        <ol className="relative mt-7 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:mt-8 lg:grid-cols-6">
-          {/* The line that joins the step markers on wide screens. */}
-          <span
-            aria-hidden="true"
-            className="absolute left-[8.33%] right-[8.33%] top-6 hidden h-0.5 bg-gradient-to-r from-[#087674]/15 via-[#087674]/50 to-[#087674]/15 lg:block"
+        </div>
+        <div className="relative h-56 sm:h-80 lg:h-auto lg:min-h-[30rem]">
+          <Image
+            src={dubaiRoad}
+            alt="Cars on a wide road between the towers of Dubai"
+            fill
+            preload
+            placeholder="blur"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover object-[35%_70%]"
           />
-
-          {workflow.map((item, index) => (
-            <li key={item} className="relative flex flex-col items-center text-center">
-              <Reveal delay={index * 0.06} className="flex flex-col items-center">
-                <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#087674] text-sm font-bold tabular-nums text-white shadow-lg shadow-[#087674]/30 ring-4 ring-white">
-                  {index + 1}
-                </span>
-                <span className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
-                  Step {index + 1}
-                </span>
-                <span className="mt-1.5 text-base font-bold leading-snug text-slate-950">{item}</span>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-function Integrations() {
-  return (
-    <section className={`relative overflow-hidden bg-[#087674] text-white ${SECTION}`}>
-      <div className={TEAL_PATTERN} />
-
-      <div className="relative mx-auto grid max-w-[77rem] items-center gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-        <Reveal>
-          <p className={EYEBROW}>Data Imports &amp; Integrations</p>
-          <h2 className={H2}>Outside data, matched to the right record</h2>
-          <p className={LEAD}>
-            Import Salik tolls, traffic fines, parking charges and fuel-card
-            statements and match each one to the right vehicle and contract.
-            A Traccar GPS tracking server can also be connected.
-          </p>
-
-          <Link href="/integrations" className={`mt-6 ${PRIMARY_BUTTON}`}>
-            Explore Integrations
-            <ArrowRight aria-hidden="true" className={BUTTON_ARROW} />
-          </Link>
-        </Reveal>
-
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-          {integrations.map((item, index) => (
-            <Reveal key={item.label} delay={Math.min(index * 0.06, 0.3)}>
-              <div className={`flex h-full flex-col items-center gap-3 p-5 text-center sm:gap-3 sm:p-6 ${GLASS_CARD}`}>
-                <div className={ICON_TILE_ON_GLASS}>
-                  <item.icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.9} />
-                </div>
-                <span className="text-sm font-bold text-white">{item.label}</span>
-              </div>
-            </Reveal>
-          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function WhyFleetArabia() {
-  const reasons = [
-    { icon: Globe, title: "UAE Operations Built In", text: "Salik tolls, UAE traffic fines, UAE VAT and AED billing are part of the product, not add-ons." },
-    { icon: Plug, title: "Operations and Finance Together", text: "Invoices, charges and VAT are raised from the contract itself, so nothing is re-keyed into a separate finance system." },
-    { icon: WorkflowIcon, title: "End-to-End Fleet Lifecycle", text: "One flow from booking through agreement, dispatch, maintenance and reporting, instead of five disconnected tools." },
-    { icon: Handshake, title: "Implementation Support", text: "Hands-on help with process mapping, data migration, integration planning, training and rollout — not just a login and a manual." },
-  ];
+function Steps() {
+  return (
+    <section aria-label="How a rental moves through FleetArabia" className="border-b border-slate-200 px-5 py-7 sm:px-6 md:py-9">
+      <ol className={`grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-0 ${WRAP}`}>
+        {workflow.map((step, index) => (
+          <li key={step} className="relative flex items-center gap-3 lg:block">
+            {index < workflow.length - 1 && (
+              <span aria-hidden="true" className="absolute left-9 right-0 top-[1.125rem] hidden h-0.5 bg-[#087674]/25 lg:block" />
+            )}
+            <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#087674] text-sm font-bold tabular-nums text-white">
+              {index + 1}
+            </span>
+            <span className="text-[15px] font-bold leading-snug lg:mt-3 lg:block lg:pr-4 lg:text-base">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
 
+function Modules() {
+  return (
+    <section className={`bg-slate-50 ${SECTION}`}>
+      <div className={WRAP}>
+        <div className="max-w-2xl">
+          <h2 className={H2}>Start with one module, or run all sixteen</h2>
+          <p className="mt-3 text-base leading-relaxed text-slate-600 md:text-lg">
+            They share the same data, so you can add the next one when you are ready.
+          </p>
+        </div>
+
+        <ul className="mt-6 grid gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+          {mainModules.map((item) => {
+            const Icon = MODULE_ICONS[item.name];
+            return (
+              <li key={item.name} className="flex">
+                <Link
+                  href={item.href}
+                  className="group flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-[#087674] hover:shadow-lg hover:shadow-slate-900/5"
+                >
+                  {item.photo && (
+                    <div className="relative h-32 overflow-hidden md:h-52">
+                      <Image
+                        src={item.photo}
+                        alt={item.alt ?? ""}
+                        fill
+                        placeholder="blur"
+                        sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                        className={`object-cover ${item.name === "Car Rental Management" ? "object-bottom" : ""}`}
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col p-4 md:p-6">
+                    <h3 className="flex items-center gap-2.5 text-xl font-bold tracking-tight">
+                      <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#087674]" strokeWidth={2.2} />
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 flex-1 leading-relaxed text-slate-600 md:mt-2">{item.text}</p>
+                    <span className="mt-2 inline-flex items-center gap-1.5 text-[15px] font-bold text-[#087674] md:mt-3">
+                      {item.link}
+                      <ArrowRight aria-hidden="true" className={ARROW} />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <h3 className="mt-8 text-lg font-bold tracking-tight">And ten more</h3>
+        <ul className="mt-2 grid grid-cols-2 gap-x-4 sm:gap-x-8">
+          {moreModules.map((item) => {
+            const Icon = MODULE_ICONS[item.name];
+            return (
+              <li key={item.name} className="flex border-b border-slate-200">
+                <Link href={item.href} className="group flex w-full items-center gap-2.5 py-2.5 text-sm font-semibold leading-snug sm:gap-3 sm:text-[15px] hover:text-[#087674]">
+                  <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[#087674]" strokeWidth={2} />
+                  <span className="flex-1">{item.name}</span>
+                  <ArrowRight aria-hidden="true" className={`${ARROW} hidden text-slate-500 sm:block`} />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="mt-7 flex flex-col gap-3 text-[15px] lg:flex-row lg:items-center lg:gap-7">
+          <p className="font-bold">For your customers and drivers:</p>
+          <ul className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-7">
+            {portals.map((item) => (
+              <li key={item.label}>
+                <Link
+                  href={item.href}
+                  className="inline-flex items-center gap-2 py-1 font-semibold text-[#087674] underline decoration-[#087674]/30 underline-offset-4 hover:decoration-[#087674]"
+                >
+                  <item.icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function OutsideData() {
+  return (
+    <section className={SECTION}>
+      <div className={`grid items-center gap-7 lg:grid-cols-2 lg:gap-14 ${WRAP}`}>
+        <Reveal>
+          <Image
+            src={dubaiAerial}
+            alt="Dubai from above, with its towers and highway junctions"
+            placeholder="blur"
+            sizes="(min-width: 1024px) 600px, 100vw"
+            className="h-48 w-full rounded-2xl object-cover sm:h-72 lg:h-[26rem]"
+          />
+        </Reveal>
+        <div>
+          <h2 className={H2}>Every toll, fine and parking fee finds the right contract</h2>
+          <dl className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-5">
+            {outsideData.map((item) => (
+              <div key={item.title}>
+                <dt className="font-bold">{item.title}</dt>
+                <dd className="mt-1 leading-relaxed text-slate-600">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link href="/integrations" className="group mt-6 inline-flex items-center gap-1.5 py-1 font-bold text-[#087674]">
+            Explore Integrations
+            <ArrowRight aria-hidden="true" className={ARROW} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Roles() {
   return (
     <section className={`bg-[#065f5e] text-white ${SECTION}`}>
-      <div className="mx-auto max-w-[77rem]">
-        <SectionHeader
-          eyebrow="Why FleetArabia"
-          title="Built by people who know fleet operations"
-          text="Domain knowledge of how mobility businesses actually operate, finance in the same system, and hands-on support to get there."
-        />
-
-        <div className="grid gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-4">
-          {reasons.map((item, index) => (
-            <Reveal key={item.title} delay={Math.min(index * 0.06, 0.24)}>
-              <article className={`h-full p-6 ${GLASS_CARD}`}>
-                <div className={`mb-4 ${ICON_TILE_ON_GLASS}`}>
-                  <item.icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.9} />
-                </div>
-                <h3 className="text-[17px] font-bold leading-snug tracking-tight text-white">{item.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-cyan-50">{item.text}</p>
-              </article>
-            </Reveal>
+      <div className={WRAP}>
+        <h2 className="max-w-3xl text-[1.75rem] font-extrabold leading-[1.15] tracking-tight md:text-[2.75rem]">
+          Built by people who know fleet operations
+        </h2>
+        <dl className="mt-7 grid gap-5 md:mt-9 md:grid-cols-3 md:gap-10">
+          {roles.map((item) => (
+            <div key={item.who} className="border-t border-white/25 pt-4">
+              <dt className="text-lg font-bold">{item.who}</dt>
+              <dd className="mt-1.5 leading-relaxed text-cyan-50">{item.text}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
+        <Link href="/industries" className="group mt-7 inline-flex items-center gap-1.5 py-1 font-bold text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white">
+          See the industries we serve
+          <ArrowRight aria-hidden="true" className={ARROW} />
+        </Link>
       </div>
     </section>
   );
@@ -645,30 +339,39 @@ function WhyFleetArabia() {
 // up (owner, 2026-12-16). Change the wording when they go live.
 function Clients() {
   return (
-    <section className={`bg-[#087674] text-white ${SECTION}`}>
-      <div className="mx-auto max-w-[77rem]">
-        <SectionHeader eyebrow="Our Clients" title="Who we are working with" />
-
-        <Reveal>
-          <article className={`mx-auto grid max-w-4xl items-center gap-6 p-6 sm:p-8 md:grid-cols-[auto_1fr] rounded-2xl border border-white/15 bg-[#043f3e]/30 shadow-xl shadow-black/10 md:gap-10`}>
+    <section className={SECTION}>
+      <div className={`grid gap-8 lg:grid-cols-2 lg:gap-14 ${WRAP}`}>
+        <div>
+          <h2 className={H2}>Who we are working with</h2>
+          <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
             <a
               href="https://drivnxt.com"
               target="_blank"
               rel="noopener"
               aria-label="DRIV NXT website"
-              className="flex h-28 items-center justify-center rounded-xl bg-[#171717] px-9 text-3xl font-black italic tracking-tight text-white ring-1 ring-white/10"
+              className="flex h-20 shrink-0 items-center justify-center rounded-xl bg-[#171717] px-7 text-2xl font-black italic tracking-tight text-white"
             >
               DRIV NXT<span aria-hidden="true" className="ml-1.5 text-[#ff6a1f]">{"//"}</span>
             </a>
-            <div>
-              <h3 className="text-[19px] font-bold leading-snug tracking-tight">Car rental and vehicle leasing, Dubai</h3>
-              <p className="mt-2 text-base leading-relaxed text-white">
-                DRIV NXT offers daily, weekly and monthly rentals, and personal and corporate leasing. We are
-                setting up FleetArabia as the system behind its rental and leasing operation.
-              </p>
-            </div>
-          </article>
-        </Reveal>
+            <p className="leading-relaxed text-slate-600">
+              Car rental and vehicle leasing in Dubai. We are setting up FleetArabia as the system behind its rental and
+              leasing operation.
+            </p>
+          </div>
+        </div>
+        <div className="border-t border-slate-200 pt-7 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
+          <h2 className={H2}>UAE e-invoicing starts January 1, 2027</h2>
+          <p className="mt-4 leading-relaxed text-slate-600">
+            Which rental and lease invoices must be electronic, the dates, the penalties, and a plan to prepare.
+          </p>
+          <Link
+            href="/resources/uae-e-invoicing-car-rental-companies"
+            className="group mt-3 inline-flex items-center gap-1.5 py-1 font-bold text-[#087674]"
+          >
+            Read the E-Invoicing Guide
+            <ArrowRight aria-hidden="true" className={ARROW} />
+          </Link>
+        </div>
       </div>
     </section>
   );
@@ -676,29 +379,20 @@ function Clients() {
 
 function CTA() {
   return (
-    <section
-      id="contact"
-      className={`relative overflow-hidden bg-[#087674] px-5 pb-10 text-center text-white sm:px-6 md:pb-9`}
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.22),transparent_45%)]" />
-
-      <Reveal className="relative mx-auto max-w-4xl rounded-3xl border border-white/15 bg-[#043f3e]/30 px-6 py-9 shadow-2xl shadow-black/10 backdrop-blur md:px-12">
-        <p className={EYEBROW}>Start the Conversation</p>
-        <h2 className={H2}>Ready to modernize your fleet operations?</h2>
-        <p className={LEAD}>
-          Tell us how your operation runs today, and we&apos;ll show you what it looks like connected end to end.
-        </p>
-
-        <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
-          <Link href="/contact#demo-form" className={PRIMARY_BUTTON}>
-            Book a Demo
-            <ArrowRight aria-hidden="true" className={BUTTON_ARROW} />
-          </Link>
-          <a href="mailto:sales@fleetarabia.com" className={SECONDARY_BUTTON}>
-            Contact Sales
-          </a>
+    <section id="contact" className={`bg-[#087674] text-white ${SECTION}`}>
+      <div className={`flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between ${WRAP}`}>
+        <div className="max-w-2xl">
+          <h2 className={H2}>See your own operation in FleetArabia</h2>
+          <p className="mt-3 text-base leading-relaxed text-cyan-50 md:text-lg">
+            Tell us how you work today. We show you the modules that fit, and we help with data migration, training and
+            go-live.
+          </p>
         </div>
-      </Reveal>
+        <Link href="/contact#demo-form" className={DEMO_BUTTON}>
+          Book a Demo
+          <ArrowRight aria-hidden="true" className={ARROW} />
+        </Link>
+      </div>
     </section>
   );
 }

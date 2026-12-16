@@ -51,8 +51,8 @@ export default function PortalsMobileAppsPage() {
       <JsonLd data={breadcrumbJsonLd(PATH)} />
       <EnterprisePage
         eyebrow="Portals & Mobile Apps"
-        title="Your customers, drivers and staff,"
-        highlight="connected to the same ERP"
+        title="Customer portal, online booking"
+        highlight="and mobile app on one ERP"
         description="Business customers use a portal, private customers book online, and drivers and field staff use an app. All of them read and write the same records as your office, so nothing is copied from one system to another."
         secondaryCta={{ label: "See All Modules", href: "/solutions" }}
         proofPoints={["B2B Customer Portal", "B2C Online Booking", "Android App"]}

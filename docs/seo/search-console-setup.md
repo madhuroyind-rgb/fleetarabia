@@ -22,6 +22,14 @@ These steps need the owner's Google and Microsoft accounts and access to the DNS
 3. **Sitemaps** → submit `https://www.fleetarabia.com/sitemap.xml`.
 4. **URL Inspection** → each `/solutions/...` page → **Live URL**, then **Request indexing**. Bing still shows an old "Indexing allowed: No" for these pages, saved from when they were 404s before 2026-09-26.
 
+## IndexNow (Bing and others, no account needed)
+
+After a deploy is live: `node scripts/indexnow.mjs /resources/new-page`. It tells Bing which pages changed. Google does not use IndexNow.
+
+## Is the host blocking Google?
+
+On 2026-12-16 requests that only *named themselves* Googlebot or bingbot got 403 from the Hostinger CDN on most pages, while a normal browser and Google-InspectionTool got 200. This may only be the CDN refusing imitations. The "Test live URL" button cannot settle it, because it uses Google-InspectionTool. Check **Settings > Crawl stats > By response** and **Pages > Blocked due to access forbidden (403)**.
+
 ## After 4 weeks, send these back so the content plan can use real data
 
 - **Performance → Queries:** the top 50 queries with impressions.

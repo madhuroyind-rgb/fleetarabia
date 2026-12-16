@@ -6,7 +6,7 @@ import EnterprisePage from "@/components/EnterprisePage";
 export const metadata: Metadata = {
   title: "Fleet Management Guides & Checklists | FleetArabia",
   description:
-    "Free guides for UAE rental and leasing companies: recovering Salik tolls, traffic fines, VAT on invoices, and a vehicle handover checklist.",
+    "Free guides for UAE rental and leasing companies: e-invoicing in 2027, Salik tolls, traffic fines, VAT on invoices, and a vehicle handover checklist.",
   alternates: { canonical: "/resources" },
   openGraph: pageOpenGraph("/resources"),
 };
@@ -27,9 +27,9 @@ export default function ResourcesPage() {
         kind: "docs",
         caption: "New guides",
         docs: [
+          { tag: "Guide", title: "UAE E-Invoicing in 2027", href: "/resources/uae-e-invoicing-car-rental-companies" },
           { tag: "Guide", title: "Recovering Salik Tolls", href: "/resources/recover-salik-tolls-from-rental-customers" },
           { tag: "Guide", title: "Traffic Fines on Rental Cars", href: "/resources/traffic-fines-on-rental-cars-uae" },
-          { tag: "Guide", title: "VAT on Rental and Lease Invoices", href: "/resources/uae-vat-car-rental-lease-invoices" },
         ],
         pending: "All guides and checklists are listed below.",
       }}
@@ -40,6 +40,7 @@ export default function ResourcesPage() {
           columns: 2,
           text: "Written for the people who run counters, fleets and back offices.",
           items: [
+            { tag: "Guide", title: "UAE E-Invoicing for Rental Companies", text: "Who must start on January 1 or July 1, 2027, which rental invoices are included, the penalties, and a plan to prepare.", href: "/resources/uae-e-invoicing-car-rental-companies", linkLabel: "Read the E-Invoicing Guide →" },
             { tag: "Guide", title: "How to Recover Salik Tolls", text: "Match every crossing to the right agreement, handle the 5% VAT, and bill the customer before the deposit goes back.", href: "/resources/recover-salik-tolls-from-rental-customers", linkLabel: "Read the Salik Guide →" },
             { tag: "Guide", title: "Traffic Fines on Rental Cars", text: "Find who was driving, charge the fine and your fee correctly, and deal with black points and objections.", href: "/resources/traffic-fines-on-rental-cars-uae", linkLabel: "Read the Fines Guide →" },
             { tag: "Guide", title: "UAE VAT on Rental and Lease Invoices", text: "What a tax invoice must show, the 14-day rule, and how to treat tolls, fines, deposits and leases.", href: "/resources/uae-vat-car-rental-lease-invoices", linkLabel: "Read the VAT Guide →" },

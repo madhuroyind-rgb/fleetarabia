@@ -50,8 +50,8 @@ export default function FinanceAccountingPage() {
       <JsonLd data={breadcrumbJsonLd(PATH)} />
       <EnterprisePage
         eyebrow="Finance & Accounting"
-        title="Full accounting,"
-        highlight="inside the fleet ERP"
+        title="Accounting software"
+        highlight="inside your fleet ERP"
         description="FleetArabia has its own finance system: general ledger, payables, receivables, cash and bank, fixed assets, budgets, UAE VAT and financial statements. Every module posts to one ledger, so the accounts and the operation agree."
         secondaryCta={{ label: "See All Modules", href: "/solutions" }}
         proofPoints={["One General Ledger", "UAE VAT Return", "Approval Before Posting"]}
@@ -172,7 +172,7 @@ export default function FinanceAccountingPage() {
               { icon: FileCode, title: "Builds the e-invoice", text: "A posted invoice, debit note or credit note becomes a structured file in the UAE format, PINT AE." },
               { icon: ListChecks, title: "Checks it first", text: "Missing tax numbers, names or addresses are listed in plain words, so you can correct them before the deadline." },
               { icon: ChartColumn, title: "Shows what is ready", text: "A register of all e-invoices, with the ones that are ready and the ones that still have errors." },
-              { icon: Plug, title: "Sending is not included yet", text: "FleetArabia is not connected to an Accredited Service Provider today. The connection is planned together with each customer.", href: "/resources/uae-vat-car-rental-lease-invoices", linkLabel: "Dates and Rules →" },
+              { icon: Plug, title: "Sending is not included yet", text: "FleetArabia is not connected to an Accredited Service Provider today. The connection is planned together with each customer.", href: "/resources/uae-e-invoicing-car-rental-companies", linkLabel: "Guide: Dates and Rules →" },
             ],
           },
           {

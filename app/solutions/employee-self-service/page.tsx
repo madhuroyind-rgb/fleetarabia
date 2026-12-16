@@ -49,8 +49,8 @@ export default function EmployeeSelfServicePage() {
       <JsonLd data={breadcrumbJsonLd(PATH)} />
       <EnterprisePage
         eyebrow="Employee & Manager Self-Service"
-        title="Employees ask, managers approve,"
-        highlight="HR stops retyping"
+        title="Employee and manager self-service"
+        highlight="that feeds HR and payroll"
         description="Every employee has their own page for leave, payslips, claims and requests. Every manager has one list of what waits for them. The approved request goes straight to HR and payroll."
         secondaryCta={{ label: "HR & Payroll", href: "/solutions/hr-payroll" }}
         proofPoints={["Leave and Payslips", "One Approval List", "Works on a Phone"]}

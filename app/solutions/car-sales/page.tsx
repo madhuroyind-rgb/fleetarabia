@@ -50,8 +50,8 @@ export default function CarSalesPage() {
       <JsonLd data={breadcrumbJsonLd(PATH)} />
       <EnterprisePage
         eyebrow="Car Sales"
-        title="Sell a car with the same care"
-        highlight="as you rent one"
+        title="Car sales software"
+        highlight="for rental fleets and dealers"
         description="A rental company sells part of its fleet every year, and a dealer sells cars every day. FleetArabia has a flow for both: from the decision to sell until the car has left, with the price approved on the way."
         secondaryCta={{ label: "See All Modules", href: "/solutions" }}
         proofPoints={["Price Approval", "Sales Order and Invoice", "Trade-In"]}

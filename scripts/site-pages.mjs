@@ -18,7 +18,8 @@ export const SOLUTION_PAGES = [
 ];
 
 export const PAGES = ["/", "/platform", "/solutions", ...SOLUTION_PAGES, "/industries", "/integrations", "/deployment",
-  "/services", "/company", "/resources", "/resources/recover-salik-tolls-from-rental-customers",
+  "/services", "/company", "/resources", "/resources/uae-e-invoicing-car-rental-companies",
+  "/resources/recover-salik-tolls-from-rental-customers",
   "/resources/traffic-fines-on-rental-cars-uae", "/resources/uae-vat-car-rental-lease-invoices",
   "/resources/vehicle-handover-inspection-checklist", "/resources/erp-integration-checklist",
   "/resources/fleet-digital-transformation-guide", "/contact", "/sitemap", "/privacy", "/terms"];

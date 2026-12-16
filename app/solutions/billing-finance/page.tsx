@@ -6,6 +6,7 @@ import {
   BookOpen,
   Building2,
   CarFront,
+  FileCode,
   FileMinus,
   FileText,
   Landmark,
@@ -76,10 +77,10 @@ export default function BillingFinancePage() {
             title: "VAT decided line by line",
             text: "VAT is resolved for each line from a clear order: the transaction, the charge code, the customer, then the location, region and company. The charge code outranks the customer, so a charge that is not taxable is never taxed by accident.",
             variant: "dark",
-            columns: 2,
             items: [
               { icon: Percent, title: "VAT setup", text: "Set VAT defaults by company, region and location, and by charge code.", href: "/resources/uae-vat-car-rental-lease-invoices", linkLabel: "Guide: VAT on Rental Invoices →" },
               { icon: Scale, title: "VAT return", text: "The finance module includes a VAT return screen." },
+              { icon: FileCode, title: "E-invoicing in 2027", text: "Which rental and lease invoices must be electronic, from when, and how to prepare.", href: "/resources/uae-e-invoicing-car-rental-companies", linkLabel: "E-Invoicing Guide →" },
             ],
           },
           {

@@ -390,6 +390,14 @@ function BuiltFor() {
               </Link>
             </li>
           ))}
+          <li>
+            <Link
+              href="/industries"
+              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white hover:text-[#087674]"
+            >
+              All industries <span aria-hidden="true">→</span>
+            </Link>
+          </li>
         </ul>
       </div>
     </section>

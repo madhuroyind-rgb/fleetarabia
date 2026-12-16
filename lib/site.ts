@@ -31,6 +31,7 @@ export const SITE_ROUTES = [
   { path: "/resources", label: "Resources" },
   { path: "/resources/recover-salik-tolls-from-rental-customers", label: "Recovering Salik Tolls" },
   { path: "/resources/traffic-fines-on-rental-cars-uae", label: "Traffic Fines on Rental Cars" },
+  { path: "/resources/uae-e-invoicing-car-rental-companies", label: "UAE E-Invoicing for Rentals" },
   { path: "/resources/uae-vat-car-rental-lease-invoices", label: "VAT on Rental Invoices" },
   { path: "/resources/vehicle-handover-inspection-checklist", label: "Vehicle Handover Checklist" },
   { path: "/resources/fleet-digital-transformation-guide", label: "Moving Off Spreadsheets" },

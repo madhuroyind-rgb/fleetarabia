@@ -45,8 +45,8 @@ export default function ProcurementInventoryPage() {
       <JsonLd data={breadcrumbJsonLd(PATH)} />
       <EnterprisePage
         eyebrow="Procurement & Inventory"
-        title="From the request to the payment,"
-        highlight="with the stock in between"
+        title="Procurement and inventory,"
+        highlight="from request to payment"
         description="Buy vehicles, parts and services through one chain: request, quotations, LPO, receipt, supplier invoice and payment. Each step starts from the one before it, and the stock moves with the receipt."
         secondaryCta={{ label: "See All Modules", href: "/solutions" }}
         proofPoints={["Approval by Amount", "Invoice Matched to Order", "Stock by Location"]}

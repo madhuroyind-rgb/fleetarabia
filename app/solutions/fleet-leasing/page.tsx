@@ -64,7 +64,7 @@ export default function FleetLeasingPage() {
             title: "Quotations your customer accepts online",
             text: "A lease starts as a quotation for a fleet of vehicles. When the customer accepts it, the quotation is converted into the lease agreements themselves, so nothing is typed twice.",
             items: [
-              { icon: FileSignature, title: "Lease quotations", text: "Quote a fleet composition for a corporate customer, vehicle type by vehicle type." },
+              { icon: FileSignature, title: "Lease quotations", text: "Quote a fleet composition for a corporate customer, vehicle type by vehicle type.", href: "/solutions/crm-sales", linkLabel: "Leads & Quotations →" },
               { icon: FileCheck2, title: "Customer acceptance by link", text: "Send the quotation; the customer accepts it through a link, and can attach their purchase order." },
               { icon: FileText, title: "Conversion to agreements", text: "An accepted quotation becomes draft agreements, which are finalized and posted." },
               { icon: Building2, title: "Vehicle acquisition approvals", text: "Where a lease needs new vehicles, the acquisition goes through its own approval workflow." },

@@ -174,7 +174,11 @@ export default function VatInvoicesPage() {
             </a>
             . Electronic invoices have their own format, and the simplified
             invoice rules above do not apply to them. Good data now makes that step easier: correct customer names,
-            addresses and TRNs.
+            addresses and TRNs. Read{" "}
+            <Link className={GUIDE_LINK} href="/resources/uae-e-invoicing-car-rental-companies">
+              what e-invoicing changes for rental companies
+            </Link>
+            .
           </p>
         </GuideSection>
 

@@ -49,8 +49,8 @@ export default function CrmSalesPage() {
       <JsonLd data={breadcrumbJsonLd(PATH)} />
       <EnterprisePage
         eyebrow="CRM & Sales"
-        title="From the first call"
-        highlight="to the signed contract"
+        title="CRM and sales software,"
+        highlight="from first call to signed contract"
         description="Keep every lead, opportunity, quotation and customer request in one place, next to the contracts and invoices of the same customer. The person who answers the phone sees the whole story."
         secondaryCta={{ label: "See All Modules", href: "/solutions" }}
         proofPoints={["Leads to Contract", "Discount Approval", "Tickets and Feedback"]}

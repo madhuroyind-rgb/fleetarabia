@@ -38,6 +38,11 @@ Status: plan for owner approval, 2026-11-19. No article has been written yet.
 
 Order: articles 1–4 come first because they match the pages that already exist and the strongest UAE-specific searches (Salik, fines, VAT, handover).
 
+## Added outside the plan
+
+- **2026-12-16: UAE e-invoicing for car rental and leasing companies** (`/resources/uae-e-invoicing-car-rental-companies`). Reason: the first mandatory date is January 1, 2027. Written from the Ministry of Finance texts listed at the top of the page file. The "no e-invoicing" rule above is replaced by section I of the fact document: built and checked, **not sent**. Review the page when FleetArabia connects to an Accredited Service Provider, and before July 1, 2027.
+- Articles 11 and 12: school and bus transport left the site on 2026-12-16. Drop article 11. Article 12 is for chauffeur and limousine contracts only.
+
 ## Brief template (filled in per article before writing)
 
 - **Reader:** who searches this, and what they are trying to get done.

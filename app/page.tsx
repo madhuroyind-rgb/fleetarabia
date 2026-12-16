@@ -113,7 +113,7 @@ const SECTION = "px-5 py-9 sm:px-6 md:py-14";
 const H2 = "text-[1.625rem] font-extrabold leading-[1.2] tracking-tight md:text-[2.125rem]";
 // The one strong color on the page. Keep it for "Book a Demo" only.
 const DEMO_BUTTON =
-  "group inline-flex items-center justify-center gap-2 rounded-lg bg-[#ffc233] px-7 py-3.5 text-base font-bold text-slate-950 transition hover:bg-[#ffd166]";
+  "group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#ffc233] px-7 py-3.5 text-base font-bold text-slate-950 transition hover:bg-[#ffd166]";
 const ARROW = "h-4 w-4 shrink-0 transition group-hover:translate-x-1";
 
 export default function Home() {
@@ -133,7 +133,7 @@ export default function Home() {
 function Hero() {
   return (
     <section className="bg-[#065f5e] text-white">
-      <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
         <div className="px-5 pb-8 pt-9 sm:px-6 lg:flex lg:flex-col lg:justify-center lg:py-16 lg:pr-12 xl:pl-[max(1.5rem,calc((100vw-77rem)/2))]">
           <h1 className="max-w-2xl text-[2rem] font-extrabold leading-[1.1] tracking-tight sm:text-[2.75rem] xl:text-[3.25rem]">
             One cloud ERP for rental, leasing and fleet operations in the UAE

@@ -81,7 +81,6 @@ export default function ProcurementInventoryPage() {
             eyebrow: "Receiving and Paying",
             title: "Pay for what you ordered and received",
             text: "The supplier invoice is compared with the order and the receipt. A difference is held until somebody looks at it.",
-            variant: "dark",
             items: [
               { icon: PackageCheck, title: "Goods receipt", text: "Record what arrived, what was accepted and what was not, against the order." },
               { icon: SlidersHorizontal, title: "Landed cost", text: "Add freight, customs and other charges to the receipt, so the item carries its real cost." },
@@ -106,7 +105,6 @@ export default function ProcurementInventoryPage() {
             eyebrow: "Suppliers and Control",
             title: "Who may buy, from whom, and up to how much",
             text: "Purchasing needs more control than any other part of the business. These rules are part of the system.",
-            variant: "dark",
             items: [
               { icon: Building2, title: "Supplier master", text: "Trade name, tax number, addresses, contacts and bank details in one place." },
               { icon: Landmark, title: "Bank details need two people", text: "A change to a supplier's bank account has to be approved by a second person." },
@@ -116,6 +114,7 @@ export default function ProcurementInventoryPage() {
           },
           {
             eyebrow: "Who Uses It",
+            look: "band",
             title: "The people around a purchase",
             text: "Each one works on their own step of the same chain.",
             items: [
@@ -127,10 +126,9 @@ export default function ProcurementInventoryPage() {
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "Procurement: common questions",
             text: "Short answers about buying and stock.",
-            variant: "dark",
-            columns: 2,
             items: [
               { title: "Can we order without a request?", text: "Yes. You can start with an LPO when the supplier is already agreed. The approval still applies." },
               { title: "What happens when an invoice is higher than the order?", text: "It is held when the difference is above your tolerance, until somebody with the right accepts or rejects it." },
@@ -140,12 +138,12 @@ export default function ProcurementInventoryPage() {
           },
           {
             eyebrow: "Related",
+            look: "split",
             title: "Where purchasing connects",
             text: "A purchase usually starts in the workshop and ends in the accounts.",
-            columns: 2,
             items: [
-              { icon: Wrench, title: "Workshop management", text: "Job cards, parts and labor, quality check and release.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
-              { icon: FileCheck, title: "Finance and accounting", text: "Payables, bank, fixed assets and the VAT return.", href: "/solutions/finance-accounting", linkLabel: "Finance & Accounting →" },
+              { icon: Wrench, title: "Workshop management", text: "Job cards, parts and labor, quality check and release.", href: "/solutions/workshop-management", linkLabel: "Workshop Management" },
+              { icon: FileCheck, title: "Finance and accounting", text: "Payables, bank, fixed assets and the VAT return.", href: "/solutions/finance-accounting", linkLabel: "Finance & Accounting" },
             ],
           },
         ]}

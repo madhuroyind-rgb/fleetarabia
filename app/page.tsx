@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ArrowRight, Globe, Handshake, Smartphone } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { pageOpenGraph } from "@/lib/seo";
+import StepStrip from "@/components/StepStrip";
+import { ARROW, DEMO_BUTTON, H2, HERO_TEXT_LEFT, LINK_ON_TEAL, SECTION, WRAP } from "@/components/ui";
 import { slugify } from "@/lib/slug";
 import { MODULE_ICONS } from "@/lib/modules";
 import dubaiRoad from "./_photos/dubai-road.jpg";
@@ -108,19 +110,11 @@ const roles = [
   { who: "Finance", text: "Invoices come from the contract. Nobody types the same number twice." },
 ];
 
-const WRAP = "mx-auto max-w-[77rem]";
-const SECTION = "px-5 py-9 sm:px-6 md:py-14";
-const H2 = "text-[1.625rem] font-extrabold leading-[1.2] tracking-tight md:text-[2.125rem]";
-// The one strong color on the page. Keep it for "Book a Demo" only.
-const DEMO_BUTTON =
-  "group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#ffc233] px-7 py-3.5 text-base font-bold text-slate-950 transition hover:bg-[#ffd166]";
-const ARROW = "h-4 w-4 shrink-0 transition group-hover:translate-x-1";
-
 export default function Home() {
   return (
     <main className="bg-white text-slate-950">
       <Hero />
-      <Steps />
+      <StepStrip label="How a rental moves through FleetArabia" steps={workflow} />
       <Modules />
       <OutsideData />
       <Roles />
@@ -134,7 +128,7 @@ function Hero() {
   return (
     <section className="bg-[#065f5e] text-white">
       <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="px-5 pb-8 pt-9 sm:px-6 lg:flex lg:flex-col lg:justify-center lg:py-16 lg:pr-12 xl:pl-[max(1.5rem,calc((100vw-77rem)/2))]">
+        <div className={`px-5 pb-8 pt-9 sm:px-6 lg:flex lg:flex-col lg:justify-center lg:py-16 lg:pr-12 ${HERO_TEXT_LEFT}`}>
           <h1 className="max-w-2xl text-[2rem] font-extrabold leading-[1.1] tracking-tight sm:text-[2.75rem] xl:text-[3.25rem]">
             One cloud ERP for rental, leasing and fleet operations in the UAE
           </h1>
@@ -149,7 +143,7 @@ function Hero() {
             </Link>
             <Link
               href="/solutions"
-              className="group inline-flex items-center justify-center gap-2 py-2 text-base font-bold text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
+              className={LINK_ON_TEAL}
             >
               See the modules
               <ArrowRight aria-hidden="true" className={ARROW} />
@@ -168,26 +162,6 @@ function Hero() {
           />
         </div>
       </div>
-    </section>
-  );
-}
-
-function Steps() {
-  return (
-    <section aria-label="How a rental moves through FleetArabia" className="border-b border-slate-200 px-5 py-7 sm:px-6 md:py-9">
-      <ol className={`grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-0 ${WRAP}`}>
-        {workflow.map((step, index) => (
-          <li key={step} className="relative flex items-center gap-3 lg:block">
-            {index < workflow.length - 1 && (
-              <span aria-hidden="true" className="absolute left-9 right-0 top-[1.125rem] hidden h-0.5 bg-[#087674]/25 lg:block" />
-            )}
-            <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#087674] text-sm font-bold tabular-nums text-white">
-              {index + 1}
-            </span>
-            <span className="text-[15px] font-bold leading-snug lg:mt-3 lg:block lg:pr-4 lg:text-base">{step}</span>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }

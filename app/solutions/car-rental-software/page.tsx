@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import EnterprisePage from "@/components/EnterprisePage";
+import carKeys from "@/app/_photos/car-keys.jpg";
 import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
 import {
   CalendarCheck,
@@ -46,6 +47,7 @@ export default function CarRentalSoftwarePage() {
         description="FleetArabia is a car rental system that runs a rental from the first booking to the final invoice: rental agreements, handover and return inspections, replacement vehicles, Salik and traffic-fine charges, and UAE VAT on every invoice line, in one cloud ERP."
         secondaryCta={{ label: "See the Cloud ERP", href: "/platform" }}
         proofPoints={["Daily & Monthly Rentals", "Salik & Fines Matched", "UAE VAT Invoicing"]}
+        photo={{ src: carKeys, alt: "A hand holding a car key" }}
         visual={{
           kind: "flow",
           caption: "One rental, one record",
@@ -75,7 +77,6 @@ export default function CarRentalSoftwarePage() {
             eyebrow: "At the Counter",
             title: "What counter staff work with",
             text: "The front office is built around the branch: its customers, its vehicles and its shift.",
-            variant: "dark",
             items: [
               { icon: ScanLine, title: "Customer onboarding", text: "Scan the customer's ID and driving license to fill in their details. The scan reads the document; a person confirms the values before they are saved." },
               { icon: Store, title: "Branch shifts and day book", text: "Each shift has its own log, and the day book summarizes what the branch did." },
@@ -85,12 +86,12 @@ export default function CarRentalSoftwarePage() {
           },
           {
             eyebrow: "Inspections",
+            look: "split",
             title: "Handover and return inspections",
             text: "The vehicle is inspected before the agreement opens and again when it comes back: odometer, fuel level, photographs, signatures and damage marked on a vehicle diagram. The inspection can be done at the counter or by a link sent to the driver's phone.",
-            columns: 2,
             items: [
               { icon: ClipboardCheck, title: "Before the agreement opens", text: "The handover inspection is recorded first, so the agreement starts from a documented vehicle condition." },
-              { icon: ClipboardCheck, title: "At return", text: "The return inspection records the readings and any new damage, which must carry a remark.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection →" },
+              { icon: ClipboardCheck, title: "At return", text: "The return inspection records the readings and any new damage, which must carry a remark.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection" },
             ],
           },
           {
@@ -98,24 +99,24 @@ export default function CarRentalSoftwarePage() {
             title: "Charges matched to the agreement on hire",
             text: "Toll crossings, traffic fines and parking charges arrive after the fact. FleetArabia imports them and works out which agreement had the vehicle at that moment.",
             items: [
-              { icon: ReceiptText, title: "Salik tolls", text: "Import Salik toll files. Each crossing is matched to the agreement that had the vehicle at the time, then invoiced.", href: "/integrations#salik", linkLabel: "Salik import →" },
-              { icon: Landmark, title: "Traffic fines", text: "Import fines from a file or a data feed, find who had the vehicle, then allocate, verify, dispute and notify by email.", href: "/integrations#fines", linkLabel: "Traffic-fine import →" },
-              { icon: SquareParking, title: "Parking charges", text: "Import parking charge files and match each charge to the vehicle and the agreement it was on.", href: "/integrations#parking", linkLabel: "Parking import →" },
+              { icon: ReceiptText, title: "Salik tolls", text: "Import Salik toll files. Each crossing is matched to the agreement that had the vehicle at the time, then invoiced.", href: "/integrations#salik", linkLabel: "Salik import" },
+              { icon: Landmark, title: "Traffic fines", text: "Import fines from a file or a data feed, find who had the vehicle, then allocate, verify, dispute and notify by email.", href: "/integrations#fines", linkLabel: "Traffic-fine import" },
+              { icon: SquareParking, title: "Parking charges", text: "Import parking charge files and match each charge to the vehicle and the agreement it was on.", href: "/integrations#parking", linkLabel: "Parking import" },
             ],
           },
           {
             eyebrow: "Invoicing",
+            look: "split",
             title: "Invoices raised from the agreement",
             text: "Because charges live on the agreement, the invoice is generated from it rather than typed again. UAE VAT is applied to every invoice line.",
-            variant: "dark",
-            columns: 2,
             items: [
               { icon: ReceiptText, title: "Bulk and summary invoices", text: "Generate rental invoices in bulk, or a summary invoice for a corporate customer." },
-              { icon: FileText, title: "Credit notes and statements", text: "Issue credit notes and give customers statements of their account.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
+              { icon: FileText, title: "Credit notes and statements", text: "Issue credit notes and give customers statements of their account.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing" },
             ],
           },
           {
             eyebrow: "Who Uses It",
+            look: "band",
             title: "The people a rental passes through",
             text: "Each role works in its own screens, on the same agreement.",
             items: [
@@ -130,18 +131,17 @@ export default function CarRentalSoftwarePage() {
             title: "Where car rental connects",
             text: "Car rental shares its vehicles, customers and finance with the rest of FleetArabia.",
             items: [
-              { icon: KeyRound, title: "Long-term rentals and leases", text: "Corporate leases with quotations, acceptance and recurring billing.", href: "/solutions/fleet-leasing", linkLabel: "Vehicle Leasing Software →" },
-              { icon: Wrench, title: "Workshop", text: "Damage found at return can go to the workshop for repair.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
-              { icon: Layers, title: "The cloud ERP", text: "Finance, VAT, roles and approvals in the same system as the counter.", href: "/platform", linkLabel: "Cloud ERP →" },
-              { icon: ReceiptText, title: "Guide: recovering Salik tolls", text: "How to match each crossing to the right customer and bill it in time.", href: "/resources/recover-salik-tolls-from-rental-customers", linkLabel: "Read the Salik Guide →" },
+              { icon: KeyRound, title: "Long-term rentals and leases", text: "Corporate leases with quotations, acceptance and recurring billing.", href: "/solutions/fleet-leasing", linkLabel: "Vehicle Leasing Software" },
+              { icon: Wrench, title: "Workshop", text: "Damage found at return can go to the workshop for repair.", href: "/solutions/workshop-management", linkLabel: "Workshop Management" },
+              { icon: Layers, title: "The cloud ERP", text: "Finance, VAT, roles and approvals in the same system as the counter.", href: "/platform", linkLabel: "Cloud ERP" },
+              { icon: ReceiptText, title: "Guide: recovering Salik tolls", text: "How to match each crossing to the right customer and bill it in time.", href: "/resources/recover-salik-tolls-from-rental-customers", linkLabel: "Read the Salik Guide" },
             ],
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "Car rental software: common questions",
             text: "Short answers about what the car rental module does.",
-            variant: "dark",
-            columns: 2,
             items: [
               { title: "Can one system handle daily and monthly rentals?", text: "Yes. Short rentals and monthly rental agreements are both agreements against a vehicle and a customer." },
               { title: "How is a replacement vehicle handled on an open agreement?", text: "The replacement is recorded on the same agreement, with its own handover inspection, so the contract stays open." },

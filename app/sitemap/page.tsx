@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageOpenGraph } from "@/lib/seo";
 import Link from "next/link";
+import TextPageHeader from "@/components/TextPageHeader";
+import { WRAP } from "@/components/ui";
 import { SITE_ROUTES } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,29 +17,21 @@ export default function SitemapPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd("/sitemap")} />
-    <main className="fleet-teal-page bg-[#087674] px-5 sm:px-6 py-10 text-white">
-      <div className="mx-auto max-w-3xl">
-        <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-50">
-          Sitemap
-        </p>
-        <h1 className="mt-4 text-3xl font-black tracking-tight md:text-4xl">
-          All FleetArabia Pages
-        </h1>
+      <main className="bg-white text-slate-950">
+        <TextPageHeader title="All FleetArabia Pages" />
 
-        <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-          {SITE_ROUTES.map((route) => (
-            <li key={route.path}>
-              <Link
-                href={route.path}
-                className="block rounded-xl border border-white/15 bg-[#043f3e]/30 px-5 py-4 text-sm font-black transition hover:border-cyan-300/40 hover:bg-[#043f3e]/40"
-              >
-                {route.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </main>
+        <div className="px-5 py-9 sm:px-6 md:py-14">
+          <ul className={`grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3 ${WRAP}`}>
+            {SITE_ROUTES.map((route) => (
+              <li key={route.path} className="border-b border-slate-200">
+                <Link href={route.path} className="block py-3 font-semibold leading-snug hover:text-[#087674]">
+                  {route.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </main>
     </>
   );
 }

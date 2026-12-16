@@ -77,27 +77,26 @@ export default function ChauffeurTransportPage() {
             eyebrow: "Vehicles and Drivers",
             title: "The right vehicle and driver for every trip",
             text: "Vehicles are assigned with a check for clashes, and drivers see and update their trips in the Android app.",
-            variant: "dark",
             items: [
               { icon: CarFront, title: "Vehicle assignment", text: "Assign vehicles to trips, with a check that the vehicle is not already booked at that time." },
-              { icon: IdCard, title: "Driver master", text: "Keep the transport drivers and their details.", href: "/solutions/fleet-management#drivers", linkLabel: "Driver records →" },
+              { icon: IdCard, title: "Driver master", text: "Keep the transport drivers and their details.", href: "/solutions/fleet-management#drivers", linkLabel: "Driver records" },
               { icon: UserCheck, title: "Driver attendance", text: "Record driver attendance for each day." },
               { icon: Smartphone, title: "Trips in the driver app", text: "Drivers see their trips in the Android app and move each trip to its next step." },
             ],
           },
           {
             eyebrow: "Contracts and Billing",
+            look: "split",
             title: "Billed the way the contract says",
             text: "Transport contracts carry their billing basis. Preview what will be invoiced, generate the invoice, and record the payment against it.",
-            columns: 2,
             items: [
               { icon: FileText, title: "Billing bases", text: "Per trip, hour, day, kilometer or passenger, or a monthly or fixed amount." },
-              { icon: ReceiptText, title: "Invoices and payments", text: "Preview and generate contract invoices, and record payments against them.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
+              { icon: ReceiptText, title: "Invoices and payments", text: "Preview and generate contract invoices, and record payments against them.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing" },
             ],
           },
           {
             eyebrow: "Who Uses It",
-            variant: "dark",
+            look: "band",
             title: "The people behind a transport job",
             text: "Each role works on the same job, from inquiry to invoice.",
             items: [
@@ -120,20 +119,19 @@ export default function ChauffeurTransportPage() {
           },
           {
             eyebrow: "Related",
-            variant: "dark",
             title: "Where transport connects",
             text: "Transport shares its vehicles, drivers and finance with the rest of FleetArabia.",
             items: [
-              { icon: IdCard, title: "Drivers", text: "Driver records, documents and expiry dates.", href: "/solutions/fleet-management#drivers", linkLabel: "Fleet Management →" },
-              { icon: ReceiptText, title: "Billing & Invoicing", text: "Invoices, UAE VAT and statements.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
-              { icon: Layers, title: "The cloud ERP", text: "Transport, contracts and finance in one system.", href: "/platform", linkLabel: "Cloud ERP →" },
+              { icon: IdCard, title: "Drivers", text: "Driver records, documents and expiry dates.", href: "/solutions/fleet-management#drivers", linkLabel: "Fleet Management" },
+              { icon: ReceiptText, title: "Billing & Invoicing", text: "Invoices, UAE VAT and statements.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing" },
+              { icon: Layers, title: "The cloud ERP", text: "Transport, contracts and finance in one system.", href: "/platform", linkLabel: "Cloud ERP" },
             ],
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "Chauffeur and limousine: common questions",
             text: "Short answers about what the Transport module does.",
-            columns: 2,
             items: [
               { title: "Is it suitable for a limousine company?", text: "Yes. Limousine and chauffeur jobs are quoted, booked, dispatched to a driver and billed in the same Transport module." },
               { title: "Can we run a monthly contract with a driver?", text: "Yes. A contract can be billed by the month or as a fixed amount, with its trips recorded under it." },

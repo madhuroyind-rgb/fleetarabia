@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import EnterprisePage from "@/components/EnterprisePage";
+import workshop from "@/app/_photos/workshop.jpg";
 import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
 import {
   CalendarCheck,
@@ -48,6 +49,7 @@ export default function WorkshopManagementPage() {
         description="For fleets that service their own vehicles: one workflow from the service booking to the vehicle's release, with receipt, inspection, estimate, approval, job card, bays, technicians, parts, labor and a quality check with road test in between."
         secondaryCta={{ label: "See the Cloud ERP", href: "/platform" }}
         proofPoints={["Booking to Release", "Parts & Labor Costing", "Quality Check & Road Test"]}
+        photo={{ src: workshop, alt: "A technician in gloves working under a car" }}
         visual={{
           kind: "flow",
           caption: "One workshop visit",
@@ -75,10 +77,9 @@ export default function WorkshopManagementPage() {
           },
           {
             eyebrow: "Estimates and Approvals",
+            look: "split",
             title: "Nothing starts before it is approved",
             text: "Work is estimated before it is done. Estimates can be revised, and approval is given section by section, by whoever pays for that part of the work.",
-            variant: "dark",
-            columns: 2,
             items: [
               { icon: FileCheck2, title: "Estimates with revisions", text: "Each revision of an estimate is kept, so the approved version is always clear." },
               { icon: FileCheck2, title: "Additional work", text: "Work found once the job has started is added as additional work and approved before it is done." },
@@ -99,26 +100,26 @@ export default function WorkshopManagementPage() {
             eyebrow: "Quality and Release",
             title: "A quality check before the vehicle leaves",
             text: "Finished work is checked against quality checkpoints before release. A road test only passes when the tester explicitly confirms it, and failed work goes back for rework.",
-            variant: "dark",
             items: [
               { icon: ClipboardCheck, title: "Quality checkpoints", text: "Check the work against the workshop's quality checkpoints." },
               { icon: Gauge, title: "Road test", text: "Record the road test; a pass needs the tester's explicit confirmation." },
               { icon: KeyRound, title: "Release and handover", text: "Mark the vehicle ready and hand it over with evidence. Exceptions need an approval." },
-              { icon: ReceiptText, title: "Workshop invoice", text: "The visit is invoiced from the parts and labor recorded on the job.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
+              { icon: ReceiptText, title: "Workshop invoice", text: "The visit is invoiced from the parts and labor recorded on the job.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing" },
             ],
           },
           {
             eyebrow: "On a Phone",
+            look: "split",
             title: "Technicians work from the Android app",
             text: "The workshop screens are also in the Android app: gate receipt, inspection, job card, work, quality check, release, the queue and the vehicle's workshop history.",
-            columns: 2,
             items: [
               { icon: Smartphone, title: "In the workshop, on a phone", text: "Technicians and supervisors record their part of the job where the vehicle is." },
-              { icon: ClipboardCheck, title: "Vehicle inspection", text: "Handover and return inspections feed repairs into the workshop.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection →" },
+              { icon: ClipboardCheck, title: "Vehicle inspection", text: "Handover and return inspections feed repairs into the workshop.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection" },
             ],
           },
           {
             eyebrow: "Who Uses It",
+            look: "band",
             title: "The people in a workshop visit",
             text: "Each role picks up the visit where the previous one left it.",
             items: [
@@ -133,17 +134,16 @@ export default function WorkshopManagementPage() {
             title: "Where the workshop connects",
             text: "The workshop shares vehicles and finance with the rest of FleetArabia.",
             items: [
-              { icon: Truck, title: "Fleet management", text: "The vehicle register and its history.", href: "/solutions/fleet-management", linkLabel: "Fleet Management →" },
-              { icon: ReceiptText, title: "Billing & Invoicing", text: "Workshop invoices and UAE VAT.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
-              { icon: Layers, title: "The cloud ERP", text: "Workshop, contracts and finance in one system.", href: "/platform", linkLabel: "Cloud ERP →" },
+              { icon: Truck, title: "Fleet management", text: "The vehicle register and its history.", href: "/solutions/fleet-management", linkLabel: "Fleet Management" },
+              { icon: ReceiptText, title: "Billing & Invoicing", text: "Workshop invoices and UAE VAT.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing" },
+              { icon: Layers, title: "The cloud ERP", text: "Workshop, contracts and finance in one system.", href: "/platform", linkLabel: "Cloud ERP" },
             ],
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "Workshop management: common questions",
             text: "Short answers about what the workshop module does.",
-            variant: "dark",
-            columns: 2,
             items: [
               { title: "Can estimates be approved in parts?", text: "Yes. Approval is given section by section, by whoever pays for that part of the work." },
               { title: "How is a road test recorded?", text: "As part of the quality check. A road-test pass needs the tester's explicit confirmation." },

@@ -1,11 +1,15 @@
 import type { ReactNode } from "react";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, type LucideIcon } from "lucide-react";
-import Reveal from "@/components/Reveal";
 import HeroVisual, { type HeroVisualSpec } from "@/components/HeroVisual";
+import StepStrip from "@/components/StepStrip";
+import { ARROW, DEMO_BUTTON, H2, HERO_TEXT_LEFT, LINK_ON_TEAL, SECTION, WRAP } from "@/components/ui";
 import { slugify } from "@/lib/slug";
 
-type CardItem = {
+type Item = {
+  // Anchor for this item, e.g. "salik" for /integrations#salik.
+  id?: string;
   title: string;
   text?: string;
   tag?: string;
@@ -14,60 +18,69 @@ type CardItem = {
   linkLabel?: string;
 };
 
+type Look =
+  // Icon, title and text in columns, without boxes. The default.
+  | "plain"
+  // White boxes, for items that each lead to another page. The default when every item has a link.
+  | "cards"
+  // Heading on the left, a short list on the right. For two or three items.
+  | "split"
+  // The one dark teal band of a page. Use it once, and never as the last section.
+  | "band"
+  // Questions and answers.
+  | "faq"
+  // Titles only, with ticks.
+  | "ticks";
+
 type Section = {
   // Anchor for the whole section, e.g. "drivers" for /solutions/fleet-management#drivers.
+  // Without it, the anchor comes from the eyebrow.
   id?: string;
+  // Short name of the section, used in the "On this page" list.
   eyebrow: string;
   title: string;
-  text: string;
-  items: CardItem[];
-  // All sections stay on brand teal. "light" (default) uses white cards,
-  // "dark" sits on a deeper teal band, "teal" uses glass cards.
-  variant?: "light" | "dark" | "teal";
-  // Give each card an id from its title so other pages can deep-link to it.
+  text?: string;
+  items: Item[];
+  look?: Look;
+  // Give each item an id from its title so other pages can deep-link to it.
   anchors?: boolean;
-  // Title-only tiles, for short capability lists where a sentence per item adds nothing.
-  compact?: boolean;
-  // Number the cards 01, 02… (the homepage's tile style) when they carry no tag of their own.
-  numbered?: boolean;
-  // Two cards per row in a narrower column, for sections with only a couple of cards.
-  columns?: 2 | 4;
 };
+
+type Cta = { label: string; href: string };
 
 type EnterprisePageProps = {
   eyebrow: string;
   title: string;
-  highlight: string;
+  highlight?: string;
   description: string;
-  primaryCta?: {
-    label: string;
-    href: string;
-  };
-  secondaryCta?: {
-    label: string;
-    href: string;
-  };
+  primaryCta?: Cta;
+  secondaryCta?: Cta;
   proofPoints?: string[];
-  // The hero's right-hand visual, specific to the page (see HeroVisual.tsx).
+  // The hero's right-hand panel, specific to the page (see HeroVisual.tsx).
   visual: HeroVisualSpec;
+  // A photo in place of the panel. A "flow" panel then becomes a row of steps under the hero.
+  photo?: { src: StaticImageData; alt: string; position?: string };
   sections: Section[];
   finalCtaTitle?: string;
   finalCtaText?: string;
-  // Render children directly under the hero instead of after the sections.
-  childrenFirst?: boolean;
+  // Shown directly under the hero, before the sections.
   children?: ReactNode;
 };
 
-const TEAL_PATTERN =
-  "absolute inset-0 bg-[radial-gradient(circle_at_0_0,transparent_23px,rgba(255,255,255,0.08)_24px,transparent_25px),radial-gradient(circle_at_100%_0,transparent_23px,rgba(255,255,255,0.08)_24px,transparent_25px),linear-gradient(135deg,rgba(0,65,70,0.36),rgba(8,118,116,0.96))] bg-[size:130px_130px,130px_130px,cover]";
+const sectionId = (section: Section) => section.id ?? slugify(section.eyebrow);
 
-const PRIMARY_BUTTON =
-  "group inline-flex items-center justify-center gap-2 rounded-lg bg-white px-7 py-3.5 text-sm font-bold text-[#087674] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-cyan-50";
-
-const SECONDARY_BUTTON =
-  "group inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-[#087674]";
-
-const BUTTON_ARROW = "h-4 w-4 transition group-hover:translate-x-0.5";
+// White and light gray take turns, starting with white; the dark band starts the count again.
+function backgroundsFor(sections: Section[]) {
+  let gray = true;
+  return sections.map((section) => {
+    if (section.look === "band") {
+      gray = true;
+      return "bg-[#065f5e] text-white";
+    }
+    gray = !gray;
+    return gray ? "bg-slate-50" : "bg-white";
+  });
+}
 
 export default function EnterprisePage({
   eyebrow,
@@ -78,268 +91,244 @@ export default function EnterprisePage({
   secondaryCta = { label: "Explore Solutions", href: "/solutions" },
   proofPoints = ["Enterprise Ready", "Finance Built In", "Built for the UAE"],
   visual,
+  photo,
   sections,
   finalCtaTitle = "Ready to modernize your mobility operations?",
   finalCtaText = "Tell us how your rental, leasing, transport or workshop operation runs today, and we'll show you how it looks in one system.",
-  childrenFirst = false,
   children,
 }: EnterprisePageProps) {
+  const backgrounds = backgroundsFor(sections);
+
   return (
-    <main className="fleet-teal-page bg-[#087674] text-white">
-      <Hero
-        eyebrow={eyebrow}
-        title={title}
-        highlight={highlight}
-        description={description}
-        primaryCta={primaryCta}
-        secondaryCta={secondaryCta}
-        proofPoints={proofPoints}
-        visual={visual}
-      />
+    <main className="bg-white text-slate-950">
+      <section className="bg-[#065f5e] text-white">
+        <div className={photo ? "grid lg:grid-cols-[1.05fr_0.95fr]" : `grid items-center lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 ${WRAP}`}>
+          <div
+            className={`px-5 pb-8 pt-9 sm:px-6 lg:py-14 ${
+              photo ? `lg:flex lg:flex-col lg:justify-center lg:pr-12 ${HERO_TEXT_LEFT}` : "xl:px-0"
+            }`}
+          >
+            <p className="text-[15px] font-semibold text-cyan-100">{eyebrow}</p>
+            <h1 className="mt-2 max-w-2xl text-[1.875rem] font-extrabold leading-[1.12] tracking-tight sm:text-[2.5rem] xl:text-[2.875rem]">
+              {highlight ? `${title} ${highlight}` : title}
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-cyan-50 md:text-lg">{description}</p>
 
-      {childrenFirst && children}
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+              <Link href={primaryCta.href} className={DEMO_BUTTON}>
+                {primaryCta.label}
+                <ArrowRight aria-hidden="true" className={ARROW} />
+              </Link>
+              <Link href={secondaryCta.href} className={LINK_ON_TEAL}>
+                {secondaryCta.label}
+                <ArrowRight aria-hidden="true" className={ARROW} />
+              </Link>
+            </div>
 
-      {sections.map((section) => (
-        <PageSection key={section.title} section={section} />
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+              {proofPoints.map((item) => (
+                <li key={item} className="flex items-center gap-2 text-[15px] text-cyan-50">
+                  <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-200" strokeWidth={2.5} />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {photo ? (
+            <div className="relative h-52 sm:h-80 lg:h-auto lg:min-h-[28rem]">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                preload
+                placeholder="blur"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className={`object-cover ${photo.position ?? ""}`}
+              />
+            </div>
+          ) : (
+            <HeroVisual spec={visual} />
+          )}
+        </div>
+      </section>
+
+      {photo && visual.kind === "flow" && <StepStrip label={visual.caption} steps={visual.steps.map((step) => step.label)} />}
+
+      {sections.length >= 5 && <OnThisPage sections={sections} />}
+
+      {children}
+
+      {sections.map((section, index) => (
+        <PageSection key={section.title} section={section} background={backgrounds[index]} />
       ))}
 
-      {!childrenFirst && children}
-
-      <FinalCTA title={finalCtaTitle} text={finalCtaText} />
+      <section className={`bg-[#087674] text-white ${SECTION}`}>
+        <div className={`flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between ${WRAP}`}>
+          <div className="max-w-2xl">
+            <h2 className={H2}>{finalCtaTitle}</h2>
+            <p className="mt-3 text-base leading-relaxed text-cyan-50 md:text-lg">{finalCtaText}</p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+            <Link href="/contact#demo-form" className={DEMO_BUTTON}>
+              Book a Demo
+              <ArrowRight aria-hidden="true" className={ARROW} />
+            </Link>
+            <Link href="/solutions" className={LINK_ON_TEAL}>
+              View Solutions
+              <ArrowRight aria-hidden="true" className={ARROW} />
+            </Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
 
-function Hero({
-  eyebrow,
-  title,
-  highlight,
-  description,
-  primaryCta,
-  secondaryCta,
-  proofPoints,
-  visual,
-}: {
-  eyebrow: string;
-  title: string;
-  highlight: string;
-  description: string;
-  primaryCta: { label: string; href: string };
-  secondaryCta: { label: string; href: string };
-  proofPoints: string[];
-  visual: HeroVisualSpec;
-}) {
+function OnThisPage({ sections }: { sections: Section[] }) {
   return (
-    <section className="relative overflow-hidden bg-[#087674]">
-      <div className={TEAL_PATTERN} />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:54px_54px]" />
-
-      <div className="relative mx-auto grid max-w-7xl items-center px-5 py-10 sm:px-6 xl:grid-cols-[0.88fr_1.12fr] xl:gap-8">
-        <Reveal>
-          <p className="text-xs font-bold uppercase tracking-[0.24em] text-cyan-50">
-            {eyebrow}
-          </p>
-
-          <h1 className="mt-5 max-w-3xl text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.5rem]">
-            {title}{" "}
-            <span className="bg-gradient-to-r from-cyan-200 to-cyan-300 bg-clip-text text-transparent">
-              {highlight}
-            </span>
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-cyan-50">
-            {description}
-          </p>
-
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <Link href={primaryCta.href} className={PRIMARY_BUTTON}>
-              {primaryCta.label}
-              <ArrowRight aria-hidden="true" className={BUTTON_ARROW} />
-            </Link>
-
-            <Link href={secondaryCta.href} className={SECONDARY_BUTTON}>
-              {secondaryCta.label}
-              <ArrowRight aria-hidden="true" className={BUTTON_ARROW} />
-            </Link>
-          </div>
-
-          <div className="mt-6 grid max-w-2xl gap-4 border-t border-white/10 pt-5 sm:grid-cols-3">
-            {proofPoints.map((item) => (
-              <div key={item} className="flex items-center gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-300/50 text-cyan-300">
-                  <Check aria-hidden="true" className="h-4 w-4" strokeWidth={2.5} />
-                </span>
-                <span className="text-sm text-cyan-50">{item}</span>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.15}>
-          <HeroVisual spec={visual} />
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-// Short tags ("CR", "01") render as the homepage's square tile; longer ones
-// ("Layer 01", "Soon") as a pill.
-function isTileTag(tag: string) {
-  return tag.length <= 2;
-}
-
-function PageSection({ section }: { section: Section }) {
-  const variant = section.variant ?? "light";
-  const onWhite = variant === "light";
-  // Three per row when that fills the rows and needs no more of them than four would.
-  const cardWidth =
-    section.columns === 2
-      ? ""
-      : [3, 5, 6, 9].includes(section.items.length)
-        ? "lg:w-[calc(33.333%-14px)]"
-        : "lg:w-[calc(25%-15px)]";
-
-  const cardClass = onWhite
-    ? "border-white/40 bg-white text-slate-950 shadow-xl shadow-black/[0.08] hover:shadow-2xl hover:shadow-black/15"
-    : "border-white/15 bg-white/10 text-white shadow-xl shadow-black/10 backdrop-blur hover:border-cyan-300/40 hover:bg-white/15";
-
-  return (
-    <section
-      id={section.id}
-      className={`relative scroll-mt-24 overflow-hidden px-5 py-10 text-white sm:px-6 md:py-9 ${
-        variant === "dark" ? "bg-[#065f5e]" : "bg-[#087674]"
-      }`}
-    >
-      {variant !== "dark" && <div className={TEAL_PATTERN} />}
-
-      <div className="relative mx-auto max-w-[77rem]">
-        <Reveal className="mx-auto mb-7 max-w-3xl text-center md:mb-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-50">
-            {section.eyebrow}
-          </p>
-
-          <h2 className="mt-2.5 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
-            {section.title}
-          </h2>
-
-          <p className="mt-3 leading-relaxed text-cyan-50">
-            {section.text}
-          </p>
-        </Reveal>
-
-        {section.compact ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {section.items.map((item, index) => (
-              <Reveal key={item.title} delay={Math.min(index * 0.05, 0.3)}>
-                <div className="flex h-full items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-5 py-4 text-sm font-bold text-white">
-                  <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" strokeWidth={2.5} />
-                  {item.title}
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        ) : (
-        /* Flex rather than grid so a short last row is centred, not orphaned left. */
-        <div className={`flex flex-wrap justify-center gap-5 ${section.columns === 2 ? "mx-auto max-w-4xl" : ""}`}>
-          {section.items.map((item, index) => {
-            const tag = item.tag ?? (section.numbered ? String(index + 1).padStart(2, "0") : undefined);
-
-            return (
-            <Reveal
-              key={item.title}
-              delay={Math.min(index * 0.06, 0.24)}
-              className={`w-full md:w-[calc(50%-10px)] ${cardWidth}`}
+    <nav aria-label="On this page" className="border-b border-slate-200 bg-white">
+      {/* One line that scrolls sideways on a phone; it wraps on a computer. */}
+      <ul className={`flex gap-x-6 overflow-x-auto px-5 [scrollbar-width:none] sm:px-6 lg:flex-wrap lg:gap-x-7 xl:px-0 ${WRAP}`}>
+        {sections.map((section) => (
+          <li key={section.title} className="shrink-0">
+            <a
+              href={`#${sectionId(section)}`}
+              className="inline-flex min-h-11 items-center whitespace-nowrap text-[15px] font-semibold text-slate-700 hover:text-[#087674]"
             >
-              <article
-                id={section.anchors ? slugify(item.title) : undefined}
-                className={`flex h-full scroll-mt-28 flex-col rounded-2xl border p-6 transition duration-300 hover:-translate-y-1 ${cardClass}`}
-              >
-                {item.icon ? (
-                  <div
-                    aria-hidden="true"
-                    className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl ${
-                      onWhite ? "bg-[#087674]/10 text-[#087674] ring-1 ring-[#087674]/10" : "bg-white/15 text-white ring-1 ring-white/20"
-                    }`}
-                  >
-                    <item.icon className="h-6 w-6" strokeWidth={1.9} />
-                  </div>
-                ) : null}
-                {!item.icon && tag &&
-                  (isTileTag(tag) ? (
-                    <div
-                      aria-hidden="true"
-                      className={`mb-5 flex items-center justify-center rounded-2xl text-sm font-black text-[#087674] ${
-                        onWhite ? "h-14 w-14 bg-cyan-50 ring-1 ring-cyan-100" : "h-12 w-12 bg-white"
-                      }`}
-                    >
-                      {tag}
-                    </div>
-                  ) : (
-                    <div
-                      className={`mb-5 inline-flex self-start rounded-xl px-3 py-1.5 text-xs font-black ${
-                        onWhite ? "bg-cyan-50 text-[#087674] ring-1 ring-cyan-100" : "bg-white/10 text-cyan-50"
-                      }`}
-                    >
-                      {tag}
-                    </div>
-                  ))}
+              {section.eyebrow}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
-                <h3 className="text-[17px] font-bold leading-snug tracking-tight">{item.title}</h3>
-                {item.text && (
-                  <p className={`mt-3 flex-1 text-sm leading-6 ${onWhite ? "text-slate-600" : "text-cyan-50"}`}>
-                    {item.text}
-                  </p>
-                )}
-                {item.href && (
-                  <Link
-                    href={item.href}
-                    className={`mt-5 inline-flex items-center text-sm font-bold transition hover:translate-x-1 ${
-                      onWhite ? "text-[#087674]" : "text-cyan-50"
-                    }`}
-                  >
-                    {item.linkLabel ?? "Read Guide →"}
-                  </Link>
-                )}
-              </article>
-            </Reveal>
-            );
-          })}
+// Three or four in a row, whichever leaves the fullest last row.
+function columnsFor(count: number) {
+  if (count === 10) return "md:grid-cols-2";
+  return [3, 5, 6, 9, 12].includes(count) ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2 lg:grid-cols-4";
+}
+
+function PageSection({ section, background }: { section: Section; background: string }) {
+  const look = section.look ?? (section.items.every((item) => item.href) ? "cards" : "plain");
+  const beside = look === "split" || look === "faq";
+
+  return (
+    <section id={sectionId(section)} className={`scroll-mt-[70px] lg:scroll-mt-[78px] ${SECTION} ${background}`}>
+      <div className={`${WRAP} ${beside ? "grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16" : ""}`}>
+        <div className="max-w-3xl">
+          <h2 className={H2}>{section.title}</h2>
+          {section.text && (
+            <p className={`mt-3 text-base leading-relaxed md:text-lg ${look === "band" ? "text-cyan-50" : "text-slate-600"}`}>{section.text}</p>
+          )}
         </div>
-        )}
+        <Items section={section} look={look} />
       </div>
     </section>
   );
 }
 
-function FinalCTA({ title, text }: { title: string; text: string }) {
+function Items({ section, look }: { section: Section; look: Look }) {
+  const { items } = section;
+  const idOf = (item: Item) => item.id ?? (section.anchors ? slugify(item.title) : undefined);
+
+  if (look === "ticks") {
+    return (
+      <ul className="mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item) => (
+          <li key={item.title} className="flex items-center gap-3 border-b border-slate-200 py-3 font-semibold leading-snug">
+            <Check aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[#087674]" strokeWidth={2.5} />
+            {item.title}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  if (look === "faq") {
+    return (
+      <dl className="divide-y divide-slate-200 border-y border-slate-200">
+        {items.map((item) => (
+          <div key={item.title} className="py-4">
+            <dt className="text-[17px] font-bold leading-snug">{item.title}</dt>
+            <dd className="mt-1.5 leading-relaxed text-slate-600">{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+    );
+  }
+
+  if (look === "band") {
+    return (
+      <ul className={`mt-6 grid gap-5 md:mt-8 md:gap-8 ${columnsFor(items.length)}`}>
+        {items.map((item) => (
+          <li key={item.title} id={idOf(item)} className="scroll-mt-28 border-t border-white/25 pt-4">
+            <h3 className="text-lg font-bold leading-snug">{item.tag ? `${Number(item.tag)}. ${item.title}` : item.title}</h3>
+            {item.text && <p className="mt-1.5 leading-relaxed text-cyan-50">{item.text}</p>}
+            <ItemLink item={item} className="text-white" />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  if (look === "cards") {
+    return (
+      <ul className={`mt-6 grid gap-3 md:gap-5 ${columnsFor(items.length)}`}>
+        {items.map((item) => (
+          <li
+            key={item.title}
+            id={idOf(item)}
+            className="relative flex scroll-mt-28 flex-col rounded-2xl border border-slate-200 bg-white p-5 transition has-[a]:hover:border-[#087674] md:p-6"
+          >
+            {item.tag && <p className="mb-1.5 text-sm font-semibold text-[#087674]">{item.tag}</p>}
+            <ItemTitle item={item} />
+            {item.text && <p className="mt-2 flex-1 leading-relaxed text-slate-600">{item.text}</p>}
+            {/* The link covers the whole card. */}
+            <ItemLink item={item} className="text-[#087674] after:absolute after:inset-0 after:rounded-2xl" />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  // plain and split
   return (
-    <section className="relative overflow-hidden bg-[#087674] px-5 py-10 text-center text-white sm:px-6 md:py-9">
-      <div className={TEAL_PATTERN} />
+    <ul
+      className={
+        look === "split"
+          ? "divide-y divide-slate-200 border-y border-slate-200"
+          : `mt-6 grid gap-x-8 gap-y-6 md:mt-8 md:gap-y-9 ${columnsFor(items.length)}`
+      }
+    >
+      {items.map((item) => (
+        <li key={item.title} id={idOf(item)} className={`scroll-mt-28 ${look === "split" ? "py-5" : ""}`}>
+          <ItemTitle item={item} />
+          {item.text && <p className="mt-1.5 leading-relaxed text-slate-600">{item.text}</p>}
+          <ItemLink item={item} className="text-[#087674]" />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-      <Reveal className="relative mx-auto max-w-4xl">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-50">
-          Start the Conversation
-        </p>
+function ItemTitle({ item }: { item: Item }) {
+  return (
+    <h3 className="flex items-start gap-2.5 text-lg font-bold leading-snug tracking-tight">
+      {item.icon && <item.icon aria-hidden="true" className="mt-[3px] h-5 w-5 shrink-0 text-[#087674]" strokeWidth={2.2} />}
+      {item.title}
+    </h3>
+  );
+}
 
-        <h2 className="mt-2.5 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
-          {title}
-        </h2>
-
-        <p className="mt-3 text-base leading-relaxed text-cyan-50">{text}</p>
-
-        <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
-          <Link href="/contact#demo-form" className={PRIMARY_BUTTON}>
-            Book a Demo
-            <ArrowRight aria-hidden="true" className={BUTTON_ARROW} />
-          </Link>
-
-          <Link href="/solutions" className={SECONDARY_BUTTON}>
-            View Solutions
-            <ArrowRight aria-hidden="true" className={BUTTON_ARROW} />
-          </Link>
-        </div>
-      </Reveal>
-    </section>
+function ItemLink({ item, className }: { item: Item; className: string }) {
+  if (!item.href) return null;
+  return (
+    <Link href={item.href} className={`group mt-2 inline-flex items-center gap-1.5 self-start py-1 text-[15px] font-bold ${className}`}>
+      {item.linkLabel ?? "Read Guide"}
+      <ArrowRight aria-hidden="true" className={ARROW} />
+    </Link>
   );
 }

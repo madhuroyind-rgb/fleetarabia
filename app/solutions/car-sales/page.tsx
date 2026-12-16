@@ -84,7 +84,6 @@ export default function CarSalesPage() {
             eyebrow: "Dealership",
             title: "One screen from the customer to the keys",
             text: "For companies that buy cars to sell them, new or used.",
-            variant: "dark",
             items: [
               { icon: CarFront, title: "Dealer stock", text: "Each car by chassis number, with its cost, freight and customs, its price, and whether it is free, reserved or booked." },
               { icon: UserPlus, title: "Sales leads", text: "From the first inquiry to the test drive and the offer, with the next call date." },
@@ -111,18 +110,17 @@ export default function CarSalesPage() {
             eyebrow: "The Accounts",
             title: "What the sale of a fleet car does to the books",
             text: "A sold car is an asset that leaves the company. Finance sets the accounts once, and then the sale can post by itself.",
-            variant: "dark",
             items: [
               { icon: ReceiptText, title: "Tax invoice", text: "The invoice to the buyer, with VAT, and the amount that the buyer owes you." },
               { icon: BadgeDollarSign, title: "Gain or loss", text: "The price is compared with the book value, and the difference goes to the right account." },
-              { icon: Wallet, title: "Fixed assets", text: "Cost and depreciation of the car are taken out together.", href: "/solutions/finance-accounting#fixed-assets", linkLabel: "Fixed Assets →" },
+              { icon: Wallet, title: "Fixed assets", text: "Cost and depreciation of the car are taken out together.", href: "/solutions/finance-accounting#fixed-assets", linkLabel: "Fixed Assets" },
             ],
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "Car sales: common questions",
             text: "Short answers about selling cars in FleetArabia.",
-            columns: 2,
             items: [
               { title: "Can we sell a car that is still on rent?", text: "No. Only cars that are free and at a sales location can be chosen." },
               { title: "Who approves the price?", text: "The people you choose. The steps are first, second, third and final approval." },
@@ -132,13 +130,12 @@ export default function CarSalesPage() {
           },
           {
             eyebrow: "Related",
+            look: "split",
             title: "Where car sales connect",
             text: "A car is bought, rented, repaired and sold in one system.",
-            variant: "dark",
-            columns: 2,
             items: [
-              { icon: KeyRound, title: "Fleet management", text: "The vehicle register, transfers and drivers.", href: "/solutions/fleet-management", linkLabel: "Fleet Management →" },
-              { icon: Users, title: "Procurement", text: "Buy the next cars with quotations, an LPO and a receipt.", href: "/solutions/procurement-inventory", linkLabel: "Procurement & Inventory →" },
+              { icon: KeyRound, title: "Fleet management", text: "The vehicle register, transfers and drivers.", href: "/solutions/fleet-management", linkLabel: "Fleet Management" },
+              { icon: Users, title: "Procurement", text: "Buy the next cars with quotations, an LPO and a receipt.", href: "/solutions/procurement-inventory", linkLabel: "Procurement & Inventory" },
             ],
           },
         ]}

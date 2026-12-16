@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import { ARROW, DEMO_BUTTON } from "@/components/ui";
 
 const inquiryAreas = [
   "Book a Demo",
@@ -73,22 +75,19 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <section id="demo-form" className="relative scroll-mt-24 overflow-hidden bg-[#087674] px-5 sm:px-6 py-10 text-white">
-        <div className="relative mx-auto max-w-3xl text-center">
+      <section id="demo-form" className="scroll-mt-[70px] bg-slate-50 px-5 py-9 sm:px-6 md:py-14 lg:scroll-mt-[78px]">
+        <div className="mx-auto max-w-3xl text-center">
           <div
             role="status"
-            className="rounded-3xl border border-white/20 bg-white p-10 text-slate-950 shadow-2xl shadow-black/10"
+            className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10"
           >
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#087674] text-2xl text-white shadow-lg shadow-black/10">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#087674] text-2xl text-white">
               ✓
             </div>
-            <p className="mt-6 text-xs font-bold uppercase tracking-[0.24em] text-[#087674]">
-              Request Received
-            </p>
-            <h2 className="mt-4 text-xl font-black tracking-tight md:text-2xl">
+            <h2 className="mt-5 text-2xl font-extrabold tracking-tight">
               Thanks — your request is in
             </h2>
-            <p className="mt-4 text-sm leading-6 text-slate-600">
+            <p className="mt-3 leading-relaxed text-slate-600">
               Our team will reach out within 24 hours to schedule your demo. If it&apos;s
               urgent, reach us directly at{" "}
               <a href="mailto:sales@fleetarabia.com" className="font-bold text-[#087674]">
@@ -99,7 +98,7 @@ export default function ContactForm() {
             <button
               type="button"
               onClick={() => setStatus("idle")}
-              className="mt-7 inline-flex rounded-md border border-[#087674] px-6 py-2.5 text-sm font-black text-[#087674] transition hover:bg-[#087674] hover:text-white"
+              className="mt-7 inline-flex rounded-lg border border-[#087674] px-6 py-3 text-[15px] font-bold text-[#087674] transition hover:bg-[#087674] hover:text-white"
             >
               Send another message
             </button>
@@ -110,39 +109,28 @@ export default function ContactForm() {
   }
 
   return (
-    <section id="demo-form" className="relative scroll-mt-24 overflow-hidden bg-[#087674] px-5 sm:px-6 py-10 text-white md:py-9 lg:scroll-mt-[78px]">
-      <div className="relative mx-auto max-w-3xl lg:grid lg:w-full lg:max-w-6xl lg:grid-cols-12 lg:items-center lg:gap-12">
-        <div className="lg:col-span-5">
-          <div className="mx-auto mb-6 max-w-2xl text-center lg:mx-0 lg:mb-0 lg:text-left">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-50">
-              Get Started
-            </p>
-            <h2 className="mt-2.5 text-[1.375rem] font-extrabold leading-[1.25] tracking-tight md:text-3xl">
-              Book your free demo
-            </h2>
-            <p className="mt-3 leading-7 text-cyan-50 lg:hidden">
-              See how FleetArabia fits your operations. Fill in the form below and our team
-              will respond within 24 hours.
-            </p>
-            <p className="mt-3 hidden text-lg leading-7 text-cyan-50 lg:block">
-              Tell us about your operation
-            </p>
-          </div>
+    <section id="demo-form" className="scroll-mt-[70px] bg-slate-50 px-5 py-9 sm:px-6 md:py-14 lg:scroll-mt-[78px]">
+      <div className="relative mx-auto grid max-w-[77rem] gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <h2 className="text-[1.625rem] font-extrabold leading-[1.2] tracking-tight md:text-[2.125rem]">
+            Book your free demo
+          </h2>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
+            Tell us about your operation, and we will show you how FleetArabia fits it.
+          </p>
 
-          <div className="mx-auto mb-6 grid max-w-xl gap-4 sm:grid-cols-3 lg:mx-0 lg:mb-0 lg:mt-6 lg:grid-cols-1 lg:gap-4">
+          <ul className="mt-5 space-y-2.5">
             {trustPoints.map((item) => (
-              <div key={item} className="flex items-center gap-2.5 lg:gap-3.5">
-                <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-cyan-300/50 text-xs text-cyan-300 lg:h-9 lg:w-9 lg:text-base">
-                  ✓
-                </span>
-                <span className="text-xs font-semibold text-cyan-50 lg:text-base">{item}</span>
-              </div>
+              <li key={item} className="flex items-center gap-3 font-semibold">
+                <Check aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[#087674]" strokeWidth={2.5} />
+                {item}
+              </li>
             ))}
-          </div>
+          </ul>
 
-          <p className="mt-6 hidden text-sm leading-6 text-cyan-50 lg:block">
+          <p className="mt-6 hidden leading-relaxed text-slate-600 lg:block">
             Prefer to email us directly? Reach us at{" "}
-            <a href="mailto:sales@fleetarabia.com" className="font-bold text-white underline underline-offset-4">
+            <a href="mailto:sales@fleetarabia.com" className="font-bold text-[#087674] underline underline-offset-4">
               sales@fleetarabia.com
             </a>
             .
@@ -151,7 +139,7 @@ export default function ContactForm() {
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-3xl border border-white/20 bg-white p-6 text-slate-950 shadow-2xl shadow-black/10 sm:p-8 lg:col-span-7"
+          className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8"
         >
           {/* Honeypot: hidden from real users via CSS, bots often fill every field */}
           <input
@@ -175,7 +163,7 @@ export default function ContactForm() {
                 autoComplete="name"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                className="mt-2 w-full rounded-md border border-slate-300 px-4 py-2.5 text-sm font-normal text-slate-950 outline-none transition focus:border-[#087674] focus:ring-2 focus:ring-[#087674]/20"
+                className="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 text-base font-normal text-slate-950 outline-none transition focus:border-[#087674] focus:ring-2 focus:ring-[#087674]/20"
               />
             </label>
 
@@ -188,7 +176,7 @@ export default function ContactForm() {
                 autoComplete="organization"
                 value={company}
                 onChange={(event) => setCompany(event.target.value)}
-                className="mt-2 w-full rounded-md border border-slate-300 px-4 py-2.5 text-sm font-normal text-slate-950 outline-none transition focus:border-[#087674] focus:ring-2 focus:ring-[#087674]/20"
+                className="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 text-base font-normal text-slate-950 outline-none transition focus:border-[#087674] focus:ring-2 focus:ring-[#087674]/20"
               />
             </label>
 
@@ -201,7 +189,7 @@ export default function ContactForm() {
                 autoComplete="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                className="mt-2 w-full rounded-md border border-slate-300 px-4 py-2.5 text-sm font-normal text-slate-950 outline-none transition focus:border-[#087674] focus:ring-2 focus:ring-[#087674]/20"
+                className="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 text-base font-normal text-slate-950 outline-none transition focus:border-[#087674] focus:ring-2 focus:ring-[#087674]/20"
               />
             </label>
 
@@ -213,7 +201,7 @@ export default function ContactForm() {
                 autoComplete="tel"
                 value={phone}
                 onChange={(event) => setPhone(event.target.value)}
-                className="mt-2 w-full rounded-md border border-slate-300 px-4 py-2.5 text-sm font-normal text-slate-950 outline-none transition focus:border-[#087674] focus:ring-2 focus:ring-[#087674]/20"
+                className="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 text-base font-normal text-slate-950 outline-none transition focus:border-[#087674] focus:ring-2 focus:ring-[#087674]/20"
               />
             </label>
           </div>
@@ -223,7 +211,7 @@ export default function ContactForm() {
             <select
               value={area}
               onChange={(event) => setArea(event.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-300 px-4 py-2.5 text-sm font-normal text-slate-950 outline-none transition focus:border-[#087674] focus:ring-2 focus:ring-[#087674]/20"
+              className="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 text-base font-normal text-slate-950 outline-none transition focus:border-[#087674] focus:ring-2 focus:ring-[#087674]/20"
             >
               {inquiryAreas.map((item) => (
                 <option key={item} value={item}>
@@ -241,7 +229,7 @@ export default function ContactForm() {
               maxLength={4000}
               value={message}
               onChange={(event) => setMessage(event.target.value)}
-              className="mt-2 w-full rounded-md border border-slate-300 px-4 py-2.5 text-sm font-normal text-slate-950 outline-none transition focus:border-[#087674] focus:ring-2 focus:ring-[#087674]/20"
+              className="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 text-base font-normal text-slate-950 outline-none transition focus:border-[#087674] focus:ring-2 focus:ring-[#087674]/20"
             />
           </label>
 
@@ -258,12 +246,13 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="mt-7 inline-flex w-full shrink-0 justify-center rounded-md bg-[#087674] px-8 py-3 text-sm font-black text-white shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#065e5c] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:w-auto lg:mt-0"
+              className={`mt-6 w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto lg:mt-0 ${DEMO_BUTTON}`}
             >
-              {status === "submitting" ? "Sending…" : "Book a Demo →"}
+              {status === "submitting" ? "Sending…" : "Book a Demo"}
+              <ArrowRight aria-hidden="true" className={ARROW} />
             </button>
 
-            <p className="mt-4 text-xs leading-5 text-slate-500 lg:mt-0">
+            <p className="mt-4 text-sm leading-6 text-slate-600 lg:mt-0">
               By submitting this form you agree that we may use these details to respond to
               your request, as described in our{" "}
               <Link href="/privacy" className="font-bold text-[#087674]">
@@ -273,7 +262,7 @@ export default function ContactForm() {
             </p>
           </div>
 
-          <p className="mt-2 text-xs leading-5 text-slate-500 lg:hidden">
+          <p className="mt-2 text-sm leading-6 text-slate-600 lg:hidden">
             Prefer to email us directly? Reach us at{" "}
             <a href="mailto:sales@fleetarabia.com" className="font-bold text-[#087674]">
               sales@fleetarabia.com

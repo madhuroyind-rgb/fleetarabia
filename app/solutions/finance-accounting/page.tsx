@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import EnterprisePage from "@/components/EnterprisePage";
+import officeDesk from "@/app/_photos/office-desk.jpg";
 import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
 import {
   ArrowLeftRight,
@@ -55,6 +56,7 @@ export default function FinanceAccountingPage() {
         description="FleetArabia has its own finance system: general ledger, payables, receivables, cash and bank, fixed assets, budgets, UAE VAT and financial statements. Every module posts to one ledger, so the accounts and the operation agree."
         secondaryCta={{ label: "See All Modules", href: "/solutions" }}
         proofPoints={["One General Ledger", "UAE VAT Return", "Approval Before Posting"]}
+        photo={{ src: officeDesk, alt: "A person writing in a notebook next to a laptop" }}
         visual={{
           kind: "groups",
           caption: "The finance modules",
@@ -106,11 +108,10 @@ export default function FinanceAccountingPage() {
             eyebrow: "Payables and Receivables",
             title: "What you owe, and what you are owed",
             text: "Suppliers and customers each have a ledger with aging, so you see what is due before someone calls about it.",
-            variant: "dark",
             items: [
-              { icon: ReceiptText, title: "Accounts payable", text: "Supplier invoices matched to the order and the receipt, supplier ledger, aging and payments.", href: "/solutions/procurement-inventory", linkLabel: "Procurement →" },
-              { icon: FileText, title: "Accounts receivable", text: "Customer invoices, debit notes, credit notes, customer ledger, outstanding amounts and aging.", href: "/solutions/billing-finance", linkLabel: "Billing →" },
-              { icon: Wallet, title: "Employee expenses", text: "An approved expense claim from HR is posted to the right account and paid back from the bank or cash.", href: "/solutions/employee-self-service", linkLabel: "Self-Service →" },
+              { icon: ReceiptText, title: "Accounts payable", text: "Supplier invoices matched to the order and the receipt, supplier ledger, aging and payments.", href: "/solutions/procurement-inventory", linkLabel: "Procurement" },
+              { icon: FileText, title: "Accounts receivable", text: "Customer invoices, debit notes, credit notes, customer ledger, outstanding amounts and aging.", href: "/solutions/billing-finance", linkLabel: "Billing" },
+              { icon: Wallet, title: "Employee expenses", text: "An approved expense claim from HR is posted to the right account and paid back from the bank or cash.", href: "/solutions/employee-self-service", linkLabel: "Self-Service" },
               { icon: ArrowLeftRight, title: "Intercompany", text: "One company charges another, the other accepts, and both sets of books stay equal." },
             ],
           },
@@ -131,20 +132,19 @@ export default function FinanceAccountingPage() {
             eyebrow: "Fixed Assets",
             title: "Vehicles, equipment and their value",
             text: "A fleet business lives on its assets. The asset register shows what each one cost, what it is worth today, and what happened to it.",
-            variant: "dark",
             items: [
               { icon: Building2, title: "Asset register", text: "Vehicles, IT, furniture, equipment and buildings, with plate or serial number, location and supplier." },
               { icon: TrendingDown, title: "Monthly depreciation", text: "Straight line or declining balance by category. Preview the month, then post one journal for all assets." },
               { icon: RefreshCw, title: "Transfer and revalue", text: "Move an asset to another location, change its cost or revalue it, with the reason on record." },
-              { icon: Trash2, title: "Sale or write-off", text: "Record the date and the amount received. The gain or loss is worked out and posted.", href: "/solutions/car-sales", linkLabel: "Car Sales →" },
+              { icon: Trash2, title: "Sale or write-off", text: "Record the date and the amount received. The gain or loss is worked out and posted.", href: "/solutions/car-sales", linkLabel: "Car Sales" },
             ],
           },
           {
             id: "budgets-revenue",
             eyebrow: "Budgets and Revenue",
+            look: "split",
             title: "Plan the year, and put income in the right month",
             text: "Two things that usually live in a spreadsheet next to the accounts.",
-            columns: 2,
             items: [
               { icon: Target, title: "Budgets and cost control", text: "Budget by account, cost center and department, with versions and approval. Postings are checked against what is left, and reports compare budget with actual." },
               { icon: CalendarClock, title: "Revenue over the service period", text: "An invoice for several months can be spread over those months. The part not yet earned stays in deferred revenue, and a monthly run moves it." },
@@ -155,7 +155,6 @@ export default function FinanceAccountingPage() {
             eyebrow: "Tax and VAT",
             title: "From the invoice line to the VAT return",
             text: "The return is built from posted documents, so each box can be traced back to the invoices behind it.",
-            variant: "dark",
             items: [
               { icon: Percent, title: "VAT on each line", text: "Standard rated, zero rated, exempt or out of scope, decided for each type of charge." },
               { icon: Scale, title: "VAT return", text: "The boxes of the UAE VAT201 form, with supplies, expenses and reverse charge." },
@@ -172,7 +171,7 @@ export default function FinanceAccountingPage() {
               { icon: FileCode, title: "Builds the e-invoice", text: "A posted invoice, debit note or credit note becomes a structured file in the UAE format, PINT AE." },
               { icon: ListChecks, title: "Checks it first", text: "Missing tax numbers, names or addresses are listed in plain words, so you can correct them before the deadline." },
               { icon: ChartColumn, title: "Shows what is ready", text: "A register of all e-invoices, with the ones that are ready and the ones that still have errors." },
-              { icon: Plug, title: "Sending is not included yet", text: "FleetArabia is not connected to an Accredited Service Provider today. The connection is planned together with each customer.", href: "/resources/uae-e-invoicing-car-rental-companies", linkLabel: "Guide: Dates and Rules →" },
+              { icon: Plug, title: "Sending is not included yet", text: "FleetArabia is not connected to an Accredited Service Provider today. The connection is planned together with each customer.", href: "/resources/uae-e-invoicing-car-rental-companies", linkLabel: "Guide: Dates and Rules" },
             ],
           },
           {
@@ -180,8 +179,7 @@ export default function FinanceAccountingPage() {
             eyebrow: "Financial Reports",
             title: "Statements without a spreadsheet",
             text: "The reports read posted entries, so they always agree with the ledger.",
-            variant: "teal",
-            compact: true,
+            look: "ticks",
             items: [
               { title: "Trial Balance" },
               { title: "Income Statement" },
@@ -195,10 +193,9 @@ export default function FinanceAccountingPage() {
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "Finance: common questions",
             text: "Short answers about the accounting side of FleetArabia.",
-            variant: "dark",
-            columns: 2,
             items: [
               { title: "Do we still need another accounting program?", text: "The finance modules cover the ledger, payables, receivables, bank, assets, VAT and statements. Show us your reports and we will go through them together." },
               { title: "Can it send e-invoices today?", text: "No. It builds and checks them. Sending needs a connection to an Accredited Service Provider, which is set up with each customer." },
@@ -208,12 +205,12 @@ export default function FinanceAccountingPage() {
           },
           {
             eyebrow: "Related",
+            look: "split",
             title: "Where finance connects",
             text: "The entries come from the work itself.",
-            columns: 2,
             items: [
-              { icon: ReceiptText, title: "Billing and invoicing", text: "Rental, lease, toll and transport invoices, raised from the contract.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
-              { icon: Layers, title: "HR and payroll", text: "The monthly payroll and its accruals are posted to the same ledger.", href: "/solutions/hr-payroll", linkLabel: "HR & Payroll →" },
+              { icon: ReceiptText, title: "Billing and invoicing", text: "Rental, lease, toll and transport invoices, raised from the contract.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing" },
+              { icon: Layers, title: "HR and payroll", text: "The monthly payroll and its accruals are posted to the same ledger.", href: "/solutions/hr-payroll", linkLabel: "HR & Payroll" },
             ],
           },
         ]}

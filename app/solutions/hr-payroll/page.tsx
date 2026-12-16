@@ -84,7 +84,6 @@ export default function HrPayrollPage() {
             eyebrow: "Leave and Attendance",
             title: "Days worked, days off and overtime",
             text: "Payroll is only as good as these records, so they are checked before the salary run starts.",
-            variant: "dark",
             items: [
               { icon: CalendarDays, title: "Leave", text: "Leave types, balances, carry-over, half days, return from leave and leave paid in cash." },
               { icon: Clock, title: "Attendance", text: "Shifts, clock-in and clock-out, late minutes and missing days." },
@@ -109,7 +108,6 @@ export default function HrPayrollPage() {
             eyebrow: "Hiring and Growing",
             title: "Recruitment, training and performance",
             text: "Each of these is a flow with clear steps, not a set of forms.",
-            variant: "dark",
             items: [
               { icon: UserPlus, title: "Recruitment", text: "Staff request, vacancy, candidates, interviews and offer. An accepted offer becomes the new employee." },
               { icon: GraduationCap, title: "Training", text: "Who needs which course, sessions, results and certificates, and an agreement for costly training." },
@@ -120,9 +118,9 @@ export default function HrPayrollPage() {
           {
             id: "benefits-safety",
             eyebrow: "Benefits and Safety",
+            look: "split",
             title: "Insurance, claims and safe work",
             text: "The parts of HR that people ask about most often.",
-            columns: 2,
             items: [
               { icon: HeartPulse, title: "Medical insurance", text: "Cover for the employee and the family, the employee's share, and claims paid with the salary." },
               { icon: ShieldCheck, title: "Safety and checkups", text: "Incidents at work with what was done about them, and medical checkups with their next date." },
@@ -133,8 +131,7 @@ export default function HrPayrollPage() {
             eyebrow: "Reports",
             title: "HR reports, ready for Excel",
             text: "One screen for all HR reports. Pay reports have their own permission.",
-            variant: "teal",
-            compact: true,
+            look: "ticks",
             items: [
               { title: "Employee List & Headcount" },
               { title: "Joiners and Leavers" },
@@ -148,10 +145,9 @@ export default function HrPayrollPage() {
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "HR and payroll: common questions",
             text: "Short answers for HR and finance teams in the UAE.",
-            variant: "dark",
-            columns: 2,
             items: [
               { title: "How is gratuity worked out?", text: "By the UAE rule: 21 days of basic pay a year for the first five years, 30 days a year after that, with the legal limit of two years' pay." },
               { title: "Does payroll post to the accounts?", text: "Yes. The approved run and the monthly accruals become journals in the same ledger, with the accounts you choose." },
@@ -161,12 +157,12 @@ export default function HrPayrollPage() {
           },
           {
             eyebrow: "Related",
+            look: "split",
             title: "Where HR connects",
             text: "HR work that reaches employees and accounts.",
-            columns: 2,
             items: [
-              { icon: Users, title: "Employee and manager self-service", text: "Leave, payslips, claims and approvals, without a form on paper.", href: "/solutions/employee-self-service", linkLabel: "Self-Service →" },
-              { icon: Banknote, title: "Finance and accounting", text: "Ledger, bank payments, budgets and cost centers.", href: "/solutions/finance-accounting", linkLabel: "Finance & Accounting →" },
+              { icon: Users, title: "Employee and manager self-service", text: "Leave, payslips, claims and approvals, without a form on paper.", href: "/solutions/employee-self-service", linkLabel: "Self-Service" },
+              { icon: Banknote, title: "Finance and accounting", text: "Ledger, bank payments, budgets and cost centers.", href: "/solutions/finance-accounting", linkLabel: "Finance & Accounting" },
             ],
           },
         ]}

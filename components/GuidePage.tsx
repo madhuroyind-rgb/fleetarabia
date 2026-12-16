@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import TextPageHeader from "@/components/TextPageHeader";
+import { ARROW, DEMO_BUTTON, WRAP } from "@/components/ui";
 
 type GuidePageProps = {
   eyebrow: string;
@@ -9,43 +12,28 @@ type GuidePageProps = {
 
 export default function GuidePage({ eyebrow, title, intro, children }: GuidePageProps) {
   return (
-    <main className="fleet-teal-page bg-[#087674] text-white">
-      <section className="relative overflow-hidden bg-[#087674] px-5 sm:px-6 pb-7 pt-10">
-        <div className="relative mx-auto max-w-4xl text-center">
-          <p className="text-xs font-black uppercase tracking-[0.28em] text-cyan-50">
-            {eyebrow}
-          </p>
-          <h1 className="mt-5 text-3xl font-black tracking-tight text-white md:text-4xl">
-            {title}
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-cyan-50">
-            {intro}
-          </p>
-        </div>
-      </section>
+    <main className="bg-white text-slate-950">
+      <TextPageHeader eyebrow={eyebrow} title={title}>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-cyan-50 md:text-lg">{intro}</p>
+      </TextPageHeader>
 
-      <section className="bg-[#087674] px-5 sm:px-6 pb-10">
-        <div className="mx-auto max-w-4xl">
-          <div className="rounded-3xl border border-white/20 bg-white p-6 text-slate-800 shadow-2xl shadow-black/10 sm:p-9">
-            <div className="space-y-6 text-base leading-7">{children}</div>
-          </div>
+      <div className="px-5 py-9 sm:px-6 md:py-14">
+        <div className={`grid gap-9 lg:grid-cols-[minmax(0,48rem)_1fr] lg:gap-16 ${WRAP}`}>
+          <article className="min-w-0 space-y-6 text-base leading-7 text-slate-800 md:text-[17px]">{children}</article>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contact#demo-form"
-              className="rounded-md bg-white px-7 py-3 text-sm font-black text-[#087674] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-cyan-50"
-            >
-              Book a Demo →
+          {/* Stays in view beside the text on a computer; comes after it on a phone. */}
+          <aside className="self-start rounded-2xl border border-slate-200 bg-slate-50 p-6 lg:sticky lg:top-[102px]">
+            <p className="text-lg font-bold leading-snug tracking-tight">See your own operation in FleetArabia</p>
+            <Link href="/contact#demo-form" className={`mt-4 w-full ${DEMO_BUTTON}`}>
+              Book a Demo
+              <ArrowRight aria-hidden="true" className={ARROW} />
             </Link>
-            <Link
-              href="/resources"
-              className="rounded-md border border-white/30 px-7 py-3 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-[#087674]"
-            >
-              Back to Resources →
+            <Link href="/resources" className="mt-3 flex min-h-11 items-center justify-center font-bold text-[#087674] underline decoration-[#087674]/30 underline-offset-4 hover:decoration-[#087674]">
+              Back to Resources
             </Link>
-          </div>
+          </aside>
         </div>
-      </section>
+      </div>
     </main>
   );
 }
@@ -53,7 +41,7 @@ export default function GuidePage({ eyebrow, title, intro, children }: GuidePage
 export function GuideSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="space-y-3 pt-2">
-      <h2 className="text-xl font-extrabold leading-snug tracking-tight text-slate-950">{title}</h2>
+      <h2 className="text-2xl font-extrabold leading-snug tracking-tight text-slate-950">{title}</h2>
       {children}
     </section>
   );

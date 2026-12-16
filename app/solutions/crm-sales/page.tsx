@@ -85,7 +85,6 @@ export default function CrmSalesPage() {
             eyebrow: "Sales",
             title: "Quotations and sales orders",
             text: "Prices come from your price list, and a high discount asks for permission before the customer sees it.",
-            variant: "dark",
             items: [
               { icon: Tags, title: "Price lists", text: "Keep prices by item or by vehicle class, so every quotation starts from the same figure." },
               { icon: KeyRound, title: "Rental and lease quotations", text: "Quote a vehicle class by the day, week or month. When it is accepted, link it to the lease or agreement." },
@@ -110,7 +109,6 @@ export default function CrmSalesPage() {
             eyebrow: "Customers and Campaigns",
             title: "One customer, one record",
             text: "Sales, the counter and accounts look at the same customer, not at three lists.",
-            variant: "dark",
             items: [
               { icon: Users, title: "Customer 360", text: "Contacts, contracts, invoices, tickets and activities of a customer on one screen." },
               { icon: Filter, title: "Segments", text: "Group leads, customers, or customers who have not rented for some time, by source, stage or owner." },
@@ -120,6 +118,7 @@ export default function CrmSalesPage() {
           },
           {
             eyebrow: "Who Uses It",
+            look: "band",
             title: "Sales, service and managers",
             text: "Each one starts the day on their own list.",
             items: [
@@ -131,10 +130,9 @@ export default function CrmSalesPage() {
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "CRM and sales: common questions",
             text: "Short answers about the CRM in FleetArabia.",
-            variant: "dark",
-            columns: 2,
             items: [
               { title: "Is the CRM a separate program?", text: "No. It is part of the same ERP, with the same customers, users and permissions." },
               { title: "Can a lead become a lease?", text: "Yes. The lead becomes an opportunity, then a quotation, and the accepted quotation is linked to the lease or agreement." },
@@ -144,12 +142,12 @@ export default function CrmSalesPage() {
           },
           {
             eyebrow: "Related",
+            look: "split",
             title: "Where the CRM connects",
             text: "A won deal becomes daily work.",
-            columns: 2,
             items: [
-              { icon: KeyRound, title: "Fleet leasing", text: "Lease quotations that the customer accepts by link, agreements and billing.", href: "/solutions/fleet-leasing", linkLabel: "Fleet Leasing →" },
-              { icon: FileText, title: "Billing and invoicing", text: "Invoices, credit notes and customer statements.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
+              { icon: KeyRound, title: "Fleet leasing", text: "Lease quotations that the customer accepts by link, agreements and billing.", href: "/solutions/fleet-leasing", linkLabel: "Fleet Leasing" },
+              { icon: FileText, title: "Billing and invoicing", text: "Invoices, credit notes and customer statements.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing" },
             ],
           },
         ]}

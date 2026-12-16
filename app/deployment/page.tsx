@@ -71,9 +71,9 @@ export default function DeploymentPage() {
           },
           {
             eyebrow: "Who Does What",
+            look: "band",
             title: "Our side and your side",
             text: "A hosted service takes the technical work away from you. The decisions about your business stay with you.",
-            variant: "dark",
             items: [
               { icon: Cloud, title: "We look after the servers", text: "FleetArabia hosts the system, so you do not buy, install or maintain server hardware." },
               { icon: RefreshCw, title: "We apply the updates", text: "New versions are applied for you. Your team opens the browser and works on the current version." },
@@ -96,7 +96,6 @@ export default function DeploymentPage() {
             eyebrow: "Going Live",
             title: "From the first call to go-live",
             text: "The order matters more than the speed. Most trouble after go-live comes from a step that was skipped before it.",
-            variant: "dark",
             items: [
               { icon: ClipboardList, title: "1. Map how you work", text: "We go through a real booking, lease, job card and invoice with the people who handle them today." },
               { icon: Settings2, title: "2. Set up", text: "Companies, branches, roles, rates, charge types, VAT treatment and approval steps are configured." },
@@ -108,9 +107,9 @@ export default function DeploymentPage() {
           },
           {
             eyebrow: "Before You Start",
+            look: "split",
             title: "Four things to prepare",
             text: "You can do these before you speak to any supplier. They save time whichever system you choose.",
-            columns: 2,
             items: [
               { title: "A clean vehicle list", text: "One row per vehicle: plate, chassis number, model, branch, registration expiry and insurance expiry. Remove the vehicles you no longer have." },
               { title: "A clean customer list", text: "One record per customer, with the legal name, a working email address and, for companies, the tax number. Merge the duplicates." },
@@ -122,8 +121,7 @@ export default function DeploymentPage() {
             eyebrow: "Included",
             title: "Every module, hosted for you",
             text: "The hosted service covers the modules described across this site. You can start with one and add others.",
-            variant: "teal",
-            compact: true,
+            look: "ticks",
             items: [
               { title: "Vehicle Rental & Leasing" },
               { title: "Fleet & Driver Management" },
@@ -137,10 +135,9 @@ export default function DeploymentPage() {
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "Hosting: common questions",
             text: "Short answers about how the service works.",
-            variant: "dark",
-            columns: 2,
             items: [
               { title: "Can we install it ourselves?", text: "No. FleetArabia is offered as a hosted service, so there is no server for you to look after." },
               { title: "Does it work without internet?", text: "The browser needs a connection. If a branch has a weak line, plan a second one before you go live." },
@@ -152,12 +149,12 @@ export default function DeploymentPage() {
           },
           {
             eyebrow: "Read More",
+            look: "split",
             title: "Planning the move",
             text: "Two guides that are useful with any system, not only ours.",
-            columns: 2,
             items: [
-              { tag: "Guide", title: "Moving off spreadsheets", text: "Which file to replace first, how to clean the data, and how to run the first month.", href: "/resources/fleet-digital-transformation-guide", linkLabel: "Read the Guide →" },
-              { tag: "Checklist", title: "How to choose an ERP", text: "The questions to ask a supplier, and how to test a system with your own cases.", href: "/resources/erp-integration-checklist", linkLabel: "Open the Checklist →" },
+              { tag: "Guide", title: "Moving off spreadsheets", text: "Which file to replace first, how to clean the data, and how to run the first month.", href: "/resources/fleet-digital-transformation-guide", linkLabel: "Read the Guide" },
+              { tag: "Checklist", title: "How to choose an ERP", text: "The questions to ask a supplier, and how to test a system with your own cases.", href: "/resources/erp-integration-checklist", linkLabel: "Open the Checklist" },
             ],
           },
         ]}

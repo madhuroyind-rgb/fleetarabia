@@ -1,3 +1,6 @@
+import TextPageHeader from "@/components/TextPageHeader";
+import { WRAP } from "@/components/ui";
+
 type LegalPageProps = {
   eyebrow: string;
   title: string;
@@ -7,26 +10,16 @@ type LegalPageProps = {
 
 export default function LegalPage({ eyebrow, title, lastUpdated, children }: LegalPageProps) {
   return (
-    <main className="fleet-teal-page bg-[#087674] text-white">
-      <section className="relative overflow-hidden bg-[#087674] px-5 sm:px-6 pb-7 pt-10">
-        <div className="relative mx-auto max-w-4xl text-center">
-          <p className="text-xs font-black uppercase tracking-[0.28em] text-cyan-50">
-            {eyebrow}
-          </p>
-          <h1 className="mt-5 text-3xl font-black tracking-tight text-white md:text-4xl">
-            {title}
-          </h1>
-          <p className="mt-4 text-sm text-cyan-50">Last updated: {lastUpdated}</p>
-        </div>
-      </section>
+    <main className="bg-white text-slate-950">
+      <TextPageHeader eyebrow={eyebrow} title={title}>
+        <p className="mt-4 text-[15px] text-cyan-50">Last updated: {lastUpdated}</p>
+      </TextPageHeader>
 
-      <section className="bg-[#087674] px-5 sm:px-6 pb-10">
-        <div className="mx-auto max-w-4xl">
-          <div className="rounded-3xl border border-white/20 bg-white p-6 text-slate-800 shadow-2xl shadow-black/10 sm:p-9">
-            <div className="space-y-6 text-sm leading-7">{children}</div>
-          </div>
+      <div className="px-5 py-9 sm:px-6 md:py-14">
+        <div className={WRAP}>
+          <div className="max-w-3xl space-y-6 text-base leading-7 text-slate-800">{children}</div>
         </div>
-      </section>
+      </div>
     </main>
   );
 }

@@ -85,7 +85,6 @@ export default function PortalsMobileAppsPage() {
             eyebrow: "B2C Online Booking",
             title: "Private customers book a car online",
             text: "The booking site is connected to the ERP. You decide which cars are shown, at which price and in which branch.",
-            variant: "dark",
             items: [
               { icon: CalendarSearch, title: "Search by date and place", text: "The customer chooses the emirate, the dates and a car class, for a daily or a monthly rental." },
               { icon: Tags, title: "The full price first", text: "Rate, extras, deposit and 5% VAT are shown before the customer sends the request." },
@@ -101,9 +100,9 @@ export default function PortalsMobileAppsPage() {
             title: "An Android app for the people on the road",
             text: "The office works in a browser. Drivers, technicians and supervisors need something that fits in a pocket.",
             items: [
-              { icon: ClipboardCheck, title: "Vehicle inspections", text: "Handover and return with photos, fuel level, damage marks and the customer's signature.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection →" },
-              { icon: Route, title: "Trips for drivers", text: "The driver sees the trips of the day and records each step.", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Limousine →" },
-              { icon: Wrench, title: "Workshop jobs", text: "Receive a vehicle, follow the job card, and record quality check and release.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
+              { icon: ClipboardCheck, title: "Vehicle inspections", text: "Handover and return with photos, fuel level, damage marks and the customer's signature.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection" },
+              { icon: Route, title: "Trips for drivers", text: "The driver sees the trips of the day and records each step.", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Limousine" },
+              { icon: Wrench, title: "Workshop jobs", text: "Receive a vehicle, follow the job card, and record quality check and release.", href: "/solutions/workshop-management", linkLabel: "Workshop Management" },
               { icon: CheckCheck, title: "Approvals", text: "Managers approve, reject or send back a request, with the papers in front of them." },
               { icon: CloudUpload, title: "Weak signal", text: "Work that cannot be sent waits in an outbox on the phone and goes when the connection is back." },
               { icon: Fingerprint, title: "Fingerprint sign-in", text: "After the first sign-in with a password, a fingerprint opens the app." },
@@ -112,10 +111,9 @@ export default function PortalsMobileAppsPage() {
           {
             id: "android-apple",
             eyebrow: "Android and Apple",
+            look: "split",
             title: "Which phone can do what",
             text: "So that you can plan the phones before you buy them.",
-            variant: "dark",
-            columns: 2,
             items: [
               { icon: Smartphone, title: "Android phones and tablets", text: "The FleetArabia app is available for Android today, with inspections, trips, workshop jobs and approvals." },
               { icon: MonitorSmartphone, title: "iPhone and iPad", text: "An Apple version of the app is not available yet. The customer portal, online booking and employee self-service work in the phone's browser." },
@@ -124,21 +122,21 @@ export default function PortalsMobileAppsPage() {
           {
             id: "connection",
             eyebrow: "How It Is Connected",
+            look: "band",
             title: "One set of records behind every screen",
             text: "The portal, the booking site and the app are not separate systems with an overnight copy.",
             items: [
               { icon: Laptop, title: "Same data as the office", text: "An invoice posted in the ERP is the one the customer opens in the portal." },
               { icon: Lock, title: "Separate sign-ins", text: "Customers, booking guests and staff each have their own way in. A customer sees only their own account." },
               { icon: Globe, title: "Link from your website", text: "Put a button on your own website that opens the booking page or the customer portal." },
-              { icon: CloudUpload, title: "REST APIs", text: "FleetArabia runs on REST APIs, so other connections can be planned as a project.", href: "/integrations", linkLabel: "Integrations →" },
+              { icon: CloudUpload, title: "REST APIs", text: "FleetArabia runs on REST APIs, so other connections can be planned as a project.", href: "/integrations", linkLabel: "Integrations" },
             ],
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "Portals and apps: common questions",
             text: "Short answers before you plan the rollout.",
-            variant: "dark",
-            columns: 2,
             items: [
               { title: "What is the difference between B2B and B2C here?", text: "The B2B portal is for companies that already have an account with you. The B2C site is for private customers who book a car themselves." },
               { title: "Is there an iPhone app?", text: "Not yet. iPhone users work in the browser. Tell us if your team uses iPhones, so we can plan for it." },

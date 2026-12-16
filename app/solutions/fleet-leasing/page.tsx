@@ -64,7 +64,7 @@ export default function FleetLeasingPage() {
             title: "Quotations your customer accepts online",
             text: "A lease starts as a quotation for a fleet of vehicles. When the customer accepts it, the quotation is converted into the lease agreements themselves, so nothing is typed twice.",
             items: [
-              { icon: FileSignature, title: "Lease quotations", text: "Quote a fleet composition for a corporate customer, vehicle type by vehicle type.", href: "/solutions/crm-sales", linkLabel: "Leads & Quotations →" },
+              { icon: FileSignature, title: "Lease quotations", text: "Quote a fleet composition for a corporate customer, vehicle type by vehicle type.", href: "/solutions/crm-sales", linkLabel: "Leads & Quotations" },
               { icon: FileCheck2, title: "Customer acceptance by link", text: "Send the quotation; the customer accepts it through a link, and can attach their purchase order." },
               { icon: FileText, title: "Conversion to agreements", text: "An accepted quotation becomes draft agreements, which are finalized and posted." },
               { icon: Building2, title: "Vehicle acquisition approvals", text: "Where a lease needs new vehicles, the acquisition goes through its own approval workflow." },
@@ -74,30 +74,28 @@ export default function FleetLeasingPage() {
             eyebrow: "Running the Lease",
             title: "Drivers, replacements and workshop visits",
             text: "During the lease, the agreement stays the reference for the vehicle, its drivers and anything that happens to it.",
-            variant: "dark",
             items: [
               { icon: Users, title: "Agreement drivers", text: "Record which drivers are authorized on each lease agreement." },
               { icon: RefreshCw, title: "Replacement vehicles", text: "Allocate a replacement vehicle while the contract keeps running." },
-              { icon: Wrench, title: "Workshop visits", text: "Book leased vehicles into the workshop for servicing and repairs.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
-              { icon: ClipboardCheck, title: "Return inspection", text: "When a leased vehicle comes back, it is inspected with photos, signatures and damage marked on a diagram.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection →" },
+              { icon: Wrench, title: "Workshop visits", text: "Book leased vehicles into the workshop for servicing and repairs.", href: "/solutions/workshop-management", linkLabel: "Workshop Management" },
+              { icon: ClipboardCheck, title: "Return inspection", text: "When a leased vehicle comes back, it is inspected with photos, signatures and damage marked on a diagram.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection" },
             ],
           },
           {
             eyebrow: "Lease Billing",
+            look: "split",
             title: "Recurring billing from the agreement",
             text: "Lease billing runs from the agreements: preview what will be invoiced, then generate it. VAT is applied to every line.",
-            columns: 2,
             items: [
               { icon: CalendarSync, title: "Recurring lease billing", text: "Preview and generate the recurring lease invoices for the period, with VAT, deposits and credit notes." },
-              { icon: CarFront, title: "Excess mileage", text: "Set how often excess mileage is invoiced on each lease plan.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
+              { icon: CarFront, title: "Excess mileage", text: "Set how often excess mileage is invoiced on each lease plan.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing" },
             ],
           },
           {
             eyebrow: "Corporate Customers",
+            look: "split",
             title: "Accounts that see their own invoices",
             text: "Corporate customers get the customer portal: their invoices, statements, contracts and service requests in one place.",
-            variant: "dark",
-            columns: 2,
             items: [
               { icon: Building2, title: "Corporate accounts", text: "Customer accounts and their contacts in the same system as their leases." },
               { icon: Users, title: "Customer portal", text: "The customer sees invoices, statements with aging, contracts and requests, and raises service requests." },
@@ -105,6 +103,7 @@ export default function FleetLeasingPage() {
           },
           {
             eyebrow: "Who Uses It",
+            look: "band",
             title: "The people a lease passes through",
             text: "Leasing touches sales, operations, approvers and finance, all on the same agreements.",
             items: [
@@ -118,7 +117,6 @@ export default function FleetLeasingPage() {
             eyebrow: "What Changes Day to Day",
             title: "Fewer hand-offs between teams",
             text: "Each of these follows directly from how the leasing module is built.",
-            variant: "dark",
             items: [
               { icon: FileCheck2, title: "The accepted quotation becomes the agreement", text: "Agreements are created from the quotation the customer accepted, so its terms are not typed again." },
               { icon: CalendarSync, title: "Billing comes from the agreements", text: "The recurring invoices are generated from the lease agreements, not from a separate list." },
@@ -131,18 +129,17 @@ export default function FleetLeasingPage() {
             title: "Where leasing connects",
             text: "Leasing shares vehicles, customers and finance with the rest of FleetArabia.",
             items: [
-              { icon: ReceiptText, title: "Billing & Invoicing", text: "Ledger, UAE VAT and customer statements behind every lease invoice.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
-              { icon: CarFront, title: "Car rental", text: "Short and monthly rentals on the same fleet.", href: "/solutions/car-rental-software", linkLabel: "Car Rental Software →" },
-              { icon: Layers, title: "The cloud ERP", text: "Finance, roles and approvals in the same system as your leases.", href: "/platform", linkLabel: "Cloud ERP →" },
-              { icon: FileText, title: "Guide: VAT on lease invoices", text: "What a UAE tax invoice must show, and when a customer can claim the VAT back.", href: "/resources/uae-vat-car-rental-lease-invoices", linkLabel: "Read the VAT Guide →" },
+              { icon: ReceiptText, title: "Billing & Invoicing", text: "Ledger, UAE VAT and customer statements behind every lease invoice.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing" },
+              { icon: CarFront, title: "Car rental", text: "Short and monthly rentals on the same fleet.", href: "/solutions/car-rental-software", linkLabel: "Car Rental Software" },
+              { icon: Layers, title: "The cloud ERP", text: "Finance, roles and approvals in the same system as your leases.", href: "/platform", linkLabel: "Cloud ERP" },
+              { icon: FileText, title: "Guide: VAT on lease invoices", text: "What a UAE tax invoice must show, and when a customer can claim the VAT back.", href: "/resources/uae-vat-car-rental-lease-invoices", linkLabel: "Read the VAT Guide" },
             ],
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "Vehicle leasing software: common questions",
             text: "Short answers about what the leasing module does.",
-            variant: "dark",
-            columns: 2,
             items: [
               { title: "Does it handle long-term vehicle leases?", text: "Yes. A long-term vehicle lease is billed period by period from its lease agreement, and its replacement vehicles and workshop visits are recorded against it." },
               { title: "Can vehicle leasing and car rental run in one system?", text: "Yes. Leases and short or monthly rentals share the same vehicles, customers and finance." },

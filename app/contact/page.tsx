@@ -25,7 +25,6 @@ export default function ContactPage() {
       primaryCta={{ label: "Book a Demo", href: "/contact#demo-form" }}
       secondaryCta={{ label: "Email Us", href: "mailto:sales@fleetarabia.com" }}
       proofPoints={["Offices in UAE & India", "Enterprise Consulting", "24-Hour Response"]}
-      childrenFirst
       visual={{
         kind: "flow",
         caption: "What happens next",
@@ -45,25 +44,25 @@ export default function ContactPage() {
               title: "Book a Demo",
               text: "Review FleetArabia platform capabilities for rental, leasing, transportation, workshop, analytics, and enterprise fleet operations.",
               href: "/contact#demo-form",
-              linkLabel: "Go to the form →",
+              linkLabel: "Go to the form",
             },
             {
               title: "Discuss Integrations & Imports",
               text: "Talk through finance, Salik, traffic fine, parking, fuel-card, GPS tracking server, billing and API requirements.",
               href: "/integrations",
-              linkLabel: "See Integrations →",
+              linkLabel: "See Integrations",
             },
             {
               title: "Request Implementation Support",
               text: "Plan rollout, data migration, configuration, testing, user training, go-live, and post-production support.",
               href: "/services",
-              linkLabel: "See Services →",
+              linkLabel: "See Services",
             },
             {
               title: "Business Inquiry",
               text: "Partnerships, support, or anything else that doesn't fit neatly into the categories above.",
               href: "mailto:sales@fleetarabia.com",
-              linkLabel: "Email Us →",
+              linkLabel: "Email Us",
             },
           ],
         },
@@ -71,7 +70,6 @@ export default function ContactPage() {
           eyebrow: "Inquiry Areas",
           title: "FleetArabia solutions for mobility businesses",
           text: "Pick the matching inquiry area in the form above so your request reaches the right solution team.",
-          variant: "dark",
           items: [
             {
               title: "Car Rental Software",
@@ -95,7 +93,6 @@ export default function ContactPage() {
           eyebrow: "FleetArabia Offices",
           title: "Enterprise mobility support from the UAE & India",
           text: "FleetArabia has offices in Dubai, UAE and Patna, India.",
-          variant: "teal",
           items: [
             { title: "UAE Office", text: "Dubai, Free Zone, UAE" },
             { title: "India Office", text: "Patna, Bihar, India 800002" },

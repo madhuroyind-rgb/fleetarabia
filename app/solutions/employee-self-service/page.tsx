@@ -89,7 +89,6 @@ export default function EmployeeSelfServicePage() {
             eyebrow: "Manager Self-Service",
             title: "One list instead of twenty messages",
             text: "The manager sees what waits for them and what they need to know to decide.",
-            variant: "dark",
             items: [
               { icon: Inbox, title: "Requests to approve", text: "Leave, overtime, claims, training and loans of the team, in one list. Approve, or reject with a reason." },
               { icon: Users, title: "The team today", text: "Who is at work, who is on leave and who has the day off." },
@@ -100,6 +99,7 @@ export default function EmployeeSelfServicePage() {
           {
             id: "approval-rules",
             eyebrow: "How Approvals Work",
+            look: "band",
             title: "Your rules, not ours",
             text: "Who approves what is a setting. You can change it without a new version of the system.",
             items: [
@@ -112,10 +112,9 @@ export default function EmployeeSelfServicePage() {
           {
             id: "on-a-phone",
             eyebrow: "On a Phone",
+            look: "split",
             title: "For people who do not sit at a desk",
             text: "Drivers, technicians and counter staff are the people HR reaches last. They can use self-service from a phone.",
-            variant: "dark",
-            columns: 2,
             items: [
               { icon: Smartphone, title: "Employee view", text: "Clock in with the location, ask for leave, and open a payslip." },
               { icon: CheckCheck, title: "Manager view", text: "Approve or reject the requests of the team while you are out." },
@@ -123,9 +122,9 @@ export default function EmployeeSelfServicePage() {
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "Self-service: common questions",
             text: "Short answers about employee and manager self-service.",
-            columns: 2,
             items: [
               { title: "Does every employee need a login?", text: "Yes, each employee who uses self-service signs in with their own account. HR can still enter a request for somebody else." },
               { title: "Can we start with leave only?", text: "Yes. You choose which pages employees see, and you can open the others later." },
@@ -135,13 +134,12 @@ export default function EmployeeSelfServicePage() {
           },
           {
             eyebrow: "Related",
+            look: "split",
             title: "What stands behind it",
             text: "Self-service is the front door of the HR system.",
-            variant: "dark",
-            columns: 2,
             items: [
-              { icon: Users, title: "HR and payroll", text: "Employee records, salary run, gratuity and the WPS salary file.", href: "/solutions/hr-payroll", linkLabel: "HR & Payroll →" },
-              { icon: Wallet, title: "Finance and accounting", text: "Expense claims and payroll reach the same ledger.", href: "/solutions/finance-accounting", linkLabel: "Finance & Accounting →" },
+              { icon: Users, title: "HR and payroll", text: "Employee records, salary run, gratuity and the WPS salary file.", href: "/solutions/hr-payroll", linkLabel: "HR & Payroll" },
+              { icon: Wallet, title: "Finance and accounting", text: "Expense claims and payroll reach the same ledger.", href: "/solutions/finance-accounting", linkLabel: "Finance & Accounting" },
             ],
           },
         ]}

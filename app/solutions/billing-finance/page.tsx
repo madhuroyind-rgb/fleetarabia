@@ -66,21 +66,20 @@ export default function BillingFinancePage() {
             title: "Invoices raised from the contract",
             text: "Each business line generates its invoices from its own records, in bulk where that makes sense.",
             items: [
-              { icon: CarFront, title: "Rental invoices", text: "Generate rental invoices in bulk, or a summary invoice for a customer.", href: "/solutions/car-rental-software", linkLabel: "Car Rental Software →" },
-              { icon: FileText, title: "Lease billing", text: "Preview and generate recurring lease invoices from the lease agreements.", href: "/solutions/fleet-leasing", linkLabel: "Fleet Leasing →" },
+              { icon: CarFront, title: "Rental invoices", text: "Generate rental invoices in bulk, or a summary invoice for a customer.", href: "/solutions/car-rental-software", linkLabel: "Car Rental Software" },
+              { icon: FileText, title: "Lease billing", text: "Preview and generate recurring lease invoices from the lease agreements.", href: "/solutions/fleet-leasing", linkLabel: "Fleet Leasing" },
               { icon: ReceiptText, title: "Salik invoicing", text: "Invoice imported Salik crossings to the agreement that had the vehicle." },
-              { icon: Truck, title: "Transport contracts", text: "Preview and generate invoices for transport contracts, per trip, hour, day or kilometer.", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Limousine →" },
+              { icon: Truck, title: "Transport contracts", text: "Preview and generate invoices for transport contracts, per trip, hour, day or kilometer.", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Limousine" },
             ],
           },
           {
             eyebrow: "UAE VAT",
             title: "VAT decided line by line",
             text: "VAT is resolved for each line from a clear order: the transaction, the charge code, the customer, then the location, region and company. The charge code outranks the customer, so a charge that is not taxable is never taxed by accident.",
-            variant: "dark",
             items: [
-              { icon: Percent, title: "VAT setup", text: "Set VAT defaults by company, region and location, and by charge code.", href: "/resources/uae-vat-car-rental-lease-invoices", linkLabel: "Guide: VAT on Rental Invoices →" },
+              { icon: Percent, title: "VAT setup", text: "Set VAT defaults by company, region and location, and by charge code.", href: "/resources/uae-vat-car-rental-lease-invoices", linkLabel: "Guide: VAT on Rental Invoices" },
               { icon: Scale, title: "VAT return", text: "The finance module includes a VAT return screen." },
-              { icon: FileCode, title: "E-invoicing in 2027", text: "Which rental and lease invoices must be electronic, from when, and how to prepare.", href: "/resources/uae-e-invoicing-car-rental-companies", linkLabel: "E-Invoicing Guide →" },
+              { icon: FileCode, title: "E-invoicing in 2027", text: "Which rental and lease invoices must be electronic, from when, and how to prepare.", href: "/resources/uae-e-invoicing-car-rental-companies", linkLabel: "E-Invoicing Guide" },
             ],
           },
           {
@@ -96,38 +95,37 @@ export default function BillingFinancePage() {
           },
           {
             eyebrow: "The Ledger",
+            look: "split",
             title: "Accounts, journals and month-end",
             text: "The finance module keeps the chart of accounts, journals and trial balance alongside the operational records.",
-            variant: "dark",
-            columns: 2,
             items: [
-              { icon: BookOpen, title: "Chart of accounts and journals", text: "Accounts, journals and the trial balance.", href: "/solutions/finance-accounting", linkLabel: "Finance & Accounting →" },
-              { icon: Landmark, title: "Month-end", text: "Month-end steps run in the same system as billing.", href: "/solutions/finance-accounting#general-ledger", linkLabel: "Closing the Month →" },
+              { icon: BookOpen, title: "Chart of accounts and journals", text: "Accounts, journals and the trial balance.", href: "/solutions/finance-accounting", linkLabel: "Finance & Accounting" },
+              { icon: Landmark, title: "Month-end", text: "Month-end steps run in the same system as billing.", href: "/solutions/finance-accounting#general-ledger", linkLabel: "Closing the Month" },
             ],
           },
           {
             eyebrow: "Payables",
+            look: "split",
             title: "Supplier invoices and procurement",
             text: "Purchasing and supplier bills sit in the same system as the fleet they are for.",
-            columns: 2,
             items: [
-              { icon: Building2, title: "Supplier invoices", text: "Record supplier invoices, match them to what was ordered and received, and record the payments.", href: "/solutions/procurement-inventory", linkLabel: "Procurement & Inventory →" },
-              { icon: Wrench, title: "Workshop invoices", text: "Workshop jobs are invoiced from their recorded parts and labor.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
+              { icon: Building2, title: "Supplier invoices", text: "Record supplier invoices, match them to what was ordered and received, and record the payments.", href: "/solutions/procurement-inventory", linkLabel: "Procurement & Inventory" },
+              { icon: Wrench, title: "Workshop invoices", text: "Workshop jobs are invoiced from their recorded parts and labor.", href: "/solutions/workshop-management", linkLabel: "Workshop Management" },
             ],
           },
           {
             eyebrow: "Customer Self-Service",
+            look: "split",
             title: "The customer portal",
             text: "Business customers sign in to the customer portal to see their invoices, statements and receipts, and to raise requests.",
-            variant: "dark",
-            columns: 2,
             items: [
-              { icon: FileText, title: "Invoices and statements", text: "Customers see and download their invoices and statements.", href: "/solutions/portals-mobile-apps", linkLabel: "Customer Portal →" },
-              { icon: Layers, title: "The cloud ERP", text: "Billing, contracts and operations in one system.", href: "/platform", linkLabel: "Cloud ERP →" },
+              { icon: FileText, title: "Invoices and statements", text: "Customers see and download their invoices and statements.", href: "/solutions/portals-mobile-apps", linkLabel: "Customer Portal" },
+              { icon: Layers, title: "The cloud ERP", text: "Billing, contracts and operations in one system.", href: "/platform", linkLabel: "Cloud ERP" },
             ],
           },
           {
             eyebrow: "Who Uses It",
+            look: "band",
             title: "The people who bill and account",
             text: "Billing, credit control and accounting work from the same records.",
             items: [
@@ -141,7 +139,6 @@ export default function BillingFinancePage() {
             eyebrow: "What Changes Day to Day",
             title: "Billing without re-keying",
             text: "Each of these follows directly from how billing is built.",
-            variant: "dark",
             items: [
               { icon: FileText, title: "Invoices start from the record", text: "The agreement, lease, import or job that created the charge is where the invoice comes from." },
               { icon: Percent, title: "VAT follows a fixed order", text: "Every line's VAT is decided by the same order, with the charge code above the customer." },
@@ -151,9 +148,9 @@ export default function BillingFinancePage() {
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "Billing and finance: common questions",
             text: "Short answers about what the billing and finance modules do.",
-            columns: 2,
             items: [
               { title: "How is VAT decided on each line?", text: "From the transaction first, then the charge code, the customer, the location, the region and the company. The charge code outranks the customer." },
               { title: "Can one invoice cover several vehicles?", text: "Yes. Summary invoices and lease billing group charges for a customer across vehicles." },

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Logo from "@/components/Logo";
+import { ArrowRight } from "lucide-react";
+import TextPageHeader from "@/components/TextPageHeader";
+import { ARROW, LINK_ON_TEAL, WRAP } from "@/components/ui";
 import { SITE_ROUTES } from "@/lib/site";
 
 // Metadata merges shallowly, so without its own `alternates` and `description`
@@ -15,52 +17,34 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[70vh] flex-col items-center justify-center overflow-hidden bg-[#087674] px-5 sm:px-6 py-20 text-center text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_0_0,transparent_23px,rgba(255,255,255,0.08)_24px,transparent_25px),radial-gradient(circle_at_100%_0,transparent_23px,rgba(255,255,255,0.08)_24px,transparent_25px),linear-gradient(135deg,rgba(0,65,70,0.32),rgba(8,118,116,0.96))] bg-[size:130px_130px,130px_130px,cover]" />
-
-      <div className="relative">
-        <Logo className="mx-auto h-14 w-14" />
-
-        <p className="mt-8 text-xs font-black uppercase tracking-[0.28em] text-cyan-50">
-          404
-        </p>
-
-        <h1 className="mt-5 text-3xl font-black tracking-tight text-white md:text-4xl">
-          This page doesn&apos;t exist
-        </h1>
-
-        <p className="mx-auto mt-4 max-w-md text-sm leading-6 text-cyan-50">
+    <main className="bg-white text-slate-950">
+      <TextPageHeader eyebrow="404" title="This page doesn't exist">
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-cyan-50 md:text-lg">
           The page you&apos;re looking for may have been moved or the link may be
           incorrect. Here are a few places to go instead.
         </p>
-
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <Link
-            href="/"
-            className="rounded-md bg-white px-7 py-3 text-sm font-black text-[#087674] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-cyan-50"
-          >
-            Back to Home →
+        <div className="mt-5 flex flex-wrap gap-x-7 gap-y-1">
+          <Link href="/" className={LINK_ON_TEAL}>
+            Back to Home
+            <ArrowRight aria-hidden="true" className={ARROW} />
           </Link>
-
-          <Link
-            href="/contact#demo-form"
-            className="rounded-md border border-white/30 px-7 py-3 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-[#087674]"
-          >
-            Contact Us →
+          <Link href="/contact#demo-form" className={LINK_ON_TEAL}>
+            Contact Us
+            <ArrowRight aria-hidden="true" className={ARROW} />
           </Link>
         </div>
+      </TextPageHeader>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 border-t border-white/10 pt-6 text-xs text-cyan-50">
-          {SITE_ROUTES.filter((r) => r.path !== "/").map((route) => (
-            <Link
-              key={route.path}
-              href={route.path}
-              className="transition hover:text-white"
-            >
-              {route.label}
-            </Link>
+      <div className="px-5 py-9 sm:px-6 md:py-14">
+        <ul className={`grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3 ${WRAP}`}>
+          {SITE_ROUTES.filter((route) => route.path !== "/").map((route) => (
+            <li key={route.path} className="border-b border-slate-200">
+              <Link href={route.path} className="block py-3 font-semibold leading-snug hover:text-[#087674]">
+                {route.label}
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </main>
   );

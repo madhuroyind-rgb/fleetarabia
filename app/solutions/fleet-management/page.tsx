@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import EnterprisePage from "@/components/EnterprisePage";
+import dubaiAerial from "@/app/_photos/dubai-aerial.jpg";
 import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
 import {
   ArrowLeftRight,
@@ -48,6 +49,7 @@ export default function FleetManagementPage() {
         description="Keep one register of your vehicles and your drivers, with their documents and expiry dates. Move vehicles between branches, import fuel-card statements, and follow accidents from the police report to settlement, in the same cloud ERP as your contracts and finance."
         secondaryCta={{ label: "See the Cloud ERP", href: "/platform" }}
         proofPoints={["Vehicle Register", "Driver Documents & Expiry", "Fuel-Card Statements"]}
+        photo={{ src: dubaiAerial, alt: "Dubai from above, with its towers and highway junctions" }}
         visual={{
           kind: "flow",
           caption: "One register, many records",
@@ -78,7 +80,6 @@ export default function FleetManagementPage() {
             eyebrow: "Drivers",
             title: "Driver records, documents and expiry dates",
             text: "Each driver has a profile with their documents. Expiring and missing documents are listed, so renewals are not left to memory.",
-            variant: "dark",
             items: [
               { icon: IdCard, title: "Profiles and documents", text: "Keep each driver's profile with their uploaded documents." },
               { icon: FileWarning, title: "Expiring and missing documents", text: "See which licenses and documents are about to expire, and which are missing." },
@@ -89,27 +90,27 @@ export default function FleetManagementPage() {
           {
             id: "fuel",
             eyebrow: "Fuel",
+            look: "split",
             title: "Fuel-card statements, imported",
             text: "Fuel spend comes from the fuel-card provider's statement. Import the ENOC or ADNOC statement file instead of re-typing it.",
-            columns: 2,
             items: [
               { icon: Fuel, title: "ENOC and ADNOC statements", text: "Import the statement as a file. A check stops the same file being imported twice." },
-              { icon: ClipboardList, title: "Fuel spend by vehicle", text: "Review fuel spend by vehicle, card and station.", href: "/integrations#fuel", linkLabel: "Fuel-card statement import →" },
+              { icon: ClipboardList, title: "Fuel spend by vehicle", text: "Review fuel spend by vehicle, card and station.", href: "/integrations#fuel", linkLabel: "Fuel-card statement import" },
             ],
           },
           {
             eyebrow: "Accidents",
+            look: "split",
             title: "From the police report to settlement",
             text: "An accident is a case against the vehicle, and it follows the vehicle through repair and settlement.",
-            variant: "dark",
-            columns: 2,
             items: [
               { icon: ShieldAlert, title: "Accident cases", text: "Record the police report, towing, repair, insurance claim, customer liability and settlement." },
-              { icon: ShieldAlert, title: "Damage from inspections", text: "Damage marked at a handover or return inspection can start a case.", href: "/solutions/vehicle-inspection#damage", linkLabel: "Damage and accidents →" },
+              { icon: ShieldAlert, title: "Damage from inspections", text: "Damage marked at a handover or return inspection can start a case.", href: "/solutions/vehicle-inspection#damage", linkLabel: "Damage and accidents" },
             ],
           },
           {
             eyebrow: "Who Uses It",
+            look: "band",
             title: "The people who keep the fleet in order",
             text: "Fleet records are shared, but each role looks after its own part.",
             items: [
@@ -123,7 +124,6 @@ export default function FleetManagementPage() {
             eyebrow: "What Changes Day to Day",
             title: "Records that do not depend on memory",
             text: "Each of these follows directly from how the module is built.",
-            variant: "dark",
             items: [
               { icon: FileWarning, title: "Renewals are visible in advance", text: "Expiring and missing driver documents are listed before they lapse." },
               { icon: Upload, title: "Statements are imported, not typed", text: "Fuel-card statements come in as files, and the same file cannot be imported twice." },
@@ -136,18 +136,17 @@ export default function FleetManagementPage() {
             title: "Where fleet management connects",
             text: "The vehicle register is shared by every other part of FleetArabia.",
             items: [
-              { icon: Wrench, title: "Workshop", text: "Servicing and repairs for the vehicles in the register.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
-              { icon: MapPin, title: "GPS tracking server", text: "A Traccar GPS tracking server can be connected, configured during implementation.", href: "/integrations#gps", linkLabel: "Integrations →" },
-              { icon: CarFront, title: "Car sales", text: "Valuation, price approval and invoice when a car leaves the fleet.", href: "/solutions/car-sales", linkLabel: "Car Sales →" },
-              { icon: Layers, title: "The cloud ERP", text: "Vehicles, contracts and finance in one system.", href: "/platform", linkLabel: "Cloud ERP →" },
+              { icon: Wrench, title: "Workshop", text: "Servicing and repairs for the vehicles in the register.", href: "/solutions/workshop-management", linkLabel: "Workshop Management" },
+              { icon: MapPin, title: "GPS tracking server", text: "A Traccar GPS tracking server can be connected, configured during implementation.", href: "/integrations#gps", linkLabel: "Integrations" },
+              { icon: CarFront, title: "Car sales", text: "Valuation, price approval and invoice when a car leaves the fleet.", href: "/solutions/car-sales", linkLabel: "Car Sales" },
+              { icon: Layers, title: "The cloud ERP", text: "Vehicles, contracts and finance in one system.", href: "/platform", linkLabel: "Cloud ERP" },
             ],
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "Fleet management: common questions",
             text: "Short answers about what the fleet management module does.",
-            variant: "dark",
-            columns: 2,
             items: [
               { title: "Is it only for rental companies?", text: "No. The vehicle register, drivers, fuel statements and accident cases apply to any fleet a business owns." },
               { title: "Are license and document expiries flagged?", text: "Yes. Expiring and missing driver documents are listed so they can be renewed in time." },

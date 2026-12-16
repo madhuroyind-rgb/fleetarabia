@@ -74,7 +74,6 @@ export default function VehicleInspectionPage() {
             eyebrow: "What Is Recorded",
             title: "Readings, photographs, signatures and damage",
             text: "In the app, each inspection follows the same steps, one question at a time, so nothing required is skipped.",
-            variant: "dark",
             items: [
               { icon: Gauge, title: "Odometer and fuel", text: "The odometer reading and the fuel level, in eighths of a tank." },
               { icon: Camera, title: "Photographs", text: "The required photographs, such as the odometer and fuel gauge, plus the sides, interior and any damage." },
@@ -84,9 +83,9 @@ export default function VehicleInspectionPage() {
           },
           {
             eyebrow: "Saving and Reviewing",
+            look: "split",
             title: "Where inspections are kept and reviewed",
             text: "In the app, photos and signatures are saved and confirmed before the handover is completed. Afterwards, staff can review each inspection's photos, with the damage marked on them, in the inspection report screen.",
-            columns: 2,
             items: [
               { icon: FileText, title: "The inspection report screen", text: "Staff open an inspection to see its photographs, signatures and the damage marked for each side of the vehicle." },
               { icon: FileText, title: "The PDF inspection report", text: "A PDF sets the check-out and check-in readings side by side: odometer, distance traveled, fuel level and times, with the check-in checklist." },
@@ -97,16 +96,16 @@ export default function VehicleInspectionPage() {
             eyebrow: "Damage and Accidents",
             title: "From a damage mark to a settled case",
             text: "Damage recorded at an inspection can become an accident case, which follows the vehicle through to settlement.",
-            variant: "dark",
             items: [
               { icon: ShieldAlert, title: "Accident cases", text: "Open a case with the police report and towing details." },
-              { icon: Wrench, title: "Repair", text: "Send the vehicle for repair and record the repair on the case.", href: "/solutions/workshop-management", linkLabel: "Workshop Management →" },
+              { icon: Wrench, title: "Repair", text: "Send the vehicle for repair and record the repair on the case.", href: "/solutions/workshop-management", linkLabel: "Workshop Management" },
               { icon: FileText, title: "Insurance claim", text: "Record the insurance claim against the case." },
               { icon: FileText, title: "Customer liability and settlement", text: "Record what the customer owes, with a suggested excess where one is set up, then settle and close the case." },
             ],
           },
           {
             eyebrow: "Who Uses It",
+            look: "band",
             title: "Who records and reviews inspections",
             text: "The same inspection is done by whoever has the vehicle in front of them.",
             items: [
@@ -121,18 +120,17 @@ export default function VehicleInspectionPage() {
             title: "Where inspections connect",
             text: "Inspections are part of the rental, the lease and the workshop, not a separate tool.",
             items: [
-              { icon: CarFront, title: "Car rental", text: "Handover and return inspections are steps of every rental agreement.", href: "/solutions/car-rental-software", linkLabel: "Car Rental Software →" },
-              { icon: FileText, title: "Billing", text: "Invoices, credit notes and UAE VAT for the agreement the inspection belongs to.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing →" },
-              { icon: Layers, title: "The cloud ERP", text: "Inspections, contracts, workshop and finance in one system.", href: "/platform", linkLabel: "Cloud ERP →" },
-              { icon: ClipboardCheck, title: "Free handover checklist", text: "What to check and photograph when a car goes out and when it comes back.", href: "/resources/vehicle-handover-inspection-checklist", linkLabel: "Open the Checklist →" },
+              { icon: CarFront, title: "Car rental", text: "Handover and return inspections are steps of every rental agreement.", href: "/solutions/car-rental-software", linkLabel: "Car Rental Software" },
+              { icon: FileText, title: "Billing", text: "Invoices, credit notes and UAE VAT for the agreement the inspection belongs to.", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing" },
+              { icon: Layers, title: "The cloud ERP", text: "Inspections, contracts, workshop and finance in one system.", href: "/platform", linkLabel: "Cloud ERP" },
+              { icon: ClipboardCheck, title: "Free handover checklist", text: "What to check and photograph when a car goes out and when it comes back.", href: "/resources/vehicle-handover-inspection-checklist", linkLabel: "Open the Checklist" },
             ],
           },
           {
             eyebrow: "FAQ",
+            look: "faq",
             title: "Vehicle inspection: common questions",
             text: "Short answers about what the inspection module does.",
-            variant: "dark",
-            columns: 2,
             items: [
               { title: "Can the driver complete the inspection on their own phone?", text: "Yes. The driver is sent a link that opens in the phone's browser, and completes the inspection there." },
               { title: "Are photographs kept with the agreement?", text: "Yes. Photographs and signatures are saved against the agreement or movement they were taken for, and staff can review them in the inspection report screen." },

@@ -4,7 +4,7 @@ All photos are CC0: free for business use, no credit needed. Downloaded 2026-12-
 
 | File | Shows | Source |
 |---|---|---|
-| dubai-road.jpg | Dubai road with towers | https://www.rawpixel.com/image/6032639/cars-the-road-free-public-domain-cc0-photo |
+| dubai-road.jpg | Dubai road with towers (two watch adverts are painted out) | https://www.rawpixel.com/image/6032639/cars-the-road-free-public-domain-cc0-photo |
 | dubai-aerial.jpg | Dubai from above | https://www.rawpixel.com/image/5963653/free-public-domain-cc0-photo |
 | car-keys.jpg | Hand with car key | https://www.rawpixel.com/image/5916228/giving-car-keys-free-public-domain-cc0-photo |
 | workshop.jpg | Gloved hands under a car (cropped: the face is cut out on purpose) | https://www.rawpixel.com/image/9659063/image-person-fire-public-domain |

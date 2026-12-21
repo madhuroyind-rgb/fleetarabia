@@ -91,7 +91,7 @@ export default function ContactPage() {
         },
         {
           eyebrow: "FleetArabia Offices",
-          title: "Enterprise mobility support from the UAE & India",
+          title: "Our teams in the UAE and India",
           text: "FleetArabia has offices in Dubai, UAE and Patna, India.",
           items: [
             { title: "UAE Office", text: "Dubai, Free Zone, UAE" },

@@ -77,7 +77,7 @@ const mainModules: (Module & { title: string; text: string; link: string; photo?
 
 const moreModules: Module[] = [
   { name: "Billing & Revenue Management", href: "/solutions/billing-finance" },
-  { name: "Vehicle Damage & Claims (VDR)", href: "/solutions/vehicle-inspection" },
+  { name: "Vehicle Damage & Claims", href: "/solutions/vehicle-inspection" },
   { name: "CRM & Sales", href: "/solutions/crm-sales" },
   { name: "Procurement & Inventory", href: "/solutions/procurement-inventory" },
   { name: "HR & Payroll", href: "/solutions/hr-payroll" },

@@ -42,7 +42,7 @@ export default function SolutionsPage() {
             title: "Fleet & Workshop",
             items: [
               { label: "Workshop", icon: MODULE_ICONS["Workshop Management"] },
-              { label: "Damage & Claims", icon: MODULE_ICONS["Vehicle Damage & Claims (VDR)"] },
+              { label: "Damage & Claims", icon: MODULE_ICONS["Vehicle Damage & Claims"] },
               { label: "Fuel", icon: MODULE_ICONS["Fuel Management"] },
               { label: "Drivers", icon: MODULE_ICONS["Driver Management"] },
             ],
@@ -88,7 +88,7 @@ export default function SolutionsPage() {
           text: "Where each vehicle is, who drives it, what it costs and when it comes back from the workshop.",
           items: [
             { icon: MODULE_ICONS["Workshop Management"], title: "Workshop Management", href: "/solutions/workshop-management", linkLabel: "Workshop Management", text: "Run the workshop from service booking and vehicle receipt to inspection, estimate and approval, job card, parts and labor, quality check and road test, release and invoice." },
-            { icon: MODULE_ICONS["Vehicle Damage & Claims (VDR)"], title: "Vehicle Damage & Claims (VDR)", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection", text: "Record handover and return inspections with photos, signatures and damage marked on a diagram, then follow damage through accident cases, repair, insurance claims and settlement." },
+            { icon: MODULE_ICONS["Vehicle Damage & Claims"], title: "Vehicle Damage & Claims", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection", text: "Record handover and return inspections with photos, signatures and damage marked on a diagram, then follow damage through accident cases, repair, insurance claims and settlement." },
             { icon: MODULE_ICONS["Fuel Management"], title: "Fuel Management", href: "/solutions/fleet-management#fuel", linkLabel: "Fuel in Fleet Management", text: "Import ENOC and ADNOC fuel-card statements and review fuel spend by vehicle, card and station." },
             { icon: MODULE_ICONS["Driver Management"], title: "Driver Management", href: "/solutions/fleet-management#drivers", linkLabel: "Drivers in Fleet Management", text: "Driver profiles, licenses and documents with expiry tracking, assignments, incidents, attendance and compliance checks." },
           ],

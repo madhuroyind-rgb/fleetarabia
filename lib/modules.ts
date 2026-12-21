@@ -27,7 +27,7 @@ export const MODULE_ICONS: Record<string, LucideIcon> = {
   "Car Sales": CarFront,
   "Workshop Management": Wrench,
   "Business Intelligence & Analytics": ChartColumn,
-  "Vehicle Damage & Claims (VDR)": ShieldAlert,
+  "Vehicle Damage & Claims": ShieldAlert,
   "Billing & Revenue Management": ReceiptText,
   "Finance & Accounting": Landmark,
   "Fixed Assets": Building2,

@@ -194,7 +194,7 @@ export default function Navbar() {
               Fleet<span className="text-cyan-400">Arabia</span>
             </div>
             <div className="fleet-logo-subtitle mt-1 text-[10px] font-medium tracking-wide text-slate-400">
-              Enterprise Mobility Solutions
+              Mobility Solutions &amp; Full ERP
             </div>
           </div>
         </Link>

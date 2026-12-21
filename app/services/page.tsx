@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageOpenGraph } from "@/lib/seo";
 import EnterprisePage from "@/components/EnterprisePage";
-import { CalendarCheck, Compass, Database, Globe, GraduationCap, LifeBuoy, Link2, MonitorSmartphone, PenTool, Rocket, Smartphone, Target, TrendingUp } from "lucide-react";
+import { ClipboardList, Database, FileInput, GraduationCap, LifeBuoy, Rocket, Settings2 } from "lucide-react";
 
+// Owner, 2026-12-21: the services offered are implementation, data migration, training, support,
+// and setting up the Salik and traffic fine files. Nothing else (no websites, apps or custom
+// software). Process wording follows /deployment, which describes the same steps.
 export const metadata: Metadata = {
-  title: "Fleet ERP Implementation & Support Services | FleetArabia",
+  title: "Implementation, Data Migration & Support | FleetArabia",
   description:
-    "End-to-end professional services — ERP implementation, integration, website and app development, training and managed support for mobility businesses.",
+    "How the FleetArabia team sets up the system for your business: implementation, data migration, training by role, Salik and fine files, and support after go-live.",
   alternates: { canonical: "/services" },
   openGraph: pageOpenGraph("/services"),
 };
@@ -16,73 +19,73 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd("/services")} />
-    <EnterprisePage
-      eyebrow="Professional Services"
-      title="Help to implement, integrate"
-      highlight="and run FleetArabia"
-      description="From implementation and integration to custom software development, FleetArabia provides end-to-end professional services that help mobility businesses innovate, automate and grow."
-      primaryCta={{ label: "Request Services", href: "/contact#demo-form" }}
-      secondaryCta={{ label: "View Platform", href: "/platform" }}
-      proofPoints={["Implementation", "ERP Support", "Customer Success"]}
-      visual={{
-        kind: "flow",
-        caption: "Delivery approach",
-        steps: [
-          { label: "Discover", detail: "Your operating model and system landscape", icon: Compass },
-          { label: "Design", detail: "Workflows, roles, data and integrations", icon: PenTool },
-          { label: "Deliver", detail: "Configure, migrate, train and go live", icon: Rocket },
-          { label: "Improve", detail: "Optimize processes and expand modules", icon: TrendingUp },
-        ],
-      }}
-      finalCtaTitle="Plan your rollout with us"
-      sections={[
-        {
-          eyebrow: "Service Portfolio",
-          title: "End-to-end professional services",
-          text: "From ERP implementation to custom software development — the full services stack for a successful digital transformation.",
-          items: [
-            { icon: Rocket, title: "ERP Implementation", href: "/platform", linkLabel: "Cloud ERP", text: "Deploy FleetArabia with industry best practices, tailored configurations, data migration, user training and go-live support." },
-            { icon: Target, title: "Business Process Consulting", text: "Analyze and optimize rental, leasing, transportation, workshop, finance and fleet operations to improve efficiency and reduce operational costs." },
-            { icon: Link2, title: "System Integration", href: "/integrations", linkLabel: "Integrations", text: "Connect FleetArabia to Salik, traffic-fine, parking and fuel-card data, a GPS tracking server and other systems through its REST APIs." },
-            { icon: Globe, title: "Website Development", text: "Design and develop modern corporate websites, online booking portals, customer self-service platforms and digital experiences that integrate seamlessly with FleetArabia." },
-            { icon: MonitorSmartphone, title: "B2B & Customer Portals", text: "Build secure portals for corporate customers, travel agencies, partners and dealers to manage bookings, contracts, invoices, approvals, reports and account information." },
-            { icon: Smartphone, title: "Mobile Application Development", text: "Develop mobile applications for customers, drivers, field staff, workshop technicians and management." },
-            { icon: Database, title: "Data Migration", href: "/platform", linkLabel: "Cloud ERP", text: "Migrate customers, vehicles, contracts, financial data, operational history and master records securely with minimal business disruption." },
-            { icon: GraduationCap, title: "Training & Change Management", text: "Deliver role-based training, user adoption programs, documentation and change management to ensure a successful implementation." },
-            { icon: CalendarCheck, title: "Go-Live & Hypercare", text: "Provide dedicated go-live assistance, production monitoring, issue resolution and post-implementation stabilization." },
-            { icon: LifeBuoy, title: "Managed Support & Customer Success", text: "Receive continuous technical support, system optimization, platform enhancements, upgrades and strategic guidance to maximize business value." },
+      <EnterprisePage
+        eyebrow="Services"
+        title="We set up FleetArabia for you,"
+        highlight="and stay with you after go-live"
+        description="FleetArabia is our product. Our team sets it up for your business, moves your data in, trains your people, connects your Salik and traffic fine files, and supports your team once you are live."
+        primaryCta={{ label: "Book a Demo", href: "/contact#demo-form" }}
+        secondaryCta={{ label: "How go-live works", href: "/deployment" }}
+        proofPoints={["Implementation", "Data Migration", "Training & Support"]}
+        visual={{
+          kind: "flow",
+          caption: "From the first call to go-live",
+          steps: [
+            { label: "Map", detail: "How you work today", icon: ClipboardList },
+            { label: "Set up", detail: "Companies, branches, roles and rates", icon: Settings2 },
+            { label: "Move data", detail: "Vehicles, customers, contracts, balances", icon: Database },
+            { label: "Go live", detail: "Training by role, then support", icon: Rocket },
           ],
-        },
-        {
-          eyebrow: "Delivery Approach",
-          look: "band",
-          title: "Structured delivery from discovery to adoption",
-          text: "Our service approach focuses on business fit, controlled rollout and measurable operational improvement.",
-          items: [
-            { tag: "01", title: "Discover", text: "Understand your operating model, business challenges and system landscape." },
-            { tag: "02", title: "Design", text: "Map workflows, roles, data, integrations and reporting requirements." },
-            { tag: "03", title: "Deliver", text: "Configure, integrate, migrate data, train users and support go-live." },
-            { tag: "04", title: "Improve", text: "Optimize processes, expand modules and support ongoing digital maturity." },
-          ],
-        },
-        {
-          eyebrow: "Additional Digital Services",
-          look: "ticks",
-          title: "Extend FleetArabia with the digital services you need",
-          items: [
-            { title: "UI/UX Design" },
-            { title: "Customer Self-Service Portals" },
-            { title: "Online Reservation Systems" },
-            { title: "Digital Agreement & eSignature Integration" },
-            { title: "API Development & Integration" },
-            { title: "Business Intelligence Dashboards" },
-            { title: "GPS Tracking Server Integration" },
-            { title: "Cloud Migration Services" },
-            { title: "Custom Enterprise Software Development" },
-          ],
-        },
-      ]}
-    />
+        }}
+        sections={[
+          {
+            eyebrow: "What We Do",
+            title: "Five services, all about running FleetArabia well",
+            text: "You get the software and the people who set it up. The decisions about your business stay with you.",
+            items: [
+              { icon: Settings2, title: "Implementation", text: "We go through a real booking, lease, job card and invoice with the people who handle them today. Then we set up your companies, branches, roles, rates, charge types, VAT treatment and approval steps." },
+              { icon: Database, title: "Data migration", text: "We load your vehicles, customers, open contracts and opening balances. Your team checks them against the old records before you go live." },
+              { icon: GraduationCap, title: "Training", text: "Each person learns the tasks of their own job: the counter, the workshop, the fleet desk or the accounts. Not a tour of every screen." },
+              { icon: FileInput, title: "Salik and traffic fine files", id: "salik-fines", href: "/integrations", linkLabel: "Integrations", text: "We set up the import of your Salik toll files and traffic fine files, so each crossing and fine is matched to the agreement that had the car, ready to invoice." },
+              { icon: LifeBuoy, title: "Support", text: "After go-live your team can reach us when something is unclear or not working. We host the system and apply the updates, so nobody in your office looks after servers." },
+            ],
+          },
+          {
+            eyebrow: "How a Project Runs",
+            look: "band",
+            title: "The order matters more than the speed",
+            text: "Most trouble after go-live comes from a step that was skipped before it.",
+            items: [
+              { tag: "01", title: "Map how you work", text: "Real transactions, walked through with the people who do them." },
+              { tag: "02", title: "Set up and load data", text: "Configuration first, then your vehicles, customers, contracts and balances." },
+              { tag: "03", title: "Train and go live", text: "Training by role, then a start on an agreed date with go-live support." },
+              { tag: "04", title: "Add the next module", text: "Once the first area is settled, the next one starts on the same records." },
+            ],
+          },
+          {
+            eyebrow: "Your Side",
+            look: "split",
+            title: "What we need from you",
+            items: [
+              { title: "One person in charge", text: "Someone who can answer questions and make decisions. A project with three owners has none." },
+              { title: "Clean lists", text: "One row per vehicle and one record per customer, with duplicates merged and old vehicles removed." },
+              { title: "Open contracts and balances", text: "Which vehicles are out on the start date, with whom, at what rate, and what each customer owes." },
+            ],
+          },
+          {
+            eyebrow: "FAQ",
+            look: "faq",
+            title: "Services: common questions",
+            items: [
+              { title: "Can we start with one module?", text: "Yes. Start with the area that matters most, for example car rental or the workshop, and add the next module later on the same vehicles, customers and accounts." },
+              { title: "Do we need our own servers?", text: "No. FleetArabia hosts the system. Each branch needs a computer with a browser and an internet connection." },
+              { title: "How is it priced?", text: "FleetArabia is priced by subscription. Tell us your modules, branches and users, and we send you a quotation." },
+            ],
+          },
+        ]}
+        finalCtaTitle="Plan your start with us"
+        finalCtaText="Tell us how your rental, leasing, transport or workshop operation runs today, and we will show you the modules that fit and how we would set them up."
+      />
     </>
   );
 }

@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageOpenGraph } from "@/lib/seo";
 import EnterprisePage from "@/components/EnterprisePage";
-import { Briefcase, Building2, Car, CarFront, CarTaxiFront, KeyRound, Landmark, Wrench } from "lucide-react";
+import { Briefcase, Building2, Car, CarFront, CarTaxiFront, KeyRound, Wrench } from "lucide-react";
 
+// Audit 2026-12-21: "Government & Public Sector", lease "renewals / maintenance planning",
+// "every size / enterprise scalability" and the analytics wording were removed: not in
+// docs/seo/product-fact-validation.md section D. Every text below uses D-items only.
 export const metadata: Metadata = {
-  title: "Rental, Leasing & Transport Industries We Serve | FleetArabia",
+  title: "Mobility Businesses FleetArabia Is Built For | FleetArabia",
   description:
-    "Industry-specific software for rental, leasing, chauffeur and limousine services, corporate fleets, workshops and government fleets.",
+    "One system for car rental, leasing, chauffeur and limousine, car dealers, company fleets, workshops and mobility groups that run several companies.",
   alternates: { canonical: "/industries" },
   openGraph: pageOpenGraph("/industries"),
 };
@@ -16,61 +19,59 @@ export default function IndustriesPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd("/industries")} />
-    <EnterprisePage
-      eyebrow="Industries"
-      title="Eight kinds of fleet business,"
-      highlight="one platform"
-      description="Whether you operate vehicle rentals, long-term leasing, chauffeur and limousine services, car sales, corporate fleets, workshops or government mobility programs, FleetArabia delivers industry-specific solutions on one unified enterprise platform. Designed for organizations of every size — from growing regional businesses to large enterprise fleets — our platform automates operations, streamlines workflows and connects every department through a single source of truth."
-      primaryCta={{ label: "Talk to an Industry Expert", href: "/contact#demo-form" }}
-      secondaryCta={{ label: "Explore Industry Solutions", href: "/solutions" }}
-      proofPoints={["Multi-Industry Platform", "Built for the UAE", "Enterprise Scalability"]}
-      visual={{
-        kind: "tiles",
-        caption: "Industries we serve",
-        items: [
-          { label: "Vehicle Rental", icon: Car },
-          { label: "Leasing", icon: KeyRound },
-          { label: "Chauffeur & Limousine", icon: CarTaxiFront },
-          { label: "Car Dealers", icon: CarFront },
-          { label: "Corporate Fleets", icon: Briefcase },
-          { label: "Workshops", icon: Wrench },
-          { label: "Government & Public Sector", icon: Landmark },
-          { label: "Mobility Groups", icon: Building2 },
-        ],
-      }}
-      sections={[
-        {
-          eyebrow: "Industries We Serve",
-          title: "Purpose-built solutions for every mobility business",
-          text: "FleetArabia combines industry expertise with enterprise technology to help organizations optimize operations, improve fleet utilization and deliver exceptional customer experiences.",
+      <EnterprisePage
+        eyebrow="Industries"
+        title="Seven kinds of mobility business,"
+        highlight="one system"
+        description="Each of these businesses earns money in its own way: rentals, leases, trips, car sales or workshop jobs. FleetArabia has a module for each, with the same full ERP behind all of them. Start with the module that matches your business and add others later."
+        primaryCta={{ label: "Book a Demo", href: "/contact#demo-form" }}
+        secondaryCta={{ label: "See the modules", href: "/solutions" }}
+        proofPoints={["One System", "Start With One Module", "Built for the UAE"]}
+        visual={{
+          kind: "tiles",
+          caption: "Who FleetArabia is for",
           items: [
-            { icon: Car, title: "Vehicle Rental Companies", href: "/solutions/car-rental-software", linkLabel: "Car Rental Software", text: "Manage reservations, quotations, agreements, fleet allocation, pricing, billing, vehicle returns, replacements, toll and traffic fine charges, and customer service from one integrated platform." },
-            { icon: KeyRound, title: "Leasing Companies", href: "/solutions/fleet-leasing", linkLabel: "Fleet Leasing", text: "Digitize the complete lease lifecycle with contract management, corporate billing, renewals, vehicle replacement, maintenance planning and financial integration." },
-            { icon: CarTaxiFront, title: "Chauffeur & Limousine Services", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Limousine", text: "Take transport inquiries, send quotations, book and dispatch trips to drivers, and bill per trip, hour, day or kilometer." },
-            { icon: CarFront, title: "Car Dealers", href: "/solutions/car-sales", linkLabel: "Car Sales", text: "Manage stock by chassis number, leads, quotations, bookings, trade-in and delivery, for new and used cars." },
-            { icon: Briefcase, title: "Corporate Fleet Management", href: "/solutions/fleet-management", linkLabel: "Fleet Management", text: "Run company-owned fleets: vehicle register and movements, driver records and compliance, workshop jobs, fuel-card statement imports and reports by company and branch." },
-            { icon: Wrench, title: "Workshops", href: "/solutions/workshop-management", linkLabel: "Workshop Management", text: "Run the workshop from service booking and vehicle receipt to inspection, estimate and approval, job card, parts and labor, quality check and road test, release and invoice." },
-            { icon: Landmark, title: "Government & Public Sector", href: "/solutions/fleet-management", linkLabel: "Fleet Management", text: "Role-based access, approvals and a full audit trail for public-sector fleets." },
-            { icon: Building2, title: "Enterprise Mobility Groups", href: "/platform", linkLabel: "Cloud ERP Platform", text: "Operate multiple companies, brands, branches and business units on a single platform with centralized finance, standardized processes and enterprise reporting." },
+            { label: "Car Rental", icon: Car },
+            { label: "Leasing", icon: KeyRound },
+            { label: "Chauffeur & Limousine", icon: CarTaxiFront },
+            { label: "Car Dealers", icon: CarFront },
+            { label: "Company Fleets", icon: Briefcase },
+            { label: "Workshops", icon: Wrench },
+            { label: "Mobility Groups", icon: Building2 },
           ],
-        },
-        {
-          eyebrow: "Why FleetArabia",
-          title: "Built for fleet businesses in the UAE",
-          text: "FleetArabia handles the UAE-specific parts of running a fleet: Salik, traffic fines, parking charges, UAE VAT and AED billing.",
-          items: [
-            { title: "Multi-Company & Multi-Branch Operations", text: "Manage multiple companies, branches, locations and business units from one centralized platform." },
-            { title: "Finance in the Same System", text: "Ledger, VAT, payables and procurement run in the same system as your fleet operations." },
-            { title: "Fleet Dashboards", text: "See vehicles, drivers, contracts, workshop jobs and fuel spend on dashboards that read the same records your teams work in." },
-            { title: "Business Intelligence & Analytics", text: "Transform operational data into executive insights with interactive dashboards, KPI monitoring and profitability reports." },
-            { title: "Access Control & Audit Trail", text: "Protect your business with role-based access, multi-factor sign-in, digital approvals and a full audit trail." },
-            { title: "UAE VAT and Salik", text: "UAE VAT on every invoice line, and Salik and fine charges matched to the right contract." },
-          ],
-        },
-      ]}
-      finalCtaTitle="Tell us which kind of fleet you run"
-      finalCtaText="FleetArabia puts vehicles, contracts, drivers, workshop, billing and finance in one system. Tell us how your fleet runs today."
-    />
+        }}
+        sections={[
+          {
+            eyebrow: "Industries We Serve",
+            title: "What each business runs in FleetArabia",
+            text: "The module that fits your business, and where to read more about it.",
+            items: [
+              { icon: Car, title: "Car rental companies", href: "/solutions/car-rental-software", linkLabel: "Car Rental Software", text: "Reservations, rental agreements, vehicle delivery and return, replacements and extensions, with Salik and traffic fine charges matched to the agreement." },
+              { icon: KeyRound, title: "Leasing companies", href: "/solutions/fleet-leasing", linkLabel: "Fleet Leasing", text: "Lease quotations your customer accepts, converted into agreements, with recurring lease billing and replacement vehicles against the lease." },
+              { icon: CarTaxiFront, title: "Chauffeur and limousine services", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Limousine", text: "Inquiries and quotations, contracts, trips on a dispatch board, driver attendance, and billing per trip, hour, day or kilometer." },
+              { icon: CarFront, title: "Car dealers", href: "/solutions/car-sales", linkLabel: "Car Sales", text: "Stock by chassis number, leads, quotations, bookings, trade-in and delivery, for new and used cars." },
+              { icon: Briefcase, title: "Company fleets", href: "/solutions/fleet-management", linkLabel: "Fleet Management", text: "A register of every vehicle, driver records with licence and document expiry dates, workshop jobs and fuel-card statement imports." },
+              { icon: Wrench, title: "Workshops", href: "/solutions/workshop-management", linkLabel: "Workshop Management", text: "From service booking and vehicle receipt to estimate and approval, job card, parts and labor, quality check and road test, release and invoice." },
+              { icon: Building2, title: "Mobility groups", href: "/platform", linkLabel: "Cloud ERP", text: "Several companies and branches in one system, with role-based access, approval workflows and the finance of each company in the same ERP." },
+            ],
+          },
+          {
+            eyebrow: "Why FleetArabia",
+            title: "What every one of them gets",
+            text: "Whichever module you start with, these come with it.",
+            items: [
+              { title: "A full ERP behind it", text: "Ledger, journals, trial balance, payables, receivables and the UAE VAT return in the same system as your operation." },
+              { title: "UAE built in", text: "Salik, traffic fines and parking charges matched to the right contract, and UAE VAT on every invoice line." },
+              { title: "Several companies and branches", text: "Each company and branch with its own records, and role-based access to decide who sees what." },
+              { title: "Dashboards from the same records", text: "Vehicles, drivers, contracts, workshop jobs and fuel spend on dashboards that read the records your teams work in." },
+              { title: "Access control and audit trail", text: "Role-based access, multi-factor sign-in, approvals, and a record of who changed what." },
+              { title: "Start with one module", text: "Begin with the area that matters most, then add the next module on the same vehicles, customers and accounts." },
+            ],
+          },
+        ]}
+        finalCtaTitle="Tell us which kind of business you run"
+        finalCtaText="FleetArabia puts vehicles, contracts, drivers, workshop, billing and finance in one system. Tell us how your business runs today."
+      />
     </>
   );
 }

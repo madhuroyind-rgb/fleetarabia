@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import EnterprisePage from "@/components/EnterprisePage";
+import inspectionOdometer from "@/app/_photos/app/inspection-odometer.jpg";
+import inspectionFuel from "@/app/_photos/app/inspection-fuel.jpg";
+import inspectionPhotos from "@/app/_photos/app/inspection-photos.jpg";
+import inspectionDamage from "@/app/_photos/app/inspection-damage.jpg";
+import inspectionSignature from "@/app/_photos/app/inspection-signature.jpg";
 import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
 import {
   Camera,
@@ -74,6 +79,13 @@ export default function VehicleInspectionPage() {
             eyebrow: "What Is Recorded",
             title: "Readings, photographs, signatures and damage",
             text: "In the app, each inspection follows the same steps, one question at a time, so nothing required is skipped.",
+            screens: [
+              { src: inspectionOdometer, caption: "1. Odometer", alt: "Handover inspection step in the FleetArabia app: the odometer reading in kilometres with a photo of the odometer" },
+              { src: inspectionFuel, caption: "2. Fuel level", alt: "Handover inspection step in the FleetArabia app: the fuel level chosen in eighths of a tank" },
+              { src: inspectionPhotos, caption: "3. Photographs", alt: "Handover inspection step in the FleetArabia app: photographs of the front, rear, sides, interior and damage" },
+              { src: inspectionDamage, caption: "4. Damage", alt: "Damage details in the FleetArabia app: damage group, damage type such as scratch or dent, and a note" },
+              { src: inspectionSignature, caption: "5. Signature", alt: "The customer signs on the phone screen at the end of the inspection in the FleetArabia app" },
+            ],
             items: [
               { icon: Gauge, title: "Odometer and fuel", text: "The odometer reading and the fuel level, in eighths of a tank." },
               { icon: Camera, title: "Photographs", text: "The required photographs, such as the odometer and fuel gauge, plus the sides, interior and any damage." },

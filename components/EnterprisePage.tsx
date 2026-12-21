@@ -32,6 +32,9 @@ type Look =
   // Titles only, with ticks.
   | "ticks";
 
+// A screen of the FleetArabia Android app (taken from the company presentation, sample data only).
+type Screen = { src: StaticImageData; alt: string; caption: string };
+
 type Section = {
   // Anchor for the whole section, e.g. "drivers" for /solutions/fleet-management#drivers.
   // Without it, the anchor comes from the eyebrow.
@@ -44,6 +47,8 @@ type Section = {
   look?: Look;
   // Give each item an id from its title so other pages can deep-link to it.
   anchors?: boolean;
+  // Phone screens shown in a row under the items.
+  screens?: Screen[];
 };
 
 type Cta = { label: string; href: string };
@@ -226,6 +231,7 @@ function PageSection({ section, background }: { section: Section; background: st
         </div>
         <Items section={section} look={look} />
       </div>
+      {section.screens && <AppScreens screens={section.screens} />}
     </section>
   );
 }
@@ -311,6 +317,35 @@ function Items({ section, look }: { section: Section; look: Look }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+// One row of phones. It scrolls sideways until the screen is wide enough for all of them.
+function AppScreens({ screens }: { screens: Screen[] }) {
+  const row = screens.length <= 4 ? "lg:overflow-visible" : "xl:overflow-visible";
+  const phone = screens.length <= 4 ? "lg:w-auto lg:max-w-[13.5rem] lg:flex-1" : "xl:w-auto xl:max-w-[13.5rem] xl:flex-1";
+  return (
+    <div className={`mt-7 md:mt-9 ${WRAP}`}>
+      <ul className={`-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:gap-6 xl:mx-0 xl:px-0 ${row}`}>
+        {screens.map((screen) => (
+          <li key={screen.caption} className={`w-[58%] shrink-0 snap-start sm:w-[36%] md:w-[27%] ${phone}`}>
+            <figure>
+              <div className="overflow-hidden rounded-[1.4rem] border-[5px] border-slate-900 bg-slate-900 shadow-md">
+                <Image
+                  src={screen.src}
+                  alt={screen.alt}
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 216px, (min-width: 768px) 27vw, (min-width: 640px) 36vw, 58vw"
+                  className="h-auto w-full"
+                />
+              </div>
+              <figcaption className="mt-2.5 text-center text-[15px] font-semibold leading-snug text-slate-800">{screen.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-[15px] text-slate-700">Screens from the FleetArabia Android app, shown with sample data.</p>
+    </div>
   );
 }
 

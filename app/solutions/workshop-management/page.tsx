@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import EnterprisePage from "@/components/EnterprisePage";
+import workshopPipeline from "@/app/_photos/app/workshop-pipeline.jpg";
+import workshopJobProgress from "@/app/_photos/app/workshop-job-progress.jpg";
+import workshopJobWork from "@/app/_photos/app/workshop-job-work.jpg";
 import workshop from "@/app/_photos/workshop.jpg";
 import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
 import {
@@ -112,6 +115,11 @@ export default function WorkshopManagementPage() {
             look: "split",
             title: "Technicians work from the Android app",
             text: "The workshop screens are also in the Android app: gate receipt, inspection, job card, work, quality check, release, the queue and the vehicle's workshop history.",
+            screens: [
+              { src: workshopPipeline, caption: "Workshop queue", alt: "The workshop screen in the FleetArabia app: receive a vehicle at the gate and see how many vehicles are at each stage" },
+              { src: workshopJobProgress, caption: "Job card progress", alt: "A workshop job card in the FleetArabia app with the complaint, the promised date and its progress from receipt to road test" },
+              { src: workshopJobWork, caption: "Work on the job", alt: "The work on a job card in the FleetArabia app: technicians and labour, parts, quality check and road test, release and the vehicle's workshop history" },
+            ],
             items: [
               { icon: Smartphone, title: "In the workshop, on a phone", text: "Technicians and supervisors record their part of the job where the vehicle is." },
               { icon: ClipboardCheck, title: "Vehicle inspection", text: "Handover and return inspections feed repairs into the workshop.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection" },

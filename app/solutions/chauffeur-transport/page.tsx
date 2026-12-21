@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import EnterprisePage from "@/components/EnterprisePage";
+import trips from "@/app/_photos/app/trips.jpg";
+import tripAssign from "@/app/_photos/app/trip-assign.jpg";
+import driverAttendance from "@/app/_photos/app/driver-attendance.jpg";
+import driverTripSheet from "@/app/_photos/app/driver-trip-sheet.jpg";
 import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
 import {
   CarFront,
@@ -77,6 +81,12 @@ export default function ChauffeurTransportPage() {
             eyebrow: "Vehicles and Drivers",
             title: "The right vehicle and driver for every trip",
             text: "Vehicles are assigned with a check for clashes, and drivers see and update their trips in the Android app.",
+            screens: [
+              { src: trips, caption: "Trips of the day", alt: "The trips of the day in the FleetArabia app, with pick-up and drop-off, passenger and status" },
+              { src: tripAssign, caption: "Assign a trip", alt: "Assigning a driver and a vehicle to a trip in the FleetArabia app" },
+              { src: driverAttendance, caption: "Driver attendance", alt: "Driver attendance in the FleetArabia app: present, absent, half day, leave or holiday for each driver" },
+              { src: driverTripSheet, caption: "Driver trip sheet", alt: "The driver's trip sheet for the day in the FleetArabia app, with trips, distance and driving time" },
+            ],
             items: [
               { icon: CarFront, title: "Vehicle assignment", text: "Assign vehicles to trips, with a check that the vehicle is not already booked at that time." },
               { icon: IdCard, title: "Driver master", text: "Keep the transport drivers and their details.", href: "/solutions/fleet-management#drivers", linkLabel: "Driver records" },

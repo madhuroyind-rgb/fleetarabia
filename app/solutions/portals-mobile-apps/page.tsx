@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import EnterprisePage from "@/components/EnterprisePage";
+import staffHome from "@/app/_photos/app/staff-home.jpg";
+import creditNoteApproval from "@/app/_photos/app/credit-note-approval.jpg";
+import newCustomer from "@/app/_photos/app/new-customer.jpg";
+import inspectionPhotos from "@/app/_photos/app/inspection-photos.jpg";
+import workshopPipeline from "@/app/_photos/app/workshop-pipeline.jpg";
+import driverTripSheet from "@/app/_photos/app/driver-trip-sheet.jpg";
 import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
 import {
   CalendarCheck,
@@ -99,6 +105,14 @@ export default function PortalsMobileAppsPage() {
             eyebrow: "Mobile App",
             title: "An Android app for the people on the road",
             text: "The office works in a browser. Drivers, technicians and supervisors need something that fits in a pocket.",
+            screens: [
+              { src: staffHome, caption: "Staff home", alt: "FleetArabia Android app home screen for staff, with approvals, tasks, vehicle movements and the fleet overview" },
+              { src: creditNoteApproval, caption: "Approve a request", alt: "A credit note request in the FleetArabia app, with the amount, reason and documents, and Reject, Send back and Approve buttons" },
+              { src: newCustomer, caption: "New customer", alt: "Adding a new customer in the FleetArabia app, with buttons to scan the passport, driving licence and Emirates ID" },
+              { src: inspectionPhotos, caption: "Inspection photos", alt: "Vehicle photographs taken during a handover inspection in the FleetArabia app: front, rear, sides and interior" },
+              { src: workshopPipeline, caption: "Workshop queue", alt: "The workshop screen in the FleetArabia app, showing how many vehicles are at each stage from receipt to release" },
+              { src: driverTripSheet, caption: "Driver trip sheet", alt: "The driver's trip sheet for the day in the FleetArabia app, with trips, distance and driving time" },
+            ],
             items: [
               { icon: ClipboardCheck, title: "Vehicle inspections", text: "Handover and return with photos, fuel level, damage marks and the customer's signature.", href: "/solutions/vehicle-inspection", linkLabel: "Vehicle Inspection" },
               { icon: Route, title: "Trips for drivers", text: "The driver sees the trips of the day and records each step.", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Limousine" },

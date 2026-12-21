@@ -51,6 +51,7 @@ const columns: { title: string; items: FooterLink[] }[] = [
       { label: "About FleetArabia", href: "/company" },
       { label: "Industries", href: "/industries" },
       { label: "Services", href: "/services" },
+      { label: "Pricing", href: "/pricing" },
       { label: "Resources", href: "/resources" },
       { label: "Contact", href: "/contact#demo-form" },
     ],

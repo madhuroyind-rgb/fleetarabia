@@ -27,6 +27,7 @@ export const SITE_ROUTES = [
   { path: "/integrations", label: "Integrations" },
   { path: "/deployment", label: "Deployment" },
   { path: "/services", label: "Services" },
+  { path: "/pricing", label: "Pricing" },
   { path: "/company", label: "Company" },
   { path: "/resources", label: "Resources" },
   { path: "/resources/recover-salik-tolls-from-rental-customers", label: "Recovering Salik Tolls" },

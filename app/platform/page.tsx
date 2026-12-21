@@ -31,7 +31,7 @@ import {
 
 // The Cloud ERP hub (docs/seo/final-page-implementation-spec.md §2.1). FleetArabia IS the ERP:
 // its own ledger, VAT, payables and procurement (docs/seo/product-fact-validation.md, class A).
-// NOT claimed: connecting to another ERP, HR/payroll as a module, on-premises, iOS, certifications,
+// NOT claimed: connecting to another ERP, HR/payroll as a module, iOS, certifications,
 // AI, live tracking, card payments, SENDING e-invoices (they are only prepared), or any country but the UAE.
 const PATH = "/platform";
 const TITLE = "Cloud ERP for Rental, Leasing & Fleet Businesses | FleetArabia";
@@ -177,7 +177,7 @@ export default function PlatformPage() {
               { title: "Can we start with one module?", text: "Yes. Start with one solution area and add others later; they all share the same records." },
               { title: "Does it handle UAE VAT?", text: "Yes. VAT is decided for every invoice line, and the finance module includes a VAT return screen." },
               { title: "Can several companies share one installation?", text: "Yes. Records are kept per company, region, branch and location within one installation." },
-              { title: "How is it hosted?", text: "FleetArabia is hosted in the cloud and used through a web browser." },
+              { title: "How is it hosted?", text: "FleetArabia is hosted in the cloud and used through a web browser. It can also be installed on-premise, on your own servers." },
               { title: "Is there a mobile app?", text: "Yes, an Android app for drivers, workshop technicians and operations staff." },
             ],
           },

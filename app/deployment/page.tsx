@@ -43,7 +43,7 @@ export default function DeploymentPage() {
         eyebrow="Deployment"
         title="Hosted in the cloud,"
         highlight="used in your browser"
-        description="FleetArabia runs as a hosted service. Your branches, workshops and offices open it in a web browser, and FleetArabia looks after the servers and the updates. This page explains what you need, who does what, and how you go live."
+        description="FleetArabia runs as a hosted service. Your branches, workshops and offices open it in a web browser, and FleetArabia looks after the servers and the updates. If you prefer, FleetArabia can also be installed on-premise, on your own servers. This page explains what you need, who does what, and how you go live."
         primaryCta={{ label: "Talk to Our Experts", href: "/contact#demo-form" }}
         secondaryCta={{ label: "Explore the Platform", href: "/platform" }}
         proofPoints={["No Servers to Buy", "Browser Access", "Role-Based Access"]}
@@ -139,9 +139,9 @@ export default function DeploymentPage() {
             title: "Hosting: common questions",
             text: "Short answers about how the service works.",
             items: [
-              { title: "Can we install it ourselves?", text: "No. FleetArabia is offered as a hosted service, so there is no server for you to look after." },
+              { title: "Can we run it on our own servers?", text: "Yes. Besides the hosted subscription, FleetArabia can be installed on-premise, on servers your company owns or rents, with your IT team looking after them. See how pricing works for both." },
               { title: "Does it work without internet?", text: "The browser needs a connection. If a branch has a weak line, plan a second one before you go live." },
-              { title: "How is it priced?", text: "By subscription. Tell us your modules, branches and users, and ask us for a quotation." },
+              { title: "How is it priced?", text: "By subscription, or as an on-premise installation. Tell us your modules, branches and users, and ask us for a quotation." },
               { title: "Can several companies use one system?", text: "Yes. Records are kept per company, region, branch and location within one installation." },
               { title: "Can we take our data out?", text: "Yes. The system has reports and bulk downloads of operational and financial data, and it runs on REST APIs." },
               { title: "Do we have to start with everything?", text: "No. Changing too much at once is the usual reason a new system fails. Start with one area." },

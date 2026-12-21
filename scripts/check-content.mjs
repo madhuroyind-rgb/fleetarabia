@@ -101,7 +101,9 @@ const GUARDRAILS = {
     /\bERP integration\b(?! checklist)/i],
   "readiness / social proof": [/in use (at|by)/i, /trusted by/i, /\bour customers/i, /\bproven\b/i, /deployed at/i,
     /used by (leading|many|top|\d)/i, /\d+\+? (customers|clients|companies|vehicles managed)/i, /reduce(s)? (operational )?costs by/i],
-  "on-premises (not approved)": [/on-?premise/i, /your own servers/i, /own data cent(er|re)/i, /private cloud/i],
+  // On-premise was approved by the owner on 2026-12-21 ("subscription base and onPremise").
+  // Private cloud and own data centre are still not offered as such.
+  "hosting (not approved)": [/own data cent(er|re)/i, /private cloud/i],
   "external workshop (not confirmed)": [/external customers?/i, /customers'? vehicles/i, /walk-in/i, /service cent(er|re)s/i],
   "unverified detail": [/revenue recognition/i, /native (mobile )?app(lication)?s/i, /compliance with enterprise security standards/i,
     /\biOS\b/, /App Store/i],

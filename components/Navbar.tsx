@@ -89,6 +89,7 @@ const nav: NavItem[] = [
     children: [
       { label: "About FleetArabia", href: "/company" },
       { label: "Services", href: "/services" },
+      { label: "Pricing", href: "/pricing" },
       { label: "Contact", href: "/contact" },
     ],
   },

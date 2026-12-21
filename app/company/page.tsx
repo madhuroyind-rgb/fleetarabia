@@ -44,7 +44,7 @@ export default function CompanyPage() {
             text: "Three things, and all of them are about the software.",
             items: [
               { icon: Layers, title: "We build the product", href: "/platform", linkLabel: "Cloud ERP", text: "Mobility operations and a full ERP in one system: the counter, the workshop, the fleet desk and the accounts work on the same car, contract and customer." },
-              { icon: Cloud, title: "We host it", href: "/deployment", linkLabel: "Hosting and go-live", text: "We host the system and apply the updates, so you buy no server hardware. Your branches sign in from a browser, and field staff use the Android app." },
+              { icon: Cloud, title: "We host it, or install it on yours", href: "/pricing", linkLabel: "Subscription or on-premise", text: "With a subscription we host the system and apply the updates. On-premise, it runs on your own servers. Your branches sign in from a browser, and field staff use the Android app." },
               { icon: Wrench, title: "We set it up for you", href: "/services", linkLabel: "Services", text: "Implementation, data migration, training, Salik and traffic fine files, and support after go-live." },
             ],
           },
@@ -78,7 +78,7 @@ export default function CompanyPage() {
               { title: "Is FleetArabia a car rental company?", text: "No. FleetArabia is a software company. We provide the system; car rental, leasing, transport and fleet companies use it to run their business." },
               { title: "Who is FleetArabia for?", text: "Car rental and leasing companies, chauffeur and limousine services, car dealers, workshops, company fleets, and groups that run several of these businesses." },
               { title: "Where is the team?", text: "Our offices are in Dubai, UAE and Patna, India. Write to sales@fleetarabia.com or book a demo." },
-              { title: "How is FleetArabia priced?", text: "By subscription. Tell us your modules, branches and users, and we send you a quotation." },
+              { title: "How is FleetArabia priced?", text: "By subscription, or as an on-premise installation. Tell us your modules, branches and users, and we send you a quotation." },
             ],
           },
         ]}

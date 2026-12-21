@@ -20,7 +20,7 @@ export default function SitemapPage() {
       <main className="bg-white text-slate-950">
         <TextPageHeader title="All FleetArabia Pages" />
 
-        <div className="px-5 py-9 sm:px-6 md:py-14">
+        <div className="px-5 py-8 sm:px-6 md:py-10">
           <ul className={`grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3 ${WRAP}`}>
             {SITE_ROUTES.map((route) => (
               <li key={route.path} className="border-b border-slate-200">

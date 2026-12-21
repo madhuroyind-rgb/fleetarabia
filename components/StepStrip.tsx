@@ -1,7 +1,7 @@
 // A numbered row of steps under a page's hero: a row on a computer, a short grid on a phone.
 export default function StepStrip({ label, steps }: { label: string; steps: string[] }) {
   return (
-    <section aria-label={label} className="border-b border-slate-200 bg-white px-5 py-7 sm:px-6 md:py-9">
+    <section aria-label={label} className="border-b border-slate-200 bg-white px-5 py-6 sm:px-6 md:py-7">
       <ol className="mx-auto grid max-w-[77rem] grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-3 lg:flex lg:gap-0">
         {steps.map((step, index) => (
           <li key={step} className="relative flex items-center gap-3 lg:block lg:flex-1">

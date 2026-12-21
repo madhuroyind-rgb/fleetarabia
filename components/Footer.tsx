@@ -70,7 +70,7 @@ function FooterColumn({
       <h2 className="text-xs font-black uppercase tracking-[0.22em] text-cyan-200">
         {title}
       </h2>
-      <ul className="mt-4 space-y-2">
+      <ul className="mt-3 space-y-2">
         {items.map((item) => (
           <li key={item.label}>
             <Link
@@ -92,7 +92,7 @@ export default function Footer() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_10%_0%,rgba(34,211,238,0.14),transparent_32%),radial-gradient(circle_at_90%_20%,rgba(37,99,235,0.16),transparent_30%)]" />
 
       <div className="relative mx-auto max-w-7xl px-5 py-9 sm:px-6 lg:pb-7 lg:pt-10">
-        <div className="grid gap-8 lg:grid-cols-[1fr_2.5fr_0.95fr]">
+        <div className="grid gap-6 lg:grid-cols-[1fr_2.5fr_0.95fr] lg:gap-8">
           <div>
             <Link href="/" className="inline-flex items-center gap-3">
               <Logo className="h-12 w-12 shrink-0" />
@@ -126,7 +126,7 @@ export default function Footer() {
 
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
             {columns.map((column) => (
               <FooterColumn
                 key={column.title}
@@ -180,7 +180,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-7 flex flex-col gap-4 border-t border-white/10 pt-5 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
+        <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-5 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
           <p>© 2026 FleetArabia Technology LLC. All rights reserved.</p>
 
           <div className="flex flex-wrap gap-5">

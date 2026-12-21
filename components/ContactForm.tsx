@@ -75,7 +75,7 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <section id="demo-form" className="scroll-mt-[70px] bg-slate-50 px-5 py-9 sm:px-6 md:py-14 lg:scroll-mt-[78px]">
+      <section id="demo-form" className="scroll-mt-[70px] bg-slate-50 px-5 py-8 sm:px-6 md:py-10 lg:scroll-mt-[78px]">
         <div className="mx-auto max-w-3xl text-center">
           <div
             role="status"
@@ -109,7 +109,7 @@ export default function ContactForm() {
   }
 
   return (
-    <section id="demo-form" className="scroll-mt-[70px] bg-slate-50 px-5 py-9 sm:px-6 md:py-14 lg:scroll-mt-[78px]">
+    <section id="demo-form" className="scroll-mt-[70px] bg-slate-50 px-5 py-8 sm:px-6 md:py-10 lg:scroll-mt-[78px]">
       <div className="relative mx-auto grid max-w-[77rem] gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
           <h2 className="text-[1.625rem] font-extrabold leading-[1.2] tracking-tight md:text-[2.125rem]">

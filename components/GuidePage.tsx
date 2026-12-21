@@ -17,7 +17,7 @@ export default function GuidePage({ eyebrow, title, intro, children }: GuidePage
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-cyan-50 md:text-lg">{intro}</p>
       </TextPageHeader>
 
-      <div className="px-5 py-9 sm:px-6 md:py-14">
+      <div className="px-5 py-8 sm:px-6 md:py-10">
         <div className={`grid gap-9 lg:grid-cols-[minmax(0,48rem)_1fr] lg:gap-16 ${WRAP}`}>
           <article className="min-w-0 space-y-6 text-base leading-7 text-slate-800 md:text-[17px]">{children}</article>
 

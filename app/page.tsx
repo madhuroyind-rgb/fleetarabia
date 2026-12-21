@@ -203,7 +203,7 @@ function Modules() {
                   className="group flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-[#087674] hover:shadow-lg hover:shadow-slate-900/5"
                 >
                   {item.photo && (
-                    <div className="relative h-32 overflow-hidden md:h-52">
+                    <div className="relative h-32 overflow-hidden md:h-44">
                       <Image
                         src={item.photo}
                         alt={item.alt ?? ""}
@@ -214,7 +214,7 @@ function Modules() {
                       />
                     </div>
                   )}
-                  <div className="flex flex-1 flex-col p-4 md:p-6">
+                  <div className="flex flex-1 flex-col p-4 md:p-5">
                     <h3 className="flex items-center gap-2.5 text-xl font-bold tracking-tight">
                       <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#087674]" strokeWidth={2.2} />
                       {item.title}
@@ -231,7 +231,7 @@ function Modules() {
           })}
         </ul>
 
-        <h3 className="mt-8 text-lg font-bold tracking-tight">And ten more</h3>
+        <h3 className="mt-6 text-lg font-bold tracking-tight">And ten more</h3>
         <ul className="mt-2 grid grid-cols-2 gap-x-4 sm:gap-x-8">
           {moreModules.map((item) => {
             const Icon = MODULE_ICONS[item.name];
@@ -247,7 +247,7 @@ function Modules() {
           })}
         </ul>
 
-        <div className="mt-7 flex flex-col gap-3 text-[15px] lg:flex-row lg:items-center lg:gap-7">
+        <div className="mt-5 flex flex-col gap-3 text-[15px] lg:flex-row lg:items-center lg:gap-7">
           <p className="font-bold">For your customers and drivers:</p>
           <ul className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-7">
             {portals.map((item) => (
@@ -352,7 +352,7 @@ function Roles() {
         <h2 className="max-w-3xl text-[1.75rem] font-extrabold leading-[1.15] tracking-tight md:text-[2.75rem]">
           Built by people who know fleet operations
         </h2>
-        <dl className="mt-7 grid gap-5 md:mt-9 md:grid-cols-3 md:gap-10">
+        <dl className="mt-6 grid gap-5 md:mt-7 md:grid-cols-3 md:gap-10">
           {roles.map((item) => (
             <div key={item.who} className="border-t border-white/25 pt-4">
               <dt className="text-lg font-bold">{item.who}</dt>

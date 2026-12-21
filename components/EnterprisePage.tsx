@@ -109,7 +109,7 @@ export default function EnterprisePage({
       <section className="bg-[#065f5e] text-white">
         <div className={photo ? "grid lg:grid-cols-[1.05fr_0.95fr]" : `grid items-center lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 ${WRAP}`}>
           <div
-            className={`px-5 pb-8 pt-9 sm:px-6 lg:py-14 ${
+            className={`px-5 pb-7 pt-8 sm:px-6 lg:py-12 ${
               photo ? `lg:flex lg:flex-col lg:justify-center lg:pr-12 ${HERO_TEXT_LEFT}` : "xl:px-0"
             }`}
           >
@@ -268,7 +268,7 @@ function Items({ section, look }: { section: Section; look: Look }) {
 
   if (look === "band") {
     return (
-      <ul className={`mt-6 grid gap-5 md:mt-8 md:gap-8 ${columnsFor(items.length)}`}>
+      <ul className={`mt-5 grid gap-5 md:mt-6 md:gap-7 ${columnsFor(items.length)}`}>
         {items.map((item) => (
           <li key={item.title} id={idOf(item)} className="scroll-mt-28 border-t border-white/25 pt-4">
             <h3 className="text-lg font-bold leading-snug">{item.tag ? `${Number(item.tag)}. ${item.title}` : item.title}</h3>
@@ -282,12 +282,12 @@ function Items({ section, look }: { section: Section; look: Look }) {
 
   if (look === "cards") {
     return (
-      <ul className={`mt-6 grid gap-3 md:gap-5 ${columnsFor(items.length)}`}>
+      <ul className={`mt-5 grid gap-3 md:gap-4 ${columnsFor(items.length)}`}>
         {items.map((item) => (
           <li
             key={item.title}
             id={idOf(item)}
-            className="relative flex scroll-mt-28 flex-col rounded-2xl border border-slate-200 bg-white p-5 transition has-[a]:hover:border-[#087674] md:p-6"
+            className="relative flex scroll-mt-28 flex-col rounded-2xl border border-slate-200 bg-white p-4 transition has-[a]:hover:border-[#087674] md:p-5"
           >
             {item.tag && <p className="mb-1.5 text-sm font-semibold text-[#087674]">{item.tag}</p>}
             <ItemTitle item={item} />
@@ -306,7 +306,7 @@ function Items({ section, look }: { section: Section; look: Look }) {
       className={
         look === "split"
           ? "divide-y divide-slate-200 border-y border-slate-200"
-          : `mt-6 grid gap-x-8 gap-y-6 md:mt-8 md:gap-y-9 ${columnsFor(items.length)}`
+          : `mt-5 grid gap-x-8 gap-y-5 md:mt-6 md:gap-y-7 ${columnsFor(items.length)}`
       }
     >
       {items.map((item) => (
@@ -325,7 +325,7 @@ function AppScreens({ screens }: { screens: Screen[] }) {
   const row = screens.length <= 4 ? "lg:overflow-visible" : "xl:overflow-visible";
   const phone = screens.length <= 4 ? "lg:w-auto lg:max-w-[13.5rem] lg:flex-1" : "xl:w-auto xl:max-w-[13.5rem] xl:flex-1";
   return (
-    <div className={`mt-7 md:mt-9 ${WRAP}`}>
+    <div className={`mt-6 md:mt-7 ${WRAP}`}>
       <ul className={`-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:gap-6 xl:mx-0 xl:px-0 ${row}`}>
         {screens.map((screen) => (
           <li key={screen.caption} className={`w-[58%] shrink-0 snap-start sm:w-[36%] md:w-[27%] ${phone}`}>

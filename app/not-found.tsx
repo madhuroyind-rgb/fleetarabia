@@ -35,7 +35,7 @@ export default function NotFound() {
         </div>
       </TextPageHeader>
 
-      <div className="px-5 py-9 sm:px-6 md:py-14">
+      <div className="px-5 py-8 sm:px-6 md:py-10">
         <ul className={`grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3 ${WRAP}`}>
           {SITE_ROUTES.filter((route) => route.path !== "/").map((route) => (
             <li key={route.path} className="border-b border-slate-200">

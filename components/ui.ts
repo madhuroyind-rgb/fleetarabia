@@ -1,6 +1,6 @@
 // The shared look of every page: one width, one heading size, one strong button.
 export const WRAP = "mx-auto max-w-[77rem]";
-export const SECTION = "px-5 py-9 sm:px-6 md:py-14";
+export const SECTION = "px-5 py-8 sm:px-6 md:py-10";
 export const H2 = "text-[1.625rem] font-extrabold leading-[1.2] tracking-tight md:text-[2.125rem]";
 // The one strong color on the site. Keep it for booking a demo only.
 export const DEMO_BUTTON =

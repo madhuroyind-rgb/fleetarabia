@@ -13,6 +13,10 @@ import dubaiAerial from "./_photos/dubai-aerial.jpg";
 import carKeys from "./_photos/car-keys.jpg";
 import workshop from "./_photos/workshop.jpg";
 import officeDesk from "./_photos/office-desk.jpg";
+import appStaffHome from "./_photos/app/staff-home.jpg";
+import appInspectionPhotos from "./_photos/app/inspection-photos.jpg";
+import appWorkshopQueue from "./_photos/app/workshop-pipeline.jpg";
+import appDriverTripSheet from "./_photos/app/driver-trip-sheet.jpg";
 
 // Photos are CC0 (free for business use, no credit needed). Sources: docs/photos.md.
 // Title from docs/seo/final-page-implementation-spec.md §7; description and canonical come from the root layout.
@@ -95,6 +99,14 @@ const portals = [
   { label: "Android App", icon: Smartphone, href: "/solutions/portals-mobile-apps#mobile-app" },
 ];
 
+// Screens of the Android app, from the company presentation (sample data only).
+const appScreens = [
+  { src: appStaffHome, caption: "Staff home", alt: "FleetArabia Android app home screen for staff, with approvals, tasks, vehicle movements and the fleet overview" },
+  { src: appInspectionPhotos, caption: "Inspection photos", alt: "Vehicle photographs taken during a handover inspection in the FleetArabia app" },
+  { src: appWorkshopQueue, caption: "Workshop queue", alt: "The workshop screen in the FleetArabia app, showing how many vehicles are at each stage" },
+  { src: appDriverTripSheet, caption: "Driver trip sheet", alt: "The driver's trip sheet for the day in the FleetArabia app, with trips, distance and driving time" },
+];
+
 const workflow = ["Booking", "Agreement", "Vehicle handover", "Billing", "Finance and VAT", "Reports"];
 
 const outsideData = [
@@ -116,6 +128,7 @@ export default function Home() {
       <Hero />
       <StepStrip label="How a rental moves through FleetArabia" steps={workflow} />
       <Modules />
+      <AppScreens />
       <OutsideData />
       <Roles />
       <Clients />
@@ -127,19 +140,19 @@ export default function Home() {
 function Hero() {
   return (
     <section className="bg-[#065f5e] text-white">
-      <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
-        <div className={`px-5 pb-8 pt-9 sm:px-6 lg:flex lg:flex-col lg:justify-center lg:py-16 lg:pr-12 ${HERO_TEXT_LEFT}`}>
-          <h1 className="max-w-2xl text-[2rem] font-extrabold leading-[1.1] tracking-tight sm:text-[2.75rem] xl:text-[3.25rem]">
+      <div className="grid lg:grid-cols-[1.45fr_0.55fr]">
+        <div className={`px-5 pb-8 pt-8 sm:px-6 lg:flex lg:flex-col lg:justify-center lg:py-12 lg:pr-12 ${HERO_TEXT_LEFT}`}>
+          <h1 className="max-w-4xl text-[1.75rem] font-extrabold leading-[1.15] tracking-tight sm:text-[2.25rem] xl:text-[2.625rem]">
             One mobility platform and cloud ERP for rental, leasing and fleet businesses in the UAE and the GCC
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-cyan-50 md:text-lg">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-cyan-50 md:text-lg">
             The counter, the workshop and the accounts work on the same car, the same contract and the same customer. No
             spreadsheets in between.
           </p>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-cyan-50 md:text-base">
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-cyan-50 md:text-base">
             Built and set up for the UAE today. For other GCC countries, we set up the country&apos;s VAT and rules with you.
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
             <Link href="/contact#demo-form" className={DEMO_BUTTON}>
               Book a Demo
               <ArrowRight aria-hidden="true" className={ARROW} />
@@ -153,14 +166,14 @@ function Hero() {
             </Link>
           </div>
         </div>
-        <div className="relative h-56 sm:h-80 lg:h-auto lg:min-h-[30rem]">
+        <div className="relative h-44 sm:h-64 lg:h-auto lg:min-h-[24rem]">
           <Image
             src={dubaiRoad}
             alt="Cars on a wide road between the towers of Dubai"
             fill
             preload
             placeholder="blur"
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 28vw, 100vw"
             className="object-cover object-[35%_70%]"
           />
         </div>
@@ -255,9 +268,53 @@ function Modules() {
   );
 }
 
-function OutsideData() {
+// Four small phone screens. They scroll sideways on a phone and load only when they come into view.
+function AppScreens() {
   return (
     <section className={SECTION}>
+      <div className={`grid gap-6 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:gap-12 ${WRAP}`}>
+        <div className="max-w-xl">
+          <h2 className={H2}>The Android app for drivers and field staff</h2>
+          <p className="mt-3 text-base leading-relaxed text-slate-600 md:text-lg">
+            Inspections, trips, workshop jobs and approvals on a phone, on the same records as the office.
+          </p>
+          <Link
+            href="/solutions/portals-mobile-apps#mobile-app"
+            className="group mt-3 inline-flex items-center gap-1.5 py-1 text-[15px] font-bold text-[#087674]"
+          >
+            Portals & Mobile Apps
+            <ArrowRight aria-hidden="true" className={ARROW} />
+          </Link>
+        </div>
+        <div>
+          <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:overflow-visible lg:px-0">
+            {appScreens.map((screen) => (
+              <li key={screen.caption} className="w-[42%] shrink-0 snap-start sm:w-[27%] lg:w-auto lg:max-w-[10.5rem] lg:flex-1">
+                <figure>
+                  <div className="overflow-hidden rounded-[1.1rem] border-4 border-slate-900 bg-slate-900 shadow-md">
+                    <Image
+                      src={screen.src}
+                      alt={screen.alt}
+                      placeholder="blur"
+                      sizes="(min-width: 1024px) 168px, (min-width: 640px) 27vw, 42vw"
+                      className="h-auto w-full"
+                    />
+                  </div>
+                  <figcaption className="mt-2 text-center text-sm font-semibold leading-snug text-slate-800">{screen.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1 text-sm text-slate-700">Shown with sample data.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function OutsideData() {
+  return (
+    <section className={`bg-slate-50 ${SECTION}`}>
       <div className={`grid items-center gap-7 lg:grid-cols-2 lg:gap-14 ${WRAP}`}>
         <Reveal>
           <Image

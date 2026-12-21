@@ -90,7 +90,9 @@ const GUARDRAILS = {
   // The ERP builds and checks the e-invoice; nothing sends it (fact document, section I).
   "e-invoicing": [/FTA[- ]approved/i, /\bPeppol\b/i, /\bZATCA\b/i, /\bFatoora\b/i, /e-?invoic\w*[- ](compliant|ready|approved|accredited)/i,
     /(sends?|submits?|transmits?|reports?) (the |your |an )?(e-?invoices?|invoices? to the FTA)\b(?! today)/i, /(we are|FleetArabia is) an? accredited/i],
-  "geography": [/Middle East/i, /\bGCC\b/, /\bKSA\b/, /\bSaudi/i, /\bKuwait/i, /\bBahrain/i, /\bQatar/i, /\bOman\b/i,
+  // "GCC" allowed since 2026-12-21 (owner: "UAE and GCC + honest line"); the home page must then
+  // say the product is built for the UAE today (checked below). Country names stay out.
+  "geography": [/Middle East/i, /\bKSA\b/, /\bSaudi/i, /\bKuwait/i, /\bBahrain/i, /\bQatar/i, /\bOman\b/i,
     /multi-country/i, /across the region/i, /\bGulf\b/i],
   // Limousine is allowed since 2026-12-16 (owner): jobs run in the Transport module.
   "transport": [/limousine (module|screen|app)/i, /staff transport/i, /employee transport/i, /executive transport/i, /airport transfer/i,
@@ -168,6 +170,11 @@ log("/solutions/car-sales says dealer deals are not posted to the ledger by them
 
 // positioning the owner approved (2026-09-25)
 log('home page states the approved positioning ("cloud ERP")', /cloud ERP/i.test(scanOf("/")));
+{
+  const gccPages = PAGES.filter((p) => /\bGCC\b/.test(scanOf(p)));
+  log('GCC is named only with the honest UAE-today line on the home page',
+    gccPages.every((p) => p === "/") && (!gccPages.length || /Built and set up for the UAE today/.test(scanOf("/"))), gccPages.join(", "));
+}
 log('Organization JSON-LD description names the UAE', /UAE/.test(org?.description ?? ""), org?.description ?? "");
 
 // 7. solution pages (docs/seo/final-page-implementation-spec.md): unique metadata, self canonical,

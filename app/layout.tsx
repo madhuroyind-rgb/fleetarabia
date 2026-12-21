@@ -12,7 +12,7 @@ const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "FleetArabia | Mobility Solutions & Full ERP",
+  title: "FleetArabia | Mobility Solutions & Cloud ERP",
   description:
     "Cloud ERP for rental, leasing, transport and workshop businesses in the UAE: vehicles, contracts, inspections, workshop, billing and finance in one system.",
   alternates: {

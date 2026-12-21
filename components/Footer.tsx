@@ -102,7 +102,7 @@ export default function Footer() {
                   Fleet<span className="text-cyan-400">Arabia</span>
                 </div>
                 <div className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
-                  Mobility &amp; Full ERP
+                  Mobility &amp; Cloud ERP
                 </div>
               </div>
             </Link>

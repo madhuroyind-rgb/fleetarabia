@@ -33,6 +33,7 @@ const organizationJsonLd = {
   "@id": ORGANIZATION_ID,
   name: "FleetArabia",
   legalName: "FleetArabia Technology LLC",
+  foundingDate: "2025-12",
   url: SITE_URL,
   logo: `${SITE_URL}/icon.svg`,
   image: `${SITE_URL}/opengraph-image`,

@@ -212,7 +212,7 @@ function OnThisPage({ sections }: { sections: Section[] }) {
 
 // Three or four in a row, whichever leaves the fullest last row.
 function columnsFor(count: number) {
-  if (count === 10) return "md:grid-cols-2";
+  if (count === 2 || count === 10) return "md:grid-cols-2";
   return [3, 5, 6, 9, 12].includes(count) ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2 lg:grid-cols-4";
 }
 

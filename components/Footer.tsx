@@ -108,7 +108,7 @@ export default function Footer() {
             </Link>
 
             <p className="mt-4 max-w-sm text-sm leading-7 text-slate-400">
-              FleetArabia is one mobility platform and full ERP for rental,
+              FleetArabia is one mobility platform and cloud ERP for rental,
               leasing, transport and workshop businesses in the UAE.
             </p>
 

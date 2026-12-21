@@ -37,7 +37,7 @@ const organizationJsonLd = {
   logo: `${SITE_URL}/icon.svg`,
   image: `${SITE_URL}/opengraph-image`,
   description:
-    "FleetArabia is one mobility platform and full ERP for rental, leasing, transport and workshop businesses in the UAE.",
+    "FleetArabia is one mobility platform and cloud ERP for rental, leasing, transport and workshop businesses in the UAE.",
   email: "sales@fleetarabia.com",
   sameAs: [LINKEDIN_URL],
   // Dubai first: the UAE office is the primary market. addressRegion is the emirate

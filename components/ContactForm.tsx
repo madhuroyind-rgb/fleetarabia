@@ -22,7 +22,7 @@ const inquiryAreas = [
 ];
 
 const trustPoints = [
-  "Personalized platform walkthrough",
+  "A demo of the modules that fit you",
   "No obligation to buy",
   "Response within 24 hours",
 ];

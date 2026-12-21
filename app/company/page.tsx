@@ -8,9 +8,9 @@ import { Building2, CalendarDays, Cloud, Layers, MapPin, Wrench } from "lucide-r
 // not a car rental company. Company facts: FleetArabia Technology LLC, started January 2026,
 // offices in Dubai and Patna. Product facts: docs/seo/product-fact-validation.md section D.
 export const metadata: Metadata = {
-  title: "About FleetArabia | Mobility Solutions & Full ERP Provider",
+  title: "About FleetArabia | Mobility Solutions & Cloud ERP Provider",
   description:
-    "FleetArabia Technology LLC builds and hosts one system for rental, leasing, chauffeur, car sales, workshop and fleet businesses, with a full ERP behind it.",
+    "FleetArabia Technology LLC builds one system for rental, leasing, chauffeur, car sales, workshop and fleet businesses, with a complete cloud ERP behind it.",
   alternates: { canonical: "/company" },
   openGraph: pageOpenGraph("/company"),
 };
@@ -22,11 +22,11 @@ export default function CompanyPage() {
       <EnterprisePage
         eyebrow="Company"
         title="One mobility solution provider,"
-        highlight="with a full ERP"
-        description="FleetArabia Technology LLC builds and hosts FleetArabia: one system for car rental, leasing, chauffeur and limousine, car sales, workshops and company fleets, with a full ERP behind it for finance, CRM, purchasing, HR and payroll. We are a software company: rental, leasing and fleet businesses run their operation on FleetArabia."
+        highlight="with a cloud ERP"
+        description="FleetArabia Technology LLC builds FleetArabia: one system for car rental, leasing, chauffeur and limousine, car sales, workshops and company fleets, with a complete cloud ERP behind it for finance, CRM, purchasing, HR and payroll. We are a software company: rental, leasing and fleet businesses run their operation on FleetArabia."
         primaryCta={{ label: "Book a Demo", href: "/contact#demo-form" }}
         secondaryCta={{ label: "See the modules", href: "/solutions" }}
-        proofPoints={["Software Provider", "Mobility & Full ERP", "Built for the UAE"]}
+        proofPoints={["Software Provider", "Mobility & Cloud ERP", "Built for the UAE"]}
         visual={{
           kind: "facts",
           caption: "FleetArabia at a glance",
@@ -43,7 +43,7 @@ export default function CompanyPage() {
             title: "We build the system, host it and set it up",
             text: "Three things, and all of them are about the software.",
             items: [
-              { icon: Layers, title: "We build the product", href: "/platform", linkLabel: "Cloud ERP", text: "Mobility operations and a full ERP in one system: the counter, the workshop, the fleet desk and the accounts work on the same car, contract and customer." },
+              { icon: Layers, title: "We build the product", href: "/platform", linkLabel: "Cloud ERP", text: "Mobility operations and a complete cloud ERP in one system: the counter, the workshop, the fleet desk and the accounts work on the same car, contract and customer." },
               { icon: Cloud, title: "We host it, or install it on yours", href: "/pricing", linkLabel: "Subscription or on-premise", text: "With a subscription we host the system and apply the updates. On-premise, it runs on your own servers. Your branches sign in from a browser, and field staff use the Android app." },
               { icon: Wrench, title: "We set it up for you", href: "/services", linkLabel: "Services", text: "Implementation, data migration, training, Salik and traffic fine files, and support after go-live." },
             ],
@@ -51,11 +51,11 @@ export default function CompanyPage() {
           {
             eyebrow: "What You Get",
             look: "band",
-            title: "Mobility operations and a full ERP, in one system",
+            title: "Mobility operations and a cloud ERP, in one system",
             text: "Most fleet businesses run one program for rentals, another for the workshop and a third for the accounts. FleetArabia puts them together.",
             items: [
               { title: "Mobility operations", text: "Car rental, leasing, chauffeur and limousine, car sales, vehicle inspection, workshop and fleet management." },
-              { title: "A full ERP", text: "Finance and accounting with UAE VAT, fixed assets, billing, CRM and sales, procurement and inventory, HR and payroll, and self-service." },
+              { title: "A complete cloud ERP", text: "Finance and accounting with UAE VAT, fixed assets, billing, CRM and sales, procurement and inventory, HR and payroll, and self-service." },
               { title: "For your customers and drivers", text: "A portal for business customers, online booking for private customers, and an Android app for staff and drivers." },
               { title: "UAE built in", text: "Salik, traffic fines, parking charges, fuel-card statements, UAE VAT and AED billing." },
             ],

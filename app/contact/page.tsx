@@ -31,7 +31,7 @@ export default function ContactPage() {
         steps: [
           { label: "Tell us about your operation", detail: "Use the form below or email sales@fleetarabia.com", icon: Send },
           { label: "We reply within 24 hours", detail: "From our team in Dubai or Patna", icon: Clock },
-          { label: "Personalized walkthrough", detail: "Of the modules that fit your operation — no obligation to buy", icon: Presentation },
+          { label: "A demo of the modules that fit you", detail: "Free, with no obligation to buy", icon: Presentation },
         ],
       }}
       sections={[
@@ -99,7 +99,7 @@ export default function ContactPage() {
             { title: "Email", text: "sales@fleetarabia.com" },
             { title: "UAE Phone", text: "+971 58 586 8864" },
             { title: "India Phone", text: "+91 90600 02063" },
-            { title: "Coverage", text: "UAE rental, leasing, transport, workshop and company fleets." },
+            { title: "Coverage", text: "Rental, leasing, transport, workshop and company fleets. Built for the UAE today; for other countries we set up the VAT and rules with you." },
           ],
         },
       ]}

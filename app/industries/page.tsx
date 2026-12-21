@@ -23,7 +23,7 @@ export default function IndustriesPage() {
         eyebrow="Industries"
         title="Seven kinds of mobility business,"
         highlight="one system"
-        description="Each of these businesses earns money in its own way: rentals, leases, trips, car sales or workshop jobs. FleetArabia has a module for each, with the same full ERP behind all of them. Start with the module that matches your business and add others later."
+        description="Each of these businesses earns money in its own way: rentals, leases, trips, car sales or workshop jobs. FleetArabia has a module for each, with the same cloud ERP behind all of them. Start with the module that matches your business and add others later."
         primaryCta={{ label: "Book a Demo", href: "/contact#demo-form" }}
         secondaryCta={{ label: "See the modules", href: "/solutions" }}
         proofPoints={["One System", "Start With One Module", "Built for the UAE"]}
@@ -60,7 +60,7 @@ export default function IndustriesPage() {
             title: "What every one of them gets",
             text: "Whichever module you start with, these come with it.",
             items: [
-              { title: "A full ERP behind it", text: "Ledger, journals, trial balance, payables, receivables and the UAE VAT return in the same system as your operation." },
+              { title: "A cloud ERP behind it", text: "Ledger, journals, trial balance, payables, receivables and the UAE VAT return in the same system as your operation." },
               { title: "UAE built in", text: "Salik, traffic fines and parking charges matched to the right contract, and UAE VAT on every invoice line." },
               { title: "Several companies and branches", text: "Each company and branch with its own records, and role-based access to decide who sees what." },
               { title: "Dashboards from the same records", text: "Vehicles, drivers, contracts, workshop jobs and fuel spend on dashboards that read the records your teams work in." },

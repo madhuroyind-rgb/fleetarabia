@@ -103,7 +103,7 @@ export default function SolutionsPage() {
             { icon: MODULE_ICONS["Finance & Accounting"], title: "Finance & Accounting", href: "/solutions/finance-accounting", linkLabel: "Finance & Accounting", text: "General ledger, payables, receivables, cash and bank, budgets, year-end, the UAE VAT return, e-invoice preparation and financial statements." },
             { icon: MODULE_ICONS["Billing & Revenue Management"], title: "Billing & Revenue Management", href: "/solutions/billing-finance", linkLabel: "Billing & Invoicing", text: "Generate rental, lease, toll and transport invoices in bulk, apply UAE VAT, issue credit notes and customer statements, and record receipts." },
             { icon: MODULE_ICONS["Fixed Assets"], title: "Fixed Assets", href: "/solutions/finance-accounting#fixed-assets", linkLabel: "Fixed Assets", text: "A register of vehicles and equipment with monthly depreciation, transfer, revaluation, and sale or write-off with the gain or loss posted." },
-            { icon: MODULE_ICONS["Business Intelligence & Analytics"], title: "Business Intelligence & Analytics", text: "Transform operational data into actionable insights with live dashboards, executive KPIs, fleet utilization reports and revenue analysis across branches and companies." },
+            { icon: MODULE_ICONS["Business Intelligence & Analytics"], title: "Business Intelligence & Analytics", text: "Dashboards and reports read the same records your teams work in: fleet utilization, revenue and key figures by branch and company." },
           ],
         },
         {

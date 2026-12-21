@@ -41,20 +41,20 @@ export default function DeploymentPage() {
       <JsonLd data={breadcrumbJsonLd("/deployment")} />
       <EnterprisePage
         eyebrow="Deployment"
-        title="Hosted in the cloud,"
+        title="Hosted by us or on your own servers,"
         highlight="used in your browser"
-        description="FleetArabia runs as a hosted service. Your branches, workshops and offices open it in a web browser, and FleetArabia looks after the servers and the updates. If you prefer, FleetArabia can also be installed on-premise, on your own servers. This page explains what you need, who does what, and how you go live."
+        description="Most businesses take FleetArabia as a subscription: we host it, look after the servers and apply the updates. If you prefer, it can be installed on-premise, on your own servers. Either way, your branches, workshops and offices open it in a web browser. This page explains what you need, who does what, and how you go live."
         primaryCta={{ label: "Talk to Our Experts", href: "/contact#demo-form" }}
         secondaryCta={{ label: "Explore the Platform", href: "/platform" }}
-        proofPoints={["No Servers to Buy", "Browser Access", "Role-Based Access"]}
+        proofPoints={["Subscription or On-Premise", "Browser Access", "Role-Based Access"]}
         visual={{
           kind: "facts",
           caption: "How it is delivered",
           facts: [
-            { label: "Hosting", detail: "Managed by FleetArabia", icon: Cloud },
+            { label: "Hosting", detail: "By FleetArabia, or on your own servers", icon: Cloud },
             { label: "Access", detail: "Web browser", icon: Globe },
-            { label: "Licensing", detail: "Subscription", icon: ReceiptText },
-            { label: "Updates", detail: "Applied by FleetArabia", icon: RefreshCw },
+            { label: "Licensing", detail: "Subscription or on-premise", icon: ReceiptText },
+            { label: "Updates", detail: "Applied by FleetArabia on a subscription", icon: RefreshCw },
           ],
         }}
         sections={[
@@ -64,7 +64,7 @@ export default function DeploymentPage() {
             text: "There is nothing to install in the office. If a counter can open a website, it can use FleetArabia.",
             items: [
               { icon: Laptop, title: "A computer with a browser", text: "Counter, workshop and office staff sign in from an ordinary computer. No program is installed on it." },
-              { icon: Wifi, title: "An internet connection", text: "The system is hosted, so every branch needs a working connection. A mobile hotspot is a sensible spare for a busy counter." },
+              { icon: Wifi, title: "An internet connection", text: "Branches reach the system over the network, so every branch needs a working connection. A mobile hotspot is a sensible spare for a busy counter." },
               { icon: Smartphone, title: "Android phones in the field", text: "Drivers, technicians and operations staff can use the Android app for inspections, trips, workshop jobs and approvals." },
               { icon: KeyRound, title: "A login for each person", text: "Give every user their own account, so you can see who opened an agreement and who approved a credit note." },
             ],
@@ -72,10 +72,10 @@ export default function DeploymentPage() {
           {
             eyebrow: "Who Does What",
             look: "band",
-            title: "Our side and your side",
-            text: "A hosted service takes the technical work away from you. The decisions about your business stay with you.",
+            title: "With a subscription: our side and your side",
+            text: "A hosted subscription takes the technical work away from you. On-premise, your IT team looks after the servers. The decisions about your business stay with you either way.",
             items: [
-              { icon: Cloud, title: "We look after the servers", text: "FleetArabia hosts the system, so you do not buy, install or maintain server hardware." },
+              { icon: Cloud, title: "We look after the servers", text: "On a subscription, FleetArabia hosts the system, so you do not buy, install or maintain server hardware." },
               { icon: RefreshCw, title: "We apply the updates", text: "New versions are applied for you. Your team opens the browser and works on the current version." },
               { icon: UserCheck, title: "You decide who has access", text: "You choose which people work in which company and branch, and what each role may see, enter and approve." },
               { icon: ClipboardList, title: "You keep the records right", text: "Your team keeps rates, customers and vehicles correct. Good records matter more than any setting." },

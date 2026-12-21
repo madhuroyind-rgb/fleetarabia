@@ -10,7 +10,7 @@ import { ClipboardList, Database, FileInput, GraduationCap, LifeBuoy, Rocket, Se
 export const metadata: Metadata = {
   title: "Implementation, Data Migration & Support | FleetArabia",
   description:
-    "How the FleetArabia team sets up the system for your business: implementation, data migration, training by role, Salik and fine files, and support after go-live.",
+    "How the FleetArabia team sets up the system for you: implementation, data migration, training by role, Salik and fine files, and support after go-live.",
   alternates: { canonical: "/services" },
   openGraph: pageOpenGraph("/services"),
 };

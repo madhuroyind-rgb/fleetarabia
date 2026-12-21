@@ -22,7 +22,7 @@ export default function IntegrationsPage() {
         description="Import Salik tolls, traffic fines, parking charges and fuel-card statements and match each one to the right vehicle and contract. FleetArabia can also connect to a Traccar GPS tracking server, and runs on REST APIs."
         primaryCta={{ label: "Talk to an Integration Expert", href: "/contact#demo-form" }}
         secondaryCta={{ label: "Explore the Platform", href: "/platform" }}
-        proofPoints={["REST APIs", "File & Data Imports", "Enterprise Ready"]}
+        proofPoints={["REST APIs", "File & Data Imports", "Matched to the Right Contract"]}
         visual={{
           kind: "bridge",
           caption: "Outside data, matched to the right record",

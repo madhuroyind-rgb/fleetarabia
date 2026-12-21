@@ -24,7 +24,7 @@ export default function ContactPage() {
       description="Whether it's rental, leasing, transport, workshop or billing, tell us what you're working on and we'll help you find the right starting point."
       primaryCta={{ label: "Book a Demo", href: "/contact#demo-form" }}
       secondaryCta={{ label: "Email Us", href: "mailto:sales@fleetarabia.com" }}
-      proofPoints={["Offices in UAE & India", "Enterprise Consulting", "24-Hour Response"]}
+      proofPoints={["Offices in UAE & India", "Free Demo", "24-Hour Response"]}
       visual={{
         kind: "flow",
         caption: "What happens next",
@@ -37,12 +37,12 @@ export default function ContactPage() {
       sections={[
         {
           eyebrow: "Contact Options",
-          title: "Let's discuss your fleet operating model",
+          title: "Tell us how you work today",
           text: "Tell us what's slowing your operation down, and we'll recommend the right module, implementation approach and integration path.",
           items: [
             {
               title: "Book a Demo",
-              text: "Review FleetArabia platform capabilities for rental, leasing, transportation, workshop, analytics, and enterprise fleet operations.",
+              text: "See the modules that fit your rental, leasing, transport or workshop operation, with no obligation to buy.",
               href: "/contact#demo-form",
               linkLabel: "Go to the form",
             },
@@ -69,7 +69,7 @@ export default function ContactPage() {
         {
           eyebrow: "Inquiry Areas",
           title: "FleetArabia solutions for mobility businesses",
-          text: "Pick the matching inquiry area in the form above so your request reaches the right solution team.",
+          text: "Pick the matching inquiry area in the form above so your request reaches the right person in our team.",
           items: [
             {
               title: "Car Rental Software",
@@ -77,11 +77,11 @@ export default function ContactPage() {
             },
             {
               title: "Fleet Leasing",
-              text: "Long-term leasing, contract billing, renewals, replacement vehicles, and customer account management.",
+              text: "Lease quotations, agreements, recurring lease billing and replacement vehicles.",
             },
             {
               title: "Workshop Management",
-              text: "Job cards, service tracking, spare parts, maintenance cost control, and vehicle readiness monitoring.",
+              text: "Service bookings, estimates, job cards, parts and labor, quality checks and vehicle release.",
             },
             {
               title: "Data Imports & Integration",

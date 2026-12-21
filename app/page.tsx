@@ -130,7 +130,7 @@ function Hero() {
       <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
         <div className={`px-5 pb-8 pt-9 sm:px-6 lg:flex lg:flex-col lg:justify-center lg:py-16 lg:pr-12 ${HERO_TEXT_LEFT}`}>
           <h1 className="max-w-2xl text-[2rem] font-extrabold leading-[1.1] tracking-tight sm:text-[2.75rem] xl:text-[3.25rem]">
-            One cloud ERP for rental, leasing and fleet operations in the UAE
+            One mobility platform and full ERP for rental, leasing and fleet businesses in the UAE
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-cyan-50 md:text-lg">
             The counter, the workshop and the accounts work on the same car, the same contract and the same customer. No

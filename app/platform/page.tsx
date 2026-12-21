@@ -154,7 +154,7 @@ export default function PlatformPage() {
             text: "Salik tolls, traffic fines, parking charges and ENOC or ADNOC fuel-card statements are imported and matched to the right vehicle and contract. A Traccar GPS tracking server can be connected, and the system runs on REST APIs.",
             items: [
               { icon: Plug, title: "Integrations and imports", text: "What comes in, and how it is matched.", href: "/integrations", linkLabel: "Integrations" },
-              { icon: Cloud, title: "Cloud-hosted", text: "Hosted by FleetArabia and used through a web browser, so there are no servers to buy or maintain.", href: "/deployment", linkLabel: "Deployment" },
+              { icon: Cloud, title: "Cloud-hosted", text: "With a subscription, hosted by FleetArabia and used through a web browser, so there are no servers to buy or maintain. On-premise is also possible.", href: "/deployment", linkLabel: "Deployment" },
             ],
           },
           {

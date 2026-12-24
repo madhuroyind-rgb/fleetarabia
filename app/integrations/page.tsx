@@ -78,8 +78,8 @@ export default function IntegrationsPage() {
             text: "Dashboards, reports and bulk downloads of operational and financial data.",
           },
           {
-            title: "Cloud-Hosted",
-            text: "FleetArabia is hosted in the cloud and used through a web browser.",
+            title: "Cloud or On-Premise",
+            text: "FleetArabia runs as a cloud subscription or on your own servers, and is used through a web browser.",
           },
           ],
         },

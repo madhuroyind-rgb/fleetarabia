@@ -81,9 +81,9 @@ export default function PlatformPage() {
         eyebrow="FleetArabia Cloud ERP"
         title="A cloud ERP for rental, leasing,"
         highlight="transport and workshop businesses"
-        description="FleetArabia is the ERP itself, not an add-on to another one. Vehicles, contracts, inspections, the workshop, billing and finance run on one data model, with UAE VAT, Salik and AED billing built in, hosted in the cloud and used in a browser."
+        description="FleetArabia is the ERP itself, not an add-on to another one. Vehicles, contracts, inspections, the workshop, billing and finance run on one data model, with UAE VAT, Salik and AED billing built in. It runs in the cloud or on-premise, in a web browser."
         secondaryCta={{ label: "See the Modules", href: "/solutions" }}
-        proofPoints={["Finance Built In", "Built for the UAE", "Cloud-Hosted"]}
+        proofPoints={["Finance Built In", "Built for the UAE", "Cloud or On-Premise"]}
         visual={{
           kind: "stack",
           caption: "One cloud ERP",
@@ -154,7 +154,7 @@ export default function PlatformPage() {
             text: "Salik tolls, traffic fines, parking charges and ENOC or ADNOC fuel-card statements are imported and matched to the right vehicle and contract. A Traccar GPS tracking server can be connected, and the system runs on REST APIs.",
             items: [
               { icon: Plug, title: "Integrations and imports", text: "What comes in, and how it is matched.", href: "/integrations", linkLabel: "Integrations" },
-              { icon: Cloud, title: "Cloud-hosted", text: "With a subscription, hosted by FleetArabia and used through a web browser, so there are no servers to buy or maintain. On-premise is also possible.", href: "/deployment", linkLabel: "Deployment" },
+              { icon: Cloud, title: "Cloud or on-premise", text: "We offer both: a cloud subscription hosted by FleetArabia, with no servers to buy or maintain, or an on-premise installation on your own servers. Either way it is used in a web browser.", href: "/deployment", linkLabel: "Deployment" },
             ],
           },
           {
@@ -177,7 +177,7 @@ export default function PlatformPage() {
               { title: "Can we start with one module?", text: "Yes. Start with one solution area and add others later; they all share the same records." },
               { title: "Does it handle UAE VAT?", text: "Yes. VAT is decided for every invoice line, and the finance module includes a VAT return screen." },
               { title: "Can several companies share one installation?", text: "Yes. Records are kept per company, region, branch and location within one installation." },
-              { title: "How is it hosted?", text: "FleetArabia is hosted in the cloud and used through a web browser. It can also be installed on-premise, on your own servers." },
+              { title: "How is it hosted?", text: "Both ways: as a cloud subscription hosted by FleetArabia, or on-premise, on your own servers. Either way it is used through a web browser." },
               { title: "Is there a mobile app?", text: "Yes, an Android app for drivers, workshop technicians and operations staff." },
             ],
           },

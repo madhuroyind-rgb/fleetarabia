@@ -90,7 +90,7 @@ export default function PricingPage() {
               { title: "Can we start small?", text: "Yes. Start with the module that matters most, for example car rental or the workshop, and add the next one later on the same vehicles, customers and accounts." },
               { title: "Is there a setup cost?", text: "Yes. Subscription and on-premise both have a one-time implementation cost. It covers setting the system up for your business and is shown in your quotation." },
               { title: "Is the demo free?", text: "Yes. The demo is free and there is no obligation to buy." },
-              { title: "Which is better for us, subscription or on-premise?", text: "A subscription suits most businesses: there are no servers to buy or look after. On-premise suits a business that wants the system on its own servers and has an IT team to run them." },
+              { title: "Which is better for us, subscription or on-premise?", text: "Both are offered on equal terms. A subscription suits a business that wants no servers to buy or look after. On-premise suits a business that wants the system on its own servers and has an IT team to run them." },
             ],
           },
         ]}

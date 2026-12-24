@@ -148,7 +148,7 @@ export default function CarRentalSoftwarePage() {
               { title: "How are Salik crossings and fines linked to the right agreement?", text: "They are imported and matched to the agreement that had the vehicle at the time of the crossing or offense. Anything that cannot be matched waits in an exception queue." },
               { title: "Can customers be onboarded by scanning their ID?", text: "Yes. The ID and driving license are scanned to fill in the customer's details, and a person confirms the values." },
               { title: "Does it work across several branches?", text: "Yes. Vehicles, shifts and the day book are kept per branch, within one company or several." },
-              { title: "How is it hosted?", text: "FleetArabia is hosted in the cloud and used through a web browser." },
+              { title: "How is it hosted?", text: "As a cloud subscription hosted by FleetArabia, or on-premise, on your own servers. Either way it is used through a web browser." },
             ],
           },
         ]}

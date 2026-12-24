@@ -141,7 +141,7 @@ export default function SolutionsPage() {
             { title: "Android App for Field Staff" },
             { title: "Multi-Company, Multi-Branch" },
             { title: "Real-Time Executive Dashboards" },
-            { title: "Cloud-Hosted" },
+            { title: "Cloud or On-Premise" },
           ],
         },
       ]}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fuel, Landmark, ReceiptText, Satellite, SquareParking } from "lucide-react";
+import { FileSignature, Fuel, Landmark, ReceiptText, Satellite, SquareParking } from "lucide-react";
 import EnterprisePage from "@/components/EnterprisePage";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageOpenGraph } from "@/lib/seo";
@@ -30,6 +30,7 @@ export default function IntegrationsPage() {
           center: "Imports & APIs",
           right: [
             { label: "Salik Tolls", icon: ReceiptText },
+            { label: "TARS (RTA)", icon: FileSignature },
             { label: "Traffic Fines", icon: Landmark },
             { label: "Parking Charges", icon: SquareParking },
             { label: "Fuel-Card Statements", icon: Fuel },
@@ -130,6 +131,7 @@ export default function IntegrationsPage() {
           text: "Tolls, fines, parking and fuel data are matched to the vehicle, contract and customer they belong to; anything that cannot be matched waits in an exception queue.",
           items: [
             { title: "Salik Toll Files" },
+            { title: "TARS (RTA)" },
             { title: "Traffic-Fine Files & Data Feed" },
             { title: "Parking Charge Files" },
             { title: "ENOC & ADNOC Fuel Statements" },

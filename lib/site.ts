@@ -30,7 +30,7 @@ export const SITE_ROUTES = [
   { path: "/deployment", label: "Deployment", updated: "2026-12-24" },
   { path: "/services", label: "Services", updated: "2026-12-24" },
   { path: "/pricing", label: "Pricing", updated: "2026-12-24" },
-  { path: "/company", label: "Company", updated: "2026-12-21" },
+  { path: "/company", label: "Company", updated: "2026-12-24" },
   { path: "/resources", label: "Resources", updated: "2026-12-16" },
   { path: "/resources/recover-salik-tolls-from-rental-customers", label: "Recovering Salik Tolls", updated: "2026-12-16" },
   { path: "/resources/traffic-fines-on-rental-cars-uae", label: "Traffic Fines on Rental Cars", updated: "2026-12-16" },

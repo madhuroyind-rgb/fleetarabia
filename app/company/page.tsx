@@ -46,7 +46,7 @@ export default function CompanyPage() {
             text: "Established in December 2025 in Dubai, United Arab Emirates, FleetArabia Technology LLC is a software and technology company. We develop integrated cloud ERP solutions for the mobility and automotive industries.",
             items: [
               { title: "Our flagship platform", text: "FleetArabia is designed to simplify and connect business operations across car rental, vehicle leasing, chauffeur services, limousine operations, car sales, automotive workshops and corporate fleet management." },
-              { title: "More than fleet software", text: "FleetArabia brings operational management and enterprise business functions together in one cloud platform, with modules for Finance & Accounting, CRM, Sales, Purchasing, Inventory, Human Resources and Payroll." },
+              { title: "More than fleet software", text: "FleetArabia brings operational management and enterprise business functions together in one platform, in the cloud or on-premise, with modules for Finance & Accounting, CRM, Sales, Purchasing, Inventory, Human Resources and Payroll." },
               { title: "One platform, not many systems", text: "We believe businesses should not have to depend on several disconnected systems. One scalable platform improves efficiency, gives a clear view of the business, supports better decisions and helps organizations grow." },
               { title: "A technology company", text: "We focus on continuous innovation, customization, system integration and software development that follows the needs of mobility businesses." },
             ],

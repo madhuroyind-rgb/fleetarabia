@@ -40,7 +40,8 @@ log("no wording that implies existing customers", impliedHits.length === 0, impl
 // existing integration, and Arabic / multilingual operation
 const notYet = [/oracle/i, /multilingual/i];
 const notYetHits = [];
-for (const p of PAGES) for (const re of notYet) if (re.test(textOf(html[p]))) notYetHits.push(`${p}: ${re}`);
+// Oracle Fusion is an ERP Integration Hub format since int0003 (owner 2026-12-25): named on /integrations only.
+for (const p of PAGES) for (const re of notYet) if (re.test(textOf(html[p])) && !(p === "/integrations" && re.source === "oracle")) notYetHits.push(`${p}: ${re}`);
 log("no claims the owner has said are not available yet (Oracle, multilingual)", notYetHits.length === 0, notYetHits.join("; "));
 
 // 4. Organization JSON-LD
@@ -141,6 +142,8 @@ for (const [group, patterns] of Object.entries(GUARDRAILS)) {
     if (EXEMPT[group]?.(p)) continue;
     const text = scanOf(p);
     for (const re of patterns) {
+      // /integrations describes the ERP Integration Hub by its name (owner 2026-12-25); the hype bans stay.
+      if (group === "ERP framing" && p === "/integrations" && /integration \(layer\|hub\)|ERP integration/.test(re.source)) continue;
       const m = text.match(re);
       if (m) found.push(`${p}: "${text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40).trim()}"`);
     }
@@ -213,6 +216,8 @@ for (const p of SOLUTION_PAGES) {
   if (blocksHere.some((b) => ["Product", "Offer", "AggregateRating", "Review", "FAQPage", "HowTo"].includes(b["@type"]))) problems.push("disallowed JSON-LD type");
   log(`${p}: self canonical, indexable, WebPage + BreadcrumbList, title/description length`, problems.length === 0, problems.join("; "));
 }
+log("/integrations names the ERPs only with the honest line that each connection is tested with the customer's ERP team",
+  /SAP S\/4HANA/.test(scanOf("/integrations")) && /tested in your test system before it goes live/.test(scanOf("/integrations")));
 // Sitemap: every page listed once, each with a real lastmod date (from `updated` in lib/site.ts).
 const sitemapXml = await (await fetch(BASE + "/sitemap.xml")).text();
 const entries = [...sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({

@@ -28,9 +28,9 @@ import {
 // how data is backed up, how available the service is or how long a rollout takes: none of those
 // has been confirmed by the owner.
 export const metadata: Metadata = {
-  title: "Cloud Fleet Software: Hosting and Go-Live | FleetArabia",
+  title: "Cloud or On-Premise ERP: Hosting and Go-Live | FleetArabia",
   description:
-    "How FleetArabia is hosted and how you start: what each branch needs, who looks after what, how access is controlled, and the steps to go-live.",
+    "FleetArabia in the cloud or on your own servers: what each branch needs, who looks after what, how access is controlled, and the steps to go-live.",
   alternates: { canonical: "/deployment" },
   openGraph: pageOpenGraph("/deployment"),
 };
@@ -43,7 +43,7 @@ export default function DeploymentPage() {
         eyebrow="Deployment"
         title="Hosted by us or on your own servers,"
         highlight="used in your browser"
-        description="Most businesses take FleetArabia as a subscription: we host it, look after the servers and apply the updates. If you prefer, it can be installed on-premise, on your own servers. Either way, your branches, workshops and offices open it in a web browser. This page explains what you need, who does what, and how you go live."
+        description="We offer FleetArabia both ways. As a cloud subscription, we host it, look after the servers and apply the updates. On-premise, it is installed on your own servers and your IT team looks after them. Either way, your branches, workshops and offices open it in a web browser. This page explains what you need, who does what, and how you go live."
         primaryCta={{ label: "Talk to Our Experts", href: "/contact#demo-form" }}
         secondaryCta={{ label: "Explore the Platform", href: "/platform" }}
         proofPoints={["Subscription or On-Premise", "Browser Access", "Role-Based Access"]}
@@ -120,7 +120,7 @@ export default function DeploymentPage() {
           {
             eyebrow: "Included",
             title: "Every module, hosted for you",
-            text: "The hosted service covers the modules described across this site. You can start with one and add others.",
+            text: "In the cloud or on-premise, FleetArabia covers the modules described across this site. You can start with one and add others.",
             look: "ticks",
             items: [
               { title: "Vehicle Rental & Leasing" },
@@ -139,7 +139,7 @@ export default function DeploymentPage() {
             title: "Hosting: common questions",
             text: "Short answers about how the service works.",
             items: [
-              { title: "Can we run it on our own servers?", text: "Yes. Besides the hosted subscription, FleetArabia can be installed on-premise, on servers your company owns or rents, with your IT team looking after them. See how pricing works for both." },
+              { title: "Can we run it on our own servers?", text: "Yes. We offer both a cloud subscription and on-premise: FleetArabia can be installed on servers your company owns or rents, with your IT team looking after them. See how pricing works for both." },
               { title: "Does it work without internet?", text: "The browser needs a connection. If a branch has a weak line, plan a second one before you go live." },
               { title: "How is it priced?", text: "By subscription, or as an on-premise installation. Tell us your modules, branches and users, and ask us for a quotation." },
               { title: "Can several companies use one system?", text: "Yes. Records are kept per company, region, branch and location within one installation." },

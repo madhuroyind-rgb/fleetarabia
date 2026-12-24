@@ -18,7 +18,7 @@ export default function IntegrationsPage() {
       <JsonLd data={breadcrumbJsonLd("/integrations")} />
       <EnterprisePage
         eyebrow="Integrations & Data Imports"
-        title="Bring Salik, fines, parking and fuel data into your fleet ERP"
+        title="Bring Salik, TARS, fines, parking and fuel data into your fleet ERP"
         description="Import Salik tolls, traffic fines, parking charges and fuel-card statements and match each one to the right vehicle and contract. FleetArabia can also connect to a Traccar GPS tracking server, and runs on REST APIs."
         primaryCta={{ label: "Talk to an Integration Expert", href: "/contact#demo-form" }}
         secondaryCta={{ label: "Explore the Platform", href: "/platform" }}

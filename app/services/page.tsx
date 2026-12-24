@@ -82,7 +82,7 @@ export default function ServicesPage() {
             title: "Services: common questions",
             items: [
               { title: "Can we start with one module?", text: "Yes. Start with the area that matters most, for example car rental or the workshop, and add the next module later on the same vehicles, customers and accounts." },
-              { title: "Do we need our own servers?", text: "Not with a subscription: FleetArabia hosts the system, and each branch needs a computer with a browser and an internet connection. If you prefer, it can be installed on-premise, on your own servers." },
+              { title: "Do we need our own servers?", text: "Only if you choose on-premise. We offer both: with a cloud subscription, FleetArabia hosts the system and each branch needs a computer with a browser and an internet connection; on-premise, it is installed on your own servers." },
               { title: "How is it priced?", text: "By subscription, or as an on-premise installation. Tell us your modules, branches and users, and we send you a quotation." },
             ],
           },

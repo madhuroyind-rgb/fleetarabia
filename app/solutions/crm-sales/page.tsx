@@ -33,7 +33,7 @@ import {
 const PATH = "/solutions/crm-sales";
 const TITLE = "CRM & Sales Software for Car Rental and Leasing | FleetArabia";
 const DESCRIPTION =
-  "Leads, opportunities, quotations, sales orders, customer tickets and feedback in the same cloud ERP as your rental agreements, leases and customer invoices.";
+  "Leads, opportunities, quotations, sales orders, customer tickets and feedback in the same cloud ERP as your rental agreements, leases and invoices.";
 
 export const metadata: Metadata = {
   title: TITLE,

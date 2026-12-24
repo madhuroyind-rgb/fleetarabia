@@ -31,7 +31,7 @@ import {
 const PATH = "/solutions/workshop-management";
 const TITLE = "Workshop Management Software for Fleets | FleetArabia";
 const DESCRIPTION =
-  "Service bookings, vehicle receipt, inspection, estimates and approvals, job cards, bays, technicians, parts, labor, quality checks and release in one workflow.";
+  "Service bookings, vehicle receipt, inspection, estimates, approvals, job cards, bays, technicians, parts, labor, quality checks and release in one flow.";
 
 export const metadata: Metadata = {
   title: TITLE,

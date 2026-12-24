@@ -41,7 +41,7 @@ import {
 const PATH = "/solutions/portals-mobile-apps";
 const TITLE = "B2B Portal, Online Booking & Mobile App | FleetArabia";
 const DESCRIPTION =
-  "A customer portal for business accounts, an online booking site for car rental, and an Android app for drivers and field staff, all connected to one cloud ERP.";
+  "A customer portal for business accounts, an online booking site for car rental, and an Android app for drivers and field staff, all on one cloud ERP.";
 
 export const metadata: Metadata = {
   title: TITLE,

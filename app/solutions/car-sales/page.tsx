@@ -34,7 +34,7 @@ import {
 const PATH = "/solutions/car-sales";
 const TITLE = "Car Sales & Dealership Software in the UAE | FleetArabia";
 const DESCRIPTION =
-  "Sell the cars that leave your fleet, with valuation, approvals, sales order and invoice. Or run a dealership: stock, leads, quotations, trade-in and delivery.";
+  "Sell the cars that leave your fleet, with valuation, approval, sales order and invoice. Or run a dealership: stock, leads, quotes, trade-in and delivery.";
 
 export const metadata: Metadata = {
   title: TITLE,

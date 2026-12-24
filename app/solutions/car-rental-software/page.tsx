@@ -24,7 +24,7 @@ import {
 // docs/seo/final-page-implementation-spec.md §2.2. No online booking, card payments or live
 // Salik/police connections; nothing that says the counter screens are in use today.
 const PATH = "/solutions/car-rental-software";
-const TITLE = "Car Rental Software for Rent-a-Car Companies | FleetArabia";
+const TITLE = "Car Rental Software for UAE Rent-a-Car Companies | FleetArabia";
 const DESCRIPTION =
   "Reservations, rental agreements, handover and return inspections, replacements, Salik and fine charges, invoicing and UAE VAT for your rent-a-car business.";
 

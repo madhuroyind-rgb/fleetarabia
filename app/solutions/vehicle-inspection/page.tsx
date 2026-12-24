@@ -29,7 +29,7 @@ import {
 const PATH = "/solutions/vehicle-inspection";
 const TITLE = "Vehicle Inspection Software for Rental Fleets | FleetArabia";
 const DESCRIPTION =
-  "Record handover and return inspections with photos, signatures, fuel level and damage marked on a diagram, and compare check-out and check-in readings in a PDF.";
+  "Record handover and return inspections with photos, signatures, fuel level and damage on a diagram, then compare check-out and check-in readings in a PDF.";
 
 export const metadata: Metadata = {
   title: TITLE,

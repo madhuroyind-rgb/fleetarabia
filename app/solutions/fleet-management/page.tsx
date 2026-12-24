@@ -26,9 +26,9 @@ import {
 // scoring, fuel consumption or efficiency logic, fuel-card "integration", RFID, driver training
 // or leave, vehicle purchase, disposal or car sales (O-7 open), or tracking hardware.
 const PATH = "/solutions/fleet-management";
-const TITLE = "Fleet Management Software for Company Fleets | FleetArabia";
+const TITLE = "Fleet Management Software for UAE Companies | FleetArabia";
 const DESCRIPTION =
-  "One register for vehicles, drivers and their documents: move vehicles between branches, import fuel-card statements and manage accident cases in one cloud ERP.";
+  "One register for vehicles, drivers and their documents: move vehicles between branches, import fuel-card statements and handle accidents in one cloud ERP.";
 
 export const metadata: Metadata = {
   title: TITLE,

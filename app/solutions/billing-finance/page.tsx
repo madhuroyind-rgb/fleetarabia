@@ -26,7 +26,7 @@ import {
 const PATH = "/solutions/billing-finance";
 const TITLE = "Rental & Lease Billing and Finance Software | FleetArabia";
 const DESCRIPTION =
-  "Bulk invoices for rentals, leases, Salik and transport contracts, UAE VAT on every line, credit notes, customer statements, ledger and VAT return in one system.";
+  "Bulk invoices for rentals, leases, Salik and transport contracts, UAE VAT on every line, credit notes, statements, ledger and VAT return in one system.";
 
 export const metadata: Metadata = {
   title: TITLE,

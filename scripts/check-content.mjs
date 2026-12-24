@@ -209,10 +209,22 @@ for (const p of SOLUTION_PAGES) {
   if (!webPage || webPage.url !== SITE + p || webPage.about?.["@id"] !== `${SITE}/platform#software`) problems.push("WebPage JSON-LD");
   if (!crumbs || crumbs.itemListElement.map((i) => i.name).join(" > ") !== `Home > Solutions > ${crumbs.itemListElement.at(-1)?.name}` || crumbs.itemListElement.length !== 3) problems.push("BreadcrumbList");
   if (m.title.length < 40 || m.title.length > 65) problems.push(`title length ${m.title.length}`);
-  if (m.description.length < 140 || m.description.length > 160) problems.push(`description length ${m.description.length}`);
+  if (m.description.length < 140 || m.description.length > 155) problems.push(`description length ${m.description.length}`);
   if (blocksHere.some((b) => ["Product", "Offer", "AggregateRating", "Review", "FAQPage", "HowTo"].includes(b["@type"]))) problems.push("disallowed JSON-LD type");
   log(`${p}: self canonical, indexable, WebPage + BreadcrumbList, title/description length`, problems.length === 0, problems.join("; "));
 }
+// Sitemap: every page listed once, each with a real lastmod date (from `updated` in lib/site.ts).
+const sitemapXml = await (await fetch(BASE + "/sitemap.xml")).text();
+const entries = [...sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({
+  path: (m[1].match(/<loc>([^<]*)<\/loc>/)?.[1] ?? "").replace(/^https?:\/\/[^/]+/, "") || "/",
+  lastmod: m[1].match(/<lastmod>([^<]*)<\/lastmod>/)?.[1] ?? "",
+}));
+const today = new Date().toISOString().slice(0, 10);
+const expected = PAGES.filter((p) => !["/privacy", "/terms", "/sitemap"].includes(p));
+const badDates = entries.filter((e) => !/^\d{4}-\d{2}-\d{2}/.test(e.lastmod) || e.lastmod.slice(0, 10) > today || e.lastmod.slice(0, 10) < "2025-12-01");
+const missing = expected.filter((p) => !entries.some((e) => e.path === p));
+log(`sitemap lists all ${expected.length} pages, each with a lastmod date`, badDates.length === 0 && missing.length === 0 && entries.length === expected.length,
+  [...badDates.map((e) => `${e.path} lastmod "${e.lastmod}"`), ...missing.map((p) => `${p} missing`), `${entries.length} entries`].join("; "));
 const moved = await fetch(BASE + "/fleet-leasing", { redirect: "manual" });
 const location = moved.headers.get("location") || "";
 log("/fleet-leasing answers exactly 301 to /solutions/fleet-leasing", moved.status === 301 && /\/solutions\/fleet-leasing$/.test(location),

@@ -22,9 +22,9 @@ import {
 // no IFRS 16, residual values, credit scoring, public online quotes, automatic revenue
 // recognition or sync to another ERP.
 const PATH = "/solutions/fleet-leasing";
-const TITLE = "Fleet & Vehicle Leasing Software | FleetArabia";
+const TITLE = "Fleet & Vehicle Leasing Software in the UAE | FleetArabia";
 const DESCRIPTION =
-  "Lease quotations with customer acceptance, conversion to agreements, recurring lease billing with VAT, replacement vehicles and workshop visits in one system.";
+  "Lease quotations with customer acceptance, conversion to agreements, recurring lease billing with UAE VAT, replacement vehicles and workshop visits.";
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -19,9 +19,9 @@ import appWorkshopQueue from "./_photos/app/workshop-pipeline.jpg";
 import appDriverTripSheet from "./_photos/app/driver-trip-sheet.jpg";
 
 // Photos are CC0 (free for business use, no credit needed). Sources: docs/photos.md.
-// Title from docs/seo/final-page-implementation-spec.md §7; description and canonical come from the root layout.
+// Title from docs/seo/final-page-implementation-spec.md §7, with "in the UAE" added 2026-12-24 for local searches; description and canonical come from the root layout.
 export const metadata: Metadata = {
-  title: "Car Rental, Leasing & Fleet Management Software | FleetArabia",
+  title: "Car Rental, Leasing & Fleet Software in the UAE | FleetArabia",
   openGraph: pageOpenGraph("/"),
 };
 

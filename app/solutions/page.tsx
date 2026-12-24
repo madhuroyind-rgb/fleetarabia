@@ -8,7 +8,7 @@ import { Globe, Handshake, Smartphone } from "lucide-react";
 export const metadata: Metadata = {
   title: "Fleet, Rental & Leasing Software Modules | FleetArabia",
   description:
-    "Rental, leasing, workshop, finance, CRM, procurement, HR and payroll modules on one cloud ERP. Start with one module, or run them together on the same data.",
+    "Rental, leasing, workshop, finance, CRM, procurement, HR and payroll modules on one cloud ERP. Start with one module, or run them all on the same data.",
   alternates: { canonical: "/solutions" },
   openGraph: pageOpenGraph("/solutions"),
 };

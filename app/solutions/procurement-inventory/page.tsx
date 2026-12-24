@@ -29,7 +29,7 @@ import {
 const PATH = "/solutions/procurement-inventory";
 const TITLE = "Procurement & Inventory Software, UAE | FleetArabia";
 const DESCRIPTION =
-  "Purchase requests, supplier quotations, LPOs, goods receipts, supplier invoices, vehicle purchase and stock by location, with approval limits, in one cloud ERP.";
+  "Purchase requests, supplier quotations, LPOs, goods receipts, supplier invoices, vehicle purchases and stock by location, with approval limits, in one ERP.";
 
 export const metadata: Metadata = {
   title: TITLE,

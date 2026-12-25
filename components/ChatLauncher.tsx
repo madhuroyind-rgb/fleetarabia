@@ -434,6 +434,17 @@ export default function ChatLauncher() {
                   ) : null}{" "}
                   or by email.
                 </BotBubble>
+                <BotBubble>
+                  You may also contact us on WhatsApp at{" "}
+                  <a href={whatsappHref(whatsappText)} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#087674] underline underline-offset-2">
+                    +971 58 586 8864<span className="sr-only"> (opens in a new tab)</span>
+                  </a>{" "}
+                  or by email at{" "}
+                  <a href="mailto:sales@fleetarabia.com" className="font-semibold text-[#087674] underline underline-offset-2">
+                    sales@fleetarabia.com
+                  </a>
+                  .
+                </BotBubble>
                 <div className="space-y-2 pl-9">
                   <a
                     href={whatsappHref(whatsappText)}
@@ -442,7 +453,7 @@ export default function ChatLauncher() {
                     className="flex items-center gap-2.5 rounded-xl bg-[#25D366] px-3.5 py-2.5 text-sm font-bold text-slate-950 shadow-sm hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
                   >
                     <WhatsAppIcon />
-                    Can&apos;t wait? Chat on WhatsApp now
+                    Chat on WhatsApp now
                     <span className="sr-only">(opens in a new tab)</span>
                   </a>
                   <Link

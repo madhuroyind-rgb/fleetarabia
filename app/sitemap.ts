@@ -7,7 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = SITE_ROUTES.filter(
     (route) => route.path !== "/privacy" && route.path !== "/terms" && route.path !== "/sitemap"
   ).map((route) => ({
-    url: `${SITE_URL}${route.path}`,
+    // Home is the bare origin, the same address Next.js writes in the home page's canonical tag
+    // (it always drops the trailing slash for "/"), so the sitemap and the canonical agree.
+    url: route.path === "/" ? SITE_URL : `${SITE_URL}${route.path}`,
     lastModified: route.updated,
     changeFrequency: (route.path === "/" ? "weekly" : "monthly") as "weekly" | "monthly",
     priority: route.path === "/" ? 1 : 0.7,

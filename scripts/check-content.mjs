@@ -230,6 +230,13 @@ const badDates = entries.filter((e) => !/^\d{4}-\d{2}-\d{2}/.test(e.lastmod) || 
 const missing = expected.filter((p) => !entries.some((e) => e.path === p));
 log(`sitemap lists all ${expected.length} pages, each with a lastmod date`, badDates.length === 0 && missing.length === 0 && entries.length === expected.length,
   [...badDates.map((e) => `${e.path} lastmod "${e.lastmod}"`), ...missing.map((p) => `${p} missing`), `${entries.length} entries`].join("; "));
+// Each sitemap address must be written exactly as the page's own canonical tag (home included).
+const locs = [...sitemapXml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+const locMismatch = locs.filter((loc) => {
+  const p = loc.replace(/^https?:\/\/[^/]+/, "") || "/";
+  return html[p] && meta[p].canonical !== loc;
+}).map((loc) => `${loc} vs canonical ${meta[loc.replace(/^https?:\/\/[^/]+/, "") || "/"].canonical}`);
+log("every sitemap address is written exactly as that page's canonical", locs.length > 0 && locMismatch.length === 0, locMismatch.join("; "));
 const moved = await fetch(BASE + "/fleet-leasing", { redirect: "manual" });
 const location = moved.headers.get("location") || "";
 log("/fleet-leasing answers exactly 301 to /solutions/fleet-leasing", moved.status === 301 && /\/solutions\/fleet-leasing$/.test(location),

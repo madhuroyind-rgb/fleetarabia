@@ -45,7 +45,7 @@ function Body({ spec }: { spec: HeroVisualSpec }) {
         <>
           <ol>
             {spec.steps.map((step, i) => (
-              <li key={step.label} className="relative flex gap-4 pb-5 last:pb-0">
+              <li key={step.label} className="relative flex gap-4 pb-3 last:pb-0">
                 {i < spec.steps.length - 1 && (
                   <span aria-hidden="true" className="absolute bottom-0 left-[17px] top-9 w-0.5 bg-[#087674]/25" />
                 )}

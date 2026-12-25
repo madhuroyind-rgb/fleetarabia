@@ -107,7 +107,7 @@ export default function EnterprisePage({
   return (
     <main className="bg-white text-slate-950">
       <section className="bg-[#065f5e] text-white">
-        <div className={photo ? "grid lg:grid-cols-[1.05fr_0.95fr]" : `grid items-center lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 ${WRAP}`}>
+        <div className={photo ? "grid lg:grid-cols-[1.05fr_0.95fr]" : `grid items-start lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 ${WRAP}`}>
           <div
             className={`px-5 pb-7 pt-8 sm:px-6 lg:py-12 ${
               photo ? `lg:flex lg:flex-col lg:justify-center lg:pr-12 ${HERO_TEXT_LEFT}` : "xl:px-0"

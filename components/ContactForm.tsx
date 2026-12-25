@@ -24,7 +24,7 @@ const inquiryAreas = [
 const trustPoints = [
   "A demo of the modules that fit you",
   "No obligation to buy",
-  "Response within 24 hours",
+  "A reply from our team, usually within one working day",
 ];
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -88,7 +88,7 @@ export default function ContactForm() {
               Thanks — your request is in
             </h2>
             <p className="mt-3 leading-relaxed text-slate-600">
-              Our team will reach out within 24 hours to schedule your demo. If it&apos;s
+              Our team will contact you soon to schedule your demo. If it&apos;s
               urgent, reach us directly at{" "}
               <a href="mailto:sales@fleetarabia.com" className="font-bold text-[#087674]">
                 sales@fleetarabia.com

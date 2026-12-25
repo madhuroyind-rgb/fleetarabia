@@ -4,45 +4,82 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import Link from "next/link";
 import { EMAIL_RE, normalizePhone } from "@/lib/phone";
 
-// "Talk to FleetArabia": a short chat that asks for name, email, mobile and topic one at a
-// time, then sends them to sales@ through app/api/chat-lead. WhatsApp and email stay one tap away.
+// "Talk to FleetArabia" (owner 2026-12-25): greets the visitor by the time of day, asks what they are
+// looking for (area, then option), lets them add a line, then asks name, email and mobile, and sends it
+// all to sales@ through app/api/chat-lead. WhatsApp and email stay one tap away. The live conversation
+// with a CRM agent comes once the FA CRM accepts chats from this site.
 
 const WHATSAPP_NUMBER = "971585868864";
 const whatsappHref = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
-const TOPICS = [
-  "Car rental",
-  "Leasing",
-  "Fleet management",
-  "Workshop",
-  "Chauffeur & limousine",
-  "Finance, HR or other modules",
+// "Support" is an existing customer asking for help (a ticket once the CRM link is on); the rest are sales.
+const AREAS = [
+  { value: "FleetArabia OneCloud ERP", label: "FleetArabia OneCloud ERP" },
+  { value: "Custom development", label: "Custom development" },
+  { value: "Infrastructure", label: "Infrastructure: Oracle OCI & network" },
+  { value: "Support", label: "Support for my FleetArabia system" },
 ];
 
-type Field = "name" | "email" | "phone" | "interest";
+const OPTIONS: Record<string, string[]> = {
+  "FleetArabia OneCloud ERP": [
+    "Car rental", "Leasing", "Workshop", "Driver management", "Fuel management", "Digital inspection",
+    "Chauffeur & limousine", "Finance & accounting", "HR & payroll", "CRM & sales", "Procurement & inventory",
+    "All modules",
+  ],
+  "Custom development": ["Website development", "Android app", "iOS app", "Integration with other systems", "Something else"],
+  Infrastructure: ["Oracle Cloud (OCI)", "Network", "Other infrastructure"],
+  Support: ["Login or access", "A screen or report", "Billing or invoices", "Something else"],
+};
+
+type Field = "area" | "option" | "details" | "name" | "email" | "phone";
 type Step = Field | "sending" | "done" | "error";
 type Answers = Partial<Record<Field, string>>;
 
-const ORDER: Field[] = ["name", "email", "phone", "interest"];
+const ORDER: Field[] = ["area", "option", "details", "name", "email", "phone"];
 const STORAGE_KEY = "fa-chat-lead";
 
 const firstName = (name = "") => name.split(/\s+/)[0] || name;
 
-function question(field: Field, answers: Answers) {
+// The visitor's own clock, read when the chat first opens.
+function greeting() {
+  const hour = new Date().getHours();
+  return hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+}
+
+function question(field: Field, answers: Answers, hello: string) {
   switch (field) {
+    case "area":
+      return `${hello}! Welcome to FleetArabia. How can I assist you today? Tell me what you're looking for.`;
+    case "option":
+      if (answers.area === "Custom development") return "Great. What would you like us to build?";
+      if (answers.area === "Infrastructure") return "Which infrastructure work do you need?";
+      if (answers.area === "Support") return "Sorry to hear you need help. What is it about?";
+      return "Great choice. Which part of FleetArabia OneCloud ERP interests you?";
+    case "details":
+      return answers.area === "Support"
+        ? "Please describe the problem in a few words."
+        : "Anything you'd like to add, such as your fleet size or what you need? You can skip this.";
     case "name":
-      return "Hi, welcome to FleetArabia. Leave your details and our sales team will contact you. What's your name?";
+      return "Thank you. So the right person can reach you, what's your name?";
     case "email":
       return `Nice to meet you, ${firstName(answers.name)}. What's your email address?`;
     case "phone":
       return "And your mobile number? We'll call or WhatsApp you on it.";
-    case "interest":
-      return "Last one: what would you like to talk about?";
   }
 }
 
-type TextField = Exclude<Field, "interest">;
+// How an answer shows in the visitor's bubble.
+function shown(field: Field, value: string) {
+  if (field === "area") return AREAS.find((a) => a.value === value)?.label ?? value;
+  if (field === "details" && !value) return "Nothing to add";
+  return value;
+}
+
+type TextField = "details" | "name" | "email" | "phone";
+const isTextField = (step: Step): step is TextField => step === "details" || step === "name" || step === "email" || step === "phone";
+
 const INPUTS: Record<TextField, { label: string; type: string; autoComplete: string; inputMode?: "email" | "tel"; placeholder: string; maxLength: number }> = {
+  details: { label: "Your message", type: "text", autoComplete: "off", placeholder: "Type a short message", maxLength: 1000 },
   name: { label: "Your name", type: "text", autoComplete: "name", placeholder: "Your full name", maxLength: 120 },
   email: { label: "Your email", type: "email", autoComplete: "email", inputMode: "email", placeholder: "name@company.com", maxLength: 200 },
   phone: { label: "Your mobile number", type: "tel", autoComplete: "tel", inputMode: "tel", placeholder: "+971 50 123 4567", maxLength: 40 },
@@ -50,6 +87,7 @@ const INPUTS: Record<TextField, { label: string; type: string; autoComplete: str
 
 function validate(field: TextField, value: string): { value?: string; error?: string } {
   const v = value.trim();
+  if (field === "details") return v.length >= 2 ? { value: v } : { error: "Please type a few words, or choose Skip." };
   if (field === "name") return v.length >= 2 ? { value: v } : { error: "Please type your name." };
   if (field === "email") return EMAIL_RE.test(v) ? { value: v } : { error: "That email doesn't look right. Please check it." };
   const phone = normalizePhone(v);
@@ -107,7 +145,8 @@ export default function ChatLauncher() {
   const restored = useRef(false);
   const [lift, setLift] = useState<CSSProperties>();
 
-  const [step, setStep] = useState<Step>("name");
+  const [step, setStep] = useState<Step>("area");
+  const [hello, setHello] = useState("Hello");
   const [answers, setAnswers] = useState<Answers>({});
   const [draft, setDraft] = useState("");
   const [fieldError, setFieldError] = useState("");
@@ -176,6 +215,7 @@ export default function ChatLauncher() {
     // A visitor who already sent their details this visit sees the thank-you, not the questions again.
     if (!open && !restored.current) {
       restored.current = true;
+      setHello(greeting());
       try {
         const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null") as Answers | null;
         if (saved?.name) {
@@ -223,29 +263,30 @@ export default function ChatLauncher() {
     }
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (step !== "name" && step !== "email" && step !== "phone") return;
-    const result = validate(step, draft);
-    if (result.error) return setFieldError(result.error);
+  // Record an answer and move to the first question still open; with none left, send.
+  function advance(field: Field, value: string) {
+    const next: Answers = { ...answers, [field]: value };
+    if (field === "area" && value !== answers.area) delete next.option; // options belong to the area
+    setAnswers(next);
     setFieldError("");
-    setAnswers((a) => ({ ...a, [step]: result.value }));
-    // After editing an earlier answer, jump to the first question still unanswered.
-    const next = ORDER.find((f, i) => i > ORDER.indexOf(step) && !answers[f]) ?? "interest";
-    setDraft(next === "interest" ? "" : answers[next] ?? "");
-    setStep(next);
+    setDraft("");
+    const nextField = ORDER.find((f) => next[f] === undefined);
+    if (!nextField) return void send(next);
+    setStep(nextField);
     pause();
   }
 
-  function pickTopic(topic: string) {
-    const final = { ...answers, interest: topic };
-    setAnswers(final);
-    void send(final);
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!isTextField(step)) return;
+    const result = validate(step, draft);
+    if (result.error) return setFieldError(result.error);
+    advance(step, result.value ?? "");
   }
 
   function edit(field: Field) {
     setStep(field);
-    setDraft(field === "interest" ? "" : answers[field] ?? "");
+    setDraft(isTextField(field) ? answers[field] ?? "" : "");
     setFieldError("");
     setTyping(false);
   }
@@ -260,16 +301,18 @@ export default function ChatLauncher() {
     setDraft("");
     setFieldError("");
     setSendError("");
-    setStep("name");
+    setStep("area");
   }
 
   const current = ORDER.indexOf(step as Field);
   const reached = current === -1 ? ORDER.length : current; // questions before this one are answered
   const canEdit = step !== "sending" && step !== "done";
-  const inputSpec = step === "name" || step === "email" || step === "phone" ? INPUTS[step] : null;
+  const inputSpec = isTextField(step) ? INPUTS[step] : null;
+  const topic = answers.option && answers.option !== "Something else" ? answers.option : answers.area;
   const whatsappText = answers.name
-    ? `Hi, I'm ${answers.name}. I just left my details on the FleetArabia website${answers.interest ? ` about ${answers.interest.toLowerCase()}` : ""}.`
+    ? `Hi, I'm ${answers.name}. I just left my details on the FleetArabia website${topic ? ` about ${topic}` : ""}.`
     : "Hi, I'd like to know more about FleetArabia.";
+  const chips = step === "area" ? AREAS : step === "option" ? (OPTIONS[answers.area ?? ""] ?? []).map((o) => ({ value: o, label: o })) : [];
 
   return (
     // flex-col-reverse: the toggle comes first in the DOM, so Tab moves from it straight
@@ -318,7 +361,7 @@ export default function ChatLauncher() {
               </span>
               <div className="min-w-0">
                 <p className="text-lg font-black leading-tight tracking-tight text-white">Talk to FleetArabia</p>
-                <p className="text-[13px] text-white/90">Leave your details and we&apos;ll call you back</p>
+                <p className="text-[13px] text-white/90">Sales and support · We&apos;ll get back to you</p>
               </div>
             </div>
           </div>
@@ -328,21 +371,21 @@ export default function ChatLauncher() {
               const answer = i < reached ? answers[field] : undefined;
               return (
                 <div key={field} className="space-y-3">
-                  {i === reached && typing ? <Typing /> : <BotBubble>{question(field, answers)}</BotBubble>}
-                  {answer && (
+                  {i === reached && typing ? <Typing /> : <BotBubble>{question(field, answers, hello)}</BotBubble>}
+                  {answer !== undefined && (
                     <div className="flex justify-end">
                       {canEdit ? (
                         <button
                           type="button"
                           onClick={() => edit(field)}
-                          aria-label={`${answer}. Change this answer`}
+                          aria-label={`${shown(field, answer)}. Change this answer`}
                           className="group max-w-[85%] rounded-2xl rounded-br-md bg-[#087674] px-3.5 py-2.5 text-left text-sm text-white shadow-sm hover:bg-[#065f5e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-2"
                         >
-                          <span className="break-words">{answer}</span>
+                          <span className="break-words">{shown(field, answer)}</span>
                           <span className="ml-2 text-xs text-cyan-100 underline-offset-2 group-hover:underline">Change</span>
                         </button>
                       ) : (
-                        <p className="max-w-[85%] break-words rounded-2xl rounded-br-md bg-[#087674] px-3.5 py-2.5 text-sm text-white shadow-sm">{answer}</p>
+                        <p className="max-w-[85%] break-words rounded-2xl rounded-br-md bg-[#087674] px-3.5 py-2.5 text-sm text-white shadow-sm">{shown(field, answer)}</p>
                       )}
                     </div>
                   )}
@@ -350,18 +393,30 @@ export default function ChatLauncher() {
               );
             })}
 
-            {step === "interest" && !typing && (
+            {chips.length > 0 && !typing && (
               <div className="flex flex-wrap gap-2 pl-9">
-                {TOPICS.map((topic) => (
+                {chips.map((chip) => (
                   <button
-                    key={topic}
+                    key={chip.value}
                     type="button"
-                    onClick={() => pickTopic(topic)}
-                    className="rounded-full border border-[#087674]/40 bg-white px-3 py-1.5 text-[13px] font-semibold text-[#065f5e] transition hover:border-[#087674] hover:bg-[#087674] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-1 motion-reduce:transition-none"
+                    onClick={() => advance(step as Field, chip.value)}
+                    className="rounded-full border border-[#087674]/40 bg-white px-3 py-1.5 text-left text-[13px] font-semibold text-[#065f5e] transition hover:border-[#087674] hover:bg-[#087674] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-1 motion-reduce:transition-none"
                   >
-                    {topic}
+                    {chip.label}
                   </button>
                 ))}
+              </div>
+            )}
+
+            {step === "details" && !typing && (
+              <div className="pl-9">
+                <button
+                  type="button"
+                  onClick={() => advance("details", "")}
+                  className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[13px] font-semibold text-slate-700 hover:border-[#087674] hover:text-[#065f5e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-1"
+                >
+                  Skip
+                </button>
               </div>
             )}
 
@@ -370,7 +425,8 @@ export default function ChatLauncher() {
             {step === "done" && (
               <>
                 <BotBubble>
-                  Thank you, {firstName(answers.name)}. Your details are with our sales team, and we&apos;ll contact you
+                  Thank you, {firstName(answers.name)}.{" "}
+                  {answers.area === "Support" ? "Your support request is with our team" : "Your enquiry is with our sales team"}, and we&apos;ll contact you
                   {answers.phone ? (
                     <>
                       {" "}on <span className="font-semibold">{answers.phone}</span>

@@ -24,13 +24,13 @@ export default function ContactPage() {
       description="Whether it's rental, leasing, transport, workshop or billing, tell us what you're working on and we'll help you find the right starting point."
       primaryCta={{ label: "Book a Demo", href: "/contact#demo-form" }}
       secondaryCta={{ label: "Email Us", href: "mailto:sales@fleetarabia.com" }}
-      proofPoints={["Offices in UAE & India", "Free Demo", "24-Hour Response"]}
+      proofPoints={["Offices in UAE & India", "Free Demo", "Quick Reply"]}
       visual={{
         kind: "flow",
         caption: "What happens next",
         steps: [
           { label: "Tell us about your operation", detail: "Use the form below or email sales@fleetarabia.com", icon: Send },
-          { label: "We reply within 24 hours", detail: "From our team in Dubai or Patna", icon: Clock },
+          { label: "We reply as soon as we can", detail: "From our team in Dubai or Patna", icon: Clock },
           { label: "A demo of the modules that fit you", detail: "Free, with no obligation to buy", icon: Presentation },
         ],
       }}

@@ -3,10 +3,10 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { EMAIL_RE, normalizePhone } from "@/lib/phone";
 
-// The "Talk to FleetArabia" chat (components/ChatLauncher.tsx): name, email and mobile,
-// plus what the visitor wants to talk about. Sent to sales@ like the contact form, and
-// (owner 2026-12-25) made a lead in the FleetArabia CRM, company 6, at the same time.
-const MAX_LENGTH = { name: 120, email: 200, phone: 40, interest: 80, page: 200 };
+// The "Talk to FleetArabia" chat (components/ChatLauncher.tsx): what the visitor is looking for
+// (area + option + optional details), then name, email and mobile. Sent to sales@ like the contact
+// form, and (owner 2026-12-25) made a lead in the FleetArabia CRM, company 6, at the same time.
+const MAX_LENGTH = { name: 120, email: 200, phone: 40, area: 80, option: 80, details: 1000, page: 200 };
 
 // Best-effort, per-instance throttle, the same as app/api/contact/route.ts.
 const RATE_LIMIT = 5;
@@ -28,7 +28,11 @@ function isRateLimited(ip: string) {
 
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
-type Chat = { name: string; email: string; phone: string; interest: string; page: string };
+// kind: "Support" is an existing customer asking for help; every other area is a sales enquiry.
+type Chat = { name: string; email: string; phone: string; area: string; option: string; details: string; page: string; kind: "SALES" | "SUPPORT" };
+
+// One line for the CRM's message field and the email subject, e.g. "SALES: FleetArabia OneCloud ERP / Fuel management".
+const topicOf = (chat: Chat) => `${chat.kind}: ${[chat.area, chat.option].filter(Boolean).join(" / ") || "General"}`;
 
 // The FleetArabia CRM's web form address, with its secret account code, set in Hostinger as
 // FA_CRM_WEBFORM_URL. Not set: the chat only emails, as before. The CRM makes the lead and
@@ -45,7 +49,7 @@ async function sendToCrm(chat: Chat): Promise<boolean> {
         name: chat.name,
         email: chat.email,
         mobile: chat.phone,
-        message: chat.interest || "General",
+        message: [topicOf(chat), chat.details].filter(Boolean).join(" — "),
         landing_page: chat.page,
         source: "WEBSITE",
         medium: "chat",
@@ -76,12 +80,15 @@ async function sendEmail(chat: Chat): Promise<boolean> {
     from: `FleetArabia Website <${fromEmail}>`,
     to: [toEmail],
     replyTo: chat.email,
-    subject: `Website Chat: ${chat.interest || "General"} — ${chat.name}`,
+    subject: `Website Chat ${topicOf(chat)} — ${chat.name}`,
     text: [
       `Name: ${chat.name}`,
       `Email: ${chat.email}`,
       `Mobile: ${chat.phone}`,
-      `Interested in: ${chat.interest || "Not chosen"}`,
+      `Type: ${chat.kind === "SUPPORT" ? "Support request (existing customer)" : "Sales enquiry"}`,
+      `Looking for: ${chat.area || "Not chosen"}`,
+      `Option: ${chat.option || "Not chosen"}`,
+      `Details: ${chat.details || "None given"}`,
       `Page: ${chat.page || "N/A"}`,
       "",
       "Sent from the Talk to FleetArabia chat on www.fleetarabia.com.",
@@ -116,7 +123,9 @@ export async function POST(request: Request) {
   const name = text(body.name);
   const email = text(body.email);
   const rawPhone = text(body.phone);
-  const interest = text(body.interest);
+  const area = text(body.area);
+  const option = text(body.option);
+  const details = text(body.details);
   const page = text(body.page);
 
   // Honeypot field: real users never fill this in, bots often do.
@@ -129,7 +138,9 @@ export async function POST(request: Request) {
     name.length > MAX_LENGTH.name ||
     email.length > MAX_LENGTH.email ||
     rawPhone.length > MAX_LENGTH.phone ||
-    interest.length > MAX_LENGTH.interest ||
+    area.length > MAX_LENGTH.area ||
+    option.length > MAX_LENGTH.option ||
+    details.length > MAX_LENGTH.details ||
     page.length > MAX_LENGTH.page
   ) {
     return NextResponse.json({ ok: false, error: "One of your answers is too long. Please shorten it." }, { status: 400 });
@@ -143,7 +154,7 @@ export async function POST(request: Request) {
   }
 
   // Both at once: the visitor is told it worked when either the CRM or sales@ has the chat.
-  const chat: Chat = { name, email, phone, interest, page };
+  const chat: Chat = { name, email, phone, area, option, details, page, kind: area === "Support" ? "SUPPORT" : "SALES" };
   const [inCrm, emailed] = await Promise.all([sendToCrm(chat), sendEmail(chat)]);
   if (!inCrm && !emailed) {
     return NextResponse.json(

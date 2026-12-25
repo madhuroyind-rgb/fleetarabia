@@ -153,3 +153,9 @@ a {
     bottom: 9rem; /* bar is ~133px tall on phones; leaves ~11px of air */
   }
 }
+
+/* Website chat (components/ChatLauncher.tsx): each new message slides in. */
+@keyframes fa-bubble {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}

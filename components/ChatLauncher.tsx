@@ -1,79 +1,98 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
+import { EMAIL_RE, normalizePhone } from "@/lib/phone";
 
-const whatsappMessage = encodeURIComponent(
-  "Hi, I'd like to know more about FleetArabia."
-);
+// "Talk to FleetArabia": a short chat that asks for name, email, mobile and topic one at a
+// time, then sends them to sales@ through app/api/chat-lead. WhatsApp and email stay one tap away.
 
-const quickLinks = [
-  {
-    label: "Chat on WhatsApp",
-    sub: "+971 58 586 8864",
-    href: `https://wa.me/971585868864?text=${whatsappMessage}`,
-    external: true,
-    icon: (
-      <svg viewBox="0 0 32 32" className="h-6 w-6" fill="currentColor">
-        <path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.34.653 4.53 1.786 6.396L4 29l7.822-1.749A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3zm0 21.818a9.78 9.78 0 0 1-4.986-1.365l-.358-.213-4.64 1.037 1.06-4.522-.234-.372A9.77 9.77 0 0 1 5.273 15c0-5.928 4.8-10.727 10.728-10.727S26.727 9.072 26.727 15 21.929 24.818 16.001 24.818zm5.94-7.86c-.324-.163-1.918-.946-2.215-1.054-.297-.108-.513-.163-.729.163-.216.325-.837 1.054-1.026 1.271-.189.216-.378.244-.702.081-.324-.163-1.368-.504-2.606-1.607-.963-.859-1.613-1.92-1.802-2.245-.189-.325-.02-.5.143-.663.146-.146.324-.379.486-.568.162-.19.216-.325.324-.542.108-.216.054-.406-.027-.568-.081-.163-.729-1.755-.999-2.404-.263-.632-.53-.546-.729-.556l-.621-.011a1.19 1.19 0 0 0-.864.406c-.297.325-1.134 1.108-1.134 2.702s1.161 3.135 1.323 3.351c.162.216 2.286 3.492 5.539 4.897.774.334 1.377.534 1.847.683.776.247 1.483.212 2.041.129.623-.093 1.918-.784 2.188-1.541.27-.758.27-1.407.189-1.542-.081-.135-.297-.216-.621-.379z" />
-      </svg>
-    ),
-    iconBg: "bg-[#25D366] ring-[#25D366]/15",
-  },
-  {
-    label: "Email Us",
-    sub: "sales@fleetarabia.com",
-    href: "mailto:sales@fleetarabia.com",
-    external: true,
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3 6.75A2.25 2.25 0 0 1 5.25 4.5h13.5A2.25 2.25 0 0 1 21 6.75v10.5A2.25 2.25 0 0 1 18.75 19.5H5.25A2.25 2.25 0 0 1 3 17.25V6.75Z" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="m3.5 7 8 6 8-6" />
-      </svg>
-    ),
-    iconBg: "bg-gradient-to-br from-cyan-500 to-blue-600 ring-blue-600/15",
-  },
-  {
-    label: "Book a Demo",
-    sub: "Fill out our quick form",
-    href: "/contact#demo-form",
-    external: false,
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z" />
-      </svg>
-    ),
-    iconBg: "bg-[#087674] ring-[#087674]/15",
-  },
+const WHATSAPP_NUMBER = "971585868864";
+const whatsappHref = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+const TOPICS = [
+  "Car rental",
+  "Leasing",
+  "Fleet management",
+  "Workshop",
+  "Chauffeur & limousine",
+  "Finance, HR or other modules",
 ];
 
-const rowClass =
-  "group flex min-h-16 items-center gap-3.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 [@media(max-height:640px)]:min-h-12 [@media(max-height:640px)]:py-2 transition hover:border-cyan-300 hover:bg-cyan-50/50 hover:shadow-md hover:shadow-cyan-900/5 focus-visible:border-[#087674] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-2 motion-reduce:transition-none";
+type Field = "name" | "email" | "phone" | "interest";
+type Step = Field | "sending" | "done" | "error";
+type Answers = Partial<Record<Field, string>>;
 
-function RowContent({ item }: { item: (typeof quickLinks)[number] }) {
+const ORDER: Field[] = ["name", "email", "phone", "interest"];
+const STORAGE_KEY = "fa-chat-lead";
+
+const firstName = (name = "") => name.split(/\s+/)[0] || name;
+
+function question(field: Field, answers: Answers) {
+  switch (field) {
+    case "name":
+      return "Hi, welcome to FleetArabia. Leave your details and our sales team will contact you. What's your name?";
+    case "email":
+      return `Nice to meet you, ${firstName(answers.name)}. What's your email address?`;
+    case "phone":
+      return "And your mobile number? We'll call or WhatsApp you on it.";
+    case "interest":
+      return "Last one: what would you like to talk about?";
+  }
+}
+
+type TextField = Exclude<Field, "interest">;
+const INPUTS: Record<TextField, { label: string; type: string; autoComplete: string; inputMode?: "email" | "tel"; placeholder: string; maxLength: number }> = {
+  name: { label: "Your name", type: "text", autoComplete: "name", placeholder: "Your full name", maxLength: 120 },
+  email: { label: "Your email", type: "email", autoComplete: "email", inputMode: "email", placeholder: "name@company.com", maxLength: 200 },
+  phone: { label: "Your mobile number", type: "tel", autoComplete: "tel", inputMode: "tel", placeholder: "+971 50 123 4567", maxLength: 40 },
+};
+
+function validate(field: TextField, value: string): { value?: string; error?: string } {
+  const v = value.trim();
+  if (field === "name") return v.length >= 2 ? { value: v } : { error: "Please type your name." };
+  if (field === "email") return EMAIL_RE.test(v) ? { value: v } : { error: "That email doesn't look right. Please check it." };
+  const phone = normalizePhone(v);
+  return phone ? { value: phone } : { error: "Please type a mobile number with its country code, for example +971 50 123 4567." };
+}
+
+function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
-    <>
-      <span
-        aria-hidden="true"
-        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white shadow-sm ring-4 ${item.iconBg}`}
-      >
-        {item.icon}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm font-bold text-slate-900">{item.label}</span>
-        <span className="block truncate text-xs text-slate-600">{item.sub}</span>
-      </span>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 20 20"
-        className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#087674] group-focus-visible:translate-x-0.5 group-focus-visible:text-[#087674] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-focus-visible:translate-x-0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-      >
-        <path strokeLinecap="round" strokeLinejoin="round" d="m7.5 4.5 5.5 5.5-5.5 5.5" />
-      </svg>
-    </>
+    <svg aria-hidden="true" viewBox="0 0 32 32" className={className} fill="currentColor">
+      <path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.34.653 4.53 1.786 6.396L4 29l7.822-1.749A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3zm0 21.818a9.78 9.78 0 0 1-4.986-1.365l-.358-.213-4.64 1.037 1.06-4.522-.234-.372A9.77 9.77 0 0 1 5.273 15c0-5.928 4.8-10.727 10.728-10.727S26.727 9.072 26.727 15 21.929 24.818 16.001 24.818zm5.94-7.86c-.324-.163-1.918-.946-2.215-1.054-.297-.108-.513-.163-.729.163-.216.325-.837 1.054-1.026 1.271-.189.216-.378.244-.702.081-.324-.163-1.368-.504-2.606-1.607-.963-.859-1.613-1.92-1.802-2.245-.189-.325-.02-.5.143-.663.146-.146.324-.379.486-.568.162-.19.216-.325.324-.542.108-.216.054-.406-.027-.568-.081-.163-.729-1.755-.999-2.404-.263-.632-.53-.546-.729-.556l-.621-.011a1.19 1.19 0 0 0-.864.406c-.297.325-1.134 1.108-1.134 2.702s1.161 3.135 1.323 3.351c.162.216 2.286 3.492 5.539 4.897.774.334 1.377.534 1.847.683.776.247 1.483.212 2.041.129.623-.093 1.918-.784 2.188-1.541.27-.758.27-1.407.189-1.542-.081-.135-.297-.216-.621-.379z" />
+    </svg>
+  );
+}
+
+function Avatar() {
+  return (
+    <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#087674] text-[11px] font-black text-white">
+      FA
+    </span>
+  );
+}
+
+function BotBubble({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex items-end gap-2 motion-safe:animate-[fa-bubble_0.25s_ease-out]">
+      <Avatar />
+      <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-800 shadow-sm ring-1 ring-slate-200">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function Typing() {
+  return (
+    <div className="flex items-end gap-2">
+      <Avatar />
+      <div className="flex gap-1 rounded-2xl rounded-bl-md bg-white px-3.5 py-3.5 shadow-sm ring-1 ring-slate-200" role="status" aria-label="FleetArabia is typing">
+        {[0, 1, 2].map((i) => (
+          <span key={i} className="h-1.5 w-1.5 rounded-full bg-slate-400 motion-safe:animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -82,7 +101,19 @@ export default function ChatLauncher() {
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const logRef = useRef<HTMLDivElement>(null);
+  const typingTimer = useRef<number | undefined>(undefined);
+  const restored = useRef(false);
   const [lift, setLift] = useState<CSSProperties>();
+
+  const [step, setStep] = useState<Step>("name");
+  const [answers, setAnswers] = useState<Answers>({});
+  const [draft, setDraft] = useState("");
+  const [fieldError, setFieldError] = useState("");
+  const [sendError, setSendError] = useState("");
+  const [typing, setTyping] = useState(false);
+  const [website, setWebsite] = useState(""); // honeypot, left empty by real users
 
   // Tablets (640-1023px): the cookie bar (components/AnalyticsConsent.tsx) spans the
   // width beside this button, so an open panel would cover it. Phones are handled by
@@ -130,17 +161,127 @@ export default function ChatLauncher() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  useEffect(() => () => window.clearTimeout(typingTimer.current), []);
+
+  // Keep the newest message in view, and put the cursor in the box (not on touch screens,
+  // where focusing would throw the keyboard up before the visitor has read the question).
+  useEffect(() => {
+    if (!open) return;
+    const log = logRef.current;
+    if (log) log.scrollTop = log.scrollHeight;
+    if (!typing && window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus();
+  }, [open, step, typing, fieldError, sendError]);
+
+  function toggle() {
+    // A visitor who already sent their details this visit sees the thank-you, not the questions again.
+    if (!open && !restored.current) {
+      restored.current = true;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null") as Answers | null;
+        if (saved?.name) {
+          setAnswers(saved);
+          setStep("done");
+        }
+      } catch {
+        // storage blocked: start fresh
+      }
+    }
+    setOpen((v) => !v);
+  }
+
+  function pause() {
+    window.clearTimeout(typingTimer.current);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setTyping(true);
+    typingTimer.current = window.setTimeout(() => setTyping(false), 550);
+  }
+
+  async function send(final: Answers) {
+    setStep("sending");
+    setSendError("");
+    try {
+      const response = await fetch("/api/chat-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...final, page: window.location.pathname, website }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) {
+        setSendError(data.error || "Something went wrong. Please try again.");
+        setStep("error");
+        return;
+      }
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(final));
+      } catch {
+        // storage blocked: the thank-you simply won't survive a reload
+      }
+      setStep("done");
+    } catch {
+      setSendError("Network problem. Please check your connection and try again.");
+      setStep("error");
+    }
+  }
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (step !== "name" && step !== "email" && step !== "phone") return;
+    const result = validate(step, draft);
+    if (result.error) return setFieldError(result.error);
+    setFieldError("");
+    setAnswers((a) => ({ ...a, [step]: result.value }));
+    // After editing an earlier answer, jump to the first question still unanswered.
+    const next = ORDER.find((f, i) => i > ORDER.indexOf(step) && !answers[f]) ?? "interest";
+    setDraft(next === "interest" ? "" : answers[next] ?? "");
+    setStep(next);
+    pause();
+  }
+
+  function pickTopic(topic: string) {
+    const final = { ...answers, interest: topic };
+    setAnswers(final);
+    void send(final);
+  }
+
+  function edit(field: Field) {
+    setStep(field);
+    setDraft(field === "interest" ? "" : answers[field] ?? "");
+    setFieldError("");
+    setTyping(false);
+  }
+
+  function restart() {
+    try {
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+    setAnswers({});
+    setDraft("");
+    setFieldError("");
+    setSendError("");
+    setStep("name");
+  }
+
+  const current = ORDER.indexOf(step as Field);
+  const reached = current === -1 ? ORDER.length : current; // questions before this one are answered
+  const canEdit = step !== "sending" && step !== "done";
+  const inputSpec = step === "name" || step === "email" || step === "phone" ? INPUTS[step] : null;
+  const whatsappText = answers.name
+    ? `Hi, I'm ${answers.name}. I just left my details on the FleetArabia website${answers.interest ? ` about ${answers.interest.toLowerCase()}` : ""}.`
+    : "Hi, I'd like to know more about FleetArabia.";
+
   return (
     // flex-col-reverse: the toggle comes first in the DOM, so Tab moves from it straight
-    // into the options, while the panel still sits visually above it. The wrapper is as
+    // into the panel, while the panel still sits visually above it. The wrapper is as
     // wide as the panel, so it ignores the pointer; only the button and panel take clicks
     // (otherwise its empty corner beside the button swallows cookie-bar clicks).
     <div ref={rootRef} data-chat-launcher="" className="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col-reverse items-end">
       <button
         ref={buttonRef}
         type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Close contact options" : "Open contact options"}
+        onClick={toggle}
+        aria-label={open ? "Close the FleetArabia chat" : "Talk to FleetArabia"}
         aria-expanded={open}
         aria-controls={open ? "chat-launcher-panel" : undefined}
         className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 text-white shadow-lg shadow-cyan-500/40 ring-1 ring-white/25 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
@@ -158,52 +299,224 @@ export default function ChatLauncher() {
 
       {open && (
         // Phones: globals.css lifts the launcher to bottom: 9rem while the cookie bar
-        // shows, so the panel's height cap grows by the same amount there.
+        // shows, so the panel's height cap shrinks by the same amount there.
+        // The panel grows with the conversation up to that cap; then the messages scroll.
         <div
           id="chat-launcher-panel"
           ref={panelRef}
+          role="dialog"
+          aria-label="Talk to FleetArabia"
           style={lift}
-          className="pointer-events-auto mb-3 flex max-h-[calc(100dvh-7rem)] w-[min(21.5rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl bg-white shadow-[0_24px_60px_-12px_rgba(4,17,36,0.45)] ring-1 ring-slate-900/10 motion-safe:transition motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:translate-y-2 motion-safe:starting:opacity-0 max-sm:[body:has([data-consent-bar])_&]:max-h-[calc(100dvh-15rem)]"
+          className="pointer-events-auto mb-3 flex max-h-[min(34rem,calc(100dvh-7rem))] w-[min(23rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl bg-white shadow-[0_24px_60px_-12px_rgba(4,17,36,0.45)] ring-1 ring-slate-900/10 motion-safe:transition motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:translate-y-2 motion-safe:starting:opacity-0 max-sm:[body:has([data-consent-bar])_&]:max-h-[calc(100dvh-15rem)]"
         >
-          <div className="relative shrink-0 overflow-hidden bg-[linear-gradient(135deg,#087674_0%,#0e7490_55%,#1d4ed8_100%)] px-5 pb-5 pt-5 [@media(max-height:640px)]:pb-4 [@media(max-height:640px)]:pt-4">
+          <div className="relative shrink-0 overflow-hidden bg-[linear-gradient(135deg,#087674_0%,#0e7490_55%,#1d4ed8_100%)] px-5 py-4">
             <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-cyan-300/20 blur-2xl" />
             <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 right-10 h-28 w-28 rounded-full border border-white/15" />
-            <span aria-hidden="true" className="pointer-events-none absolute -bottom-10 right-16 h-16 w-16 rounded-full border border-white/10" />
-            <p className="relative text-[11px] font-bold uppercase tracking-[0.22em] text-cyan-100">
-              Get in touch
-            </p>
-            <p className="relative mt-1.5 text-lg font-black [@media(max-height:640px)]:mt-1 tracking-tight text-white">
-              Talk to FleetArabia
-            </p>
-            <p className="relative mt-1 text-sm text-white/90 [@media(max-height:640px)]:mt-0.5">
-              Pick how you&apos;d like to reach us.
-            </p>
+            <div className="relative flex items-center gap-3">
+              <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-sm font-black text-white ring-1 ring-white/30">
+                FA
+              </span>
+              <div className="min-w-0">
+                <p className="text-lg font-black leading-tight tracking-tight text-white">Talk to FleetArabia</p>
+                <p className="text-[13px] text-white/90">Leave your details and we&apos;ll call you back</p>
+              </div>
+            </div>
           </div>
 
-          <div className="space-y-2.5 overflow-y-auto bg-slate-50/70 p-3 [@media(max-height:640px)]:space-y-2 [@media(max-height:640px)]:p-2.5">
-            {quickLinks.map((item) =>
-              item.external ? (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target={item.href.startsWith("http") ? "_blank" : undefined}
-                  rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className={rowClass}
-                >
-                  <RowContent item={item} />
-                  {item.href.startsWith("http") && <span className="sr-only">(opens in a new tab)</span>}
-                </a>
-              ) : (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={rowClass}
-                >
-                  <RowContent item={item} />
-                </Link>
-              )
+          <div ref={logRef} role="log" aria-live="polite" className="min-h-0 flex-auto space-y-3 overflow-y-auto bg-slate-50 px-3.5 py-4">
+            {ORDER.slice(0, Math.min(reached + 1, ORDER.length)).map((field, i) => {
+              const answer = i < reached ? answers[field] : undefined;
+              return (
+                <div key={field} className="space-y-3">
+                  {i === reached && typing ? <Typing /> : <BotBubble>{question(field, answers)}</BotBubble>}
+                  {answer && (
+                    <div className="flex justify-end">
+                      {canEdit ? (
+                        <button
+                          type="button"
+                          onClick={() => edit(field)}
+                          aria-label={`${answer}. Change this answer`}
+                          className="group max-w-[85%] rounded-2xl rounded-br-md bg-[#087674] px-3.5 py-2.5 text-left text-sm text-white shadow-sm hover:bg-[#065f5e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-2"
+                        >
+                          <span className="break-words">{answer}</span>
+                          <span className="ml-2 text-xs text-cyan-100 underline-offset-2 group-hover:underline">Change</span>
+                        </button>
+                      ) : (
+                        <p className="max-w-[85%] break-words rounded-2xl rounded-br-md bg-[#087674] px-3.5 py-2.5 text-sm text-white shadow-sm">{answer}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {step === "interest" && !typing && (
+              <div className="flex flex-wrap gap-2 pl-9">
+                {TOPICS.map((topic) => (
+                  <button
+                    key={topic}
+                    type="button"
+                    onClick={() => pickTopic(topic)}
+                    className="rounded-full border border-[#087674]/40 bg-white px-3 py-1.5 text-[13px] font-semibold text-[#065f5e] transition hover:border-[#087674] hover:bg-[#087674] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-1 motion-reduce:transition-none"
+                  >
+                    {topic}
+                  </button>
+                ))}
+              </div>
             )}
+
+            {step === "sending" && <Typing />}
+
+            {step === "done" && (
+              <>
+                <BotBubble>
+                  Thank you, {firstName(answers.name)}. Your details are with our sales team, and we&apos;ll contact you
+                  {answers.phone ? (
+                    <>
+                      {" "}on <span className="font-semibold">{answers.phone}</span>
+                    </>
+                  ) : null}{" "}
+                  or by email.
+                </BotBubble>
+                <div className="space-y-2 pl-9">
+                  <a
+                    href={whatsappHref(whatsappText)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2.5 rounded-xl bg-[#25D366] px-3.5 py-2.5 text-sm font-bold text-slate-950 shadow-sm hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+                  >
+                    <WhatsAppIcon />
+                    Can&apos;t wait? Chat on WhatsApp now
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                  <Link
+                    href="/contact#demo-form"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 hover:border-[#087674] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-2"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 text-[#087674]" fill="none" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z" />
+                    </svg>
+                    Book a demo
+                  </Link>
+                  <button type="button" onClick={restart} className="px-1 py-1 text-xs font-semibold text-slate-700 underline underline-offset-2 hover:text-[#087674]">
+                    Send different details
+                  </button>
+                </div>
+              </>
+            )}
+
+            {step === "error" && (
+              <>
+                <BotBubble>
+                  <span className="font-semibold text-red-700">{sendError}</span>
+                </BotBubble>
+                <div className="flex flex-wrap gap-2 pl-9">
+                  <button
+                    type="button"
+                    onClick={() => void send(answers)}
+                    className="rounded-full bg-[#087674] px-3.5 py-1.5 text-[13px] font-bold text-white hover:bg-[#065f5e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-1"
+                  >
+                    Try again
+                  </button>
+                  <a
+                    href={whatsappHref(whatsappText)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full bg-[#25D366] px-3.5 py-1.5 text-[13px] font-bold text-slate-950 hover:brightness-95"
+                  >
+                    WhatsApp us<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="shrink-0 border-t border-slate-200 bg-white px-3.5 pb-3 pt-3">
+            {inputSpec && (
+              <form onSubmit={submit} noValidate className="relative">
+                <div className="flex items-center gap-2">
+                  <label htmlFor="fa-chat-input" className="sr-only">
+                    {inputSpec.label}
+                  </label>
+                  <input
+                    ref={inputRef}
+                    id="fa-chat-input"
+                    key={step}
+                    type={inputSpec.type}
+                    inputMode={inputSpec.inputMode}
+                    autoComplete={inputSpec.autoComplete}
+                    placeholder={inputSpec.placeholder}
+                    maxLength={inputSpec.maxLength}
+                    value={draft}
+                    disabled={typing}
+                    onChange={(e) => {
+                      setDraft(e.target.value);
+                      if (fieldError) setFieldError("");
+                    }}
+                    aria-invalid={fieldError ? true : undefined}
+                    aria-describedby={fieldError ? "fa-chat-error" : undefined}
+                    className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-[15px] text-slate-900 placeholder:text-slate-500 focus:border-[#087674] focus:outline-none focus:ring-2 focus:ring-[#087674]/30 disabled:bg-slate-50"
+                  />
+                  <button
+                    type="submit"
+                    disabled={typing || !draft.trim()}
+                    aria-label="Send"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#087674] text-white transition hover:bg-[#065f5e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-2 disabled:bg-slate-300 motion-reduce:transition-none"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+                {/* Honeypot: hidden from people and screen readers, filled in by some bots. */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                />
+                {fieldError && (
+                  <p id="fa-chat-error" role="alert" className="mt-2 px-1 text-[13px] font-semibold text-red-700">
+                    {fieldError}
+                  </p>
+                )}
+              </form>
+            )}
+
+            <div className={`flex items-center justify-between gap-2 text-xs text-slate-700 ${inputSpec ? "mt-2.5" : ""}`}>
+              <span>
+                Used only to reply to you.{" "}
+                <Link href="/privacy" onClick={() => setOpen(false)} className="font-bold text-[#087674] underline-offset-2 hover:underline">
+                  Privacy
+                </Link>
+              </span>
+              <span className="flex items-center gap-1">
+                <a
+                  href={whatsappHref(whatsappText)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp (opens in a new tab)"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#128C4B] hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674]"
+                >
+                  <WhatsAppIcon className="h-[18px] w-[18px]" />
+                </a>
+                <a
+                  href="mailto:sales@fleetarabia.com"
+                  aria-label="Email sales@fleetarabia.com"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#087674] hover:bg-cyan-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674]"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 6.75A2.25 2.25 0 0 1 5.25 4.5h13.5A2.25 2.25 0 0 1 21 6.75v10.5A2.25 2.25 0 0 1 18.75 19.5H5.25A2.25 2.25 0 0 1 3 17.25V6.75Z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="m3.5 7 8 6 8-6" />
+                  </svg>
+                </a>
+              </span>
+            </div>
           </div>
         </div>
       )}

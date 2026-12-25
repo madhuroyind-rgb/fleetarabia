@@ -1,0 +1,113 @@
+import { NextResponse } from "next/server";
+import { Resend } from "resend";
+import { EMAIL_RE, normalizePhone } from "@/lib/phone";
+
+// The "Talk to FleetArabia" chat (components/ChatLauncher.tsx): name, email and mobile,
+// plus what the visitor wants to talk about. Sent to sales@ like the contact form.
+const MAX_LENGTH = { name: 120, email: 200, phone: 40, interest: 80, page: 200 };
+
+// Best-effort, per-instance throttle, the same as app/api/contact/route.ts.
+const RATE_LIMIT = 5;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const recentRequests = new Map<string, number[]>();
+
+function isRateLimited(ip: string) {
+  const now = Date.now();
+  const hits = (recentRequests.get(ip) ?? []).filter((time) => now - time < RATE_WINDOW_MS);
+  hits.push(now);
+  recentRequests.set(ip, hits);
+  if (recentRequests.size > 5000) {
+    for (const [key, times] of recentRequests) {
+      if (times.every((time) => now - time >= RATE_WINDOW_MS)) recentRequests.delete(key);
+    }
+  }
+  return hits.length > RATE_LIMIT;
+}
+
+const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+
+export async function POST(request: Request) {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip")?.trim() ||
+    "";
+  if (ip && isRateLimited(ip)) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please try again in a few minutes, or message us on WhatsApp." },
+      { status: 429 }
+    );
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });
+  }
+
+  const name = text(body.name);
+  const email = text(body.email);
+  const rawPhone = text(body.phone);
+  const interest = text(body.interest);
+  const page = text(body.page);
+
+  // Honeypot field: real users never fill this in, bots often do.
+  if (text(body.website)) return NextResponse.json({ ok: true });
+
+  if (!name || !email || !rawPhone) {
+    return NextResponse.json({ ok: false, error: "Name, email and mobile number are required." }, { status: 400 });
+  }
+  if (
+    name.length > MAX_LENGTH.name ||
+    email.length > MAX_LENGTH.email ||
+    rawPhone.length > MAX_LENGTH.phone ||
+    interest.length > MAX_LENGTH.interest ||
+    page.length > MAX_LENGTH.page
+  ) {
+    return NextResponse.json({ ok: false, error: "One of your answers is too long. Please shorten it." }, { status: 400 });
+  }
+  if (!EMAIL_RE.test(email)) {
+    return NextResponse.json({ ok: false, error: "Enter a valid email address." }, { status: 400 });
+  }
+  const phone = normalizePhone(rawPhone);
+  if (!phone) {
+    return NextResponse.json({ ok: false, error: "Enter a valid mobile number with its country code." }, { status: 400 });
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  // Fixed on purpose (owner, 2026-12-15): every enquiry goes to sales@.
+  const toEmail = "sales@fleetarabia.com";
+  const fromEmail = process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
+  if (!apiKey) {
+    console.error("RESEND_API_KEY is not set; chat enquiries cannot be sent.");
+    return NextResponse.json(
+      { ok: false, error: "Our message service is not available right now. Please message us on WhatsApp." },
+      { status: 503 }
+    );
+  }
+
+  const { error } = await new Resend(apiKey).emails.send({
+    from: `FleetArabia Website <${fromEmail}>`,
+    to: [toEmail],
+    replyTo: email,
+    subject: `Website Chat: ${interest || "General"} — ${name}`,
+    text: [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Mobile: ${phone}`,
+      `Interested in: ${interest || "Not chosen"}`,
+      `Page: ${page || "N/A"}`,
+      "",
+      "Sent from the Talk to FleetArabia chat on www.fleetarabia.com.",
+    ].join("\n"),
+  });
+
+  if (error) {
+    console.error("Resend send failed:", error);
+    return NextResponse.json(
+      { ok: false, error: "We couldn't send your details. Please try again, or message us on WhatsApp." },
+      { status: 502 }
+    );
+  }
+  return NextResponse.json({ ok: true });
+}

@@ -37,6 +37,14 @@ type Answers = Partial<Record<Field, string>>;
 
 const ORDER: Field[] = ["area", "option", "details", "name", "email", "phone"];
 const STORAGE_KEY = "fa-chat-lead";
+const LIVE_KEY = "fa-chat-live";
+
+// Live agent chat (app/api/live-chat, lib/crm-live-chat.ts): only when the CRM returns a chat key.
+type Live = { key: string; ref: string | null; agentsOnline: boolean; agentName: string | null };
+type LiveMessage = { id: number; from: "visitor" | "agent" | "system"; name: string | null; text: string };
+type InputSpec = { label: string; type: string; autoComplete: string; inputMode?: "email" | "tel"; placeholder: string; maxLength: number };
+const LIVE_INPUT: InputSpec = { label: "Your message", type: "text", autoComplete: "off", placeholder: "Type your message", maxLength: 2000 };
+const COMMENT_INPUT: InputSpec = { label: "Your comment", type: "text", autoComplete: "off", placeholder: "Type a comment", maxLength: 1000 };
 
 const firstName = (name = "") => name.split(/\s+/)[0] || name;
 
@@ -121,6 +129,22 @@ function BotBubble({ children }: { children: ReactNode }) {
   );
 }
 
+function AgentBubble({ name, children }: { name: string | null; children: ReactNode }) {
+  return (
+    <div className="flex items-end gap-2 motion-safe:animate-[fa-bubble_0.25s_ease-out]">
+      <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-700 text-[11px] font-black text-white">
+        {(name?.trim()[0] ?? "F").toUpperCase()}
+      </span>
+      <div className="max-w-[85%]">
+        <p className="mb-0.5 pl-1 text-[11px] font-semibold text-slate-700">{name ?? "FleetArabia team"}</p>
+        <div className="whitespace-pre-wrap break-words rounded-2xl rounded-bl-md bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-800 shadow-sm ring-1 ring-slate-200">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Typing() {
   return (
     <div className="flex items-end gap-2">
@@ -153,6 +177,16 @@ export default function ChatLauncher() {
   const [sendError, setSendError] = useState("");
   const [typing, setTyping] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot, left empty by real users
+
+  const [live, setLive] = useState<Live | null>(null);
+  const [liveMsgs, setLiveMsgs] = useState<LiveMessage[]>([]);
+  const [liveStatus, setLiveStatus] = useState<"OPEN" | "CLOSED">("OPEN");
+  const [checking, setChecking] = useState(false); // "Let me check if one of our team is available..."
+  const [unread, setUnread] = useState(false);
+  const [nps, setNps] = useState<number | null>(null);
+  const [npsSent, setNpsSent] = useState(false);
+  const lastId = useRef(0);
+  const checkTimer = useRef<number | undefined>(undefined);
 
   // Tablets (640-1023px): the cookie bar (components/AnalyticsConsent.tsx) spans the
   // width beside this button, so an open panel would cover it. Phones are handled by
@@ -200,7 +234,45 @@ export default function ChatLauncher() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  useEffect(() => () => window.clearTimeout(typingTimer.current), []);
+  useEffect(
+    () => () => {
+      window.clearTimeout(typingTimer.current);
+      window.clearTimeout(checkTimer.current);
+    },
+    []
+  );
+
+  // Live agent chat: new messages every 3 s while the panel is open, every 10 s while it is closed
+  // (a reply then lights the button). Stops once the agent closes the chat.
+  useEffect(() => {
+    if (!live || liveStatus === "CLOSED") return;
+    let stopped = false;
+    async function poll() {
+      if (document.hidden || !live) return;
+      try {
+        const response = await fetch(`/api/live-chat/messages?after=${lastId.current}`, {
+          headers: { "X-Chat-Key": live.key },
+          cache: "no-store",
+        });
+        if (stopped) return;
+        if (response.status === 410) return setLiveStatus("CLOSED");
+        if (!response.ok) return;
+        const data = (await response.json()) as { messages?: LiveMessage[]; status?: string };
+        if (stopped) return;
+        const fresh = addMessages(data.messages ?? []);
+        if (!open && fresh.some((m) => m.from === "agent")) setUnread(true);
+        if (data.status === "CLOSED") setLiveStatus("CLOSED");
+      } catch {
+        // offline for a moment: the next round tries again
+      }
+    }
+    void poll();
+    const timer = window.setInterval(poll, open ? 3000 : 10000);
+    return () => {
+      stopped = true;
+      window.clearInterval(timer);
+    };
+  }, [live, liveStatus, open]);
 
   // Keep the newest message in view, and put the cursor in the box (not on touch screens,
   // where focusing would throw the keyboard up before the visitor has read the question).
@@ -209,7 +281,7 @@ export default function ChatLauncher() {
     const log = logRef.current;
     if (log) log.scrollTop = log.scrollHeight;
     if (!typing && window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus();
-  }, [open, step, typing, fieldError, sendError]);
+  }, [open, step, typing, fieldError, sendError, liveMsgs.length, liveStatus, checking, nps, npsSent]);
 
   function toggle() {
     // A visitor who already sent their details this visit sees the thank-you, not the questions again.
@@ -221,12 +293,75 @@ export default function ChatLauncher() {
         if (saved?.name) {
           setAnswers(saved);
           setStep("done");
+          const savedLive = JSON.parse(sessionStorage.getItem(LIVE_KEY) || "null") as { live?: Live; npsSent?: boolean } | null;
+          if (savedLive?.live?.key) {
+            setLive(savedLive.live); // the poll reloads the conversation from the start
+            setNpsSent(Boolean(savedLive.npsSent));
+          }
         }
       } catch {
         // storage blocked: start fresh
       }
     }
+    if (!open) setUnread(false);
     setOpen((v) => !v);
+  }
+
+  // New messages from the CRM, in order, each once. Returns the ones not seen before.
+  function addMessages(incoming: LiveMessage[]) {
+    const fresh = incoming.filter((m) => m && m.id > lastId.current);
+    if (!fresh.length) return fresh;
+    lastId.current = Math.max(lastId.current, ...fresh.map((m) => m.id));
+    setLiveMsgs((prev) => {
+      const seen = new Set(prev.map((m) => m.id));
+      return [...prev, ...fresh.filter((m) => !seen.has(m.id))].sort((a, b) => a.id - b.id);
+    });
+    return fresh;
+  }
+
+  function saveLive(next: { live: Live; npsSent?: boolean }) {
+    try {
+      sessionStorage.setItem(LIVE_KEY, JSON.stringify(next));
+    } catch {
+      // storage blocked: the live chat simply won't survive a reload
+    }
+  }
+
+  async function liveCall(action: "send" | "feedback", body: Record<string, unknown>) {
+    if (!live) return null;
+    try {
+      const response = await fetch(`/api/live-chat/${action}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Chat-Key": live.key },
+        body: JSON.stringify(body),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 410) setLiveStatus("CLOSED");
+      if (!response.ok) {
+        setFieldError(data.error || "That didn't go through. Please try again.");
+        return null;
+      }
+      return data as { message?: LiveMessage };
+    } catch {
+      setFieldError("Network problem. Please check your connection and try again.");
+      return null;
+    }
+  }
+
+  async function sendLive(text: string) {
+    const data = await liveCall("send", { message: text });
+    if (!data) return;
+    setDraft("");
+    if (data.message) addMessages([data.message]);
+  }
+
+  async function sendFeedback(score: number, comment: string) {
+    if (!live) return;
+    const data = await liveCall("feedback", { score, comment });
+    if (!data) return;
+    setDraft("");
+    setNpsSent(true);
+    saveLive({ live, npsSent: true });
   }
 
   function pause() {
@@ -256,6 +391,15 @@ export default function ChatLauncher() {
       } catch {
         // storage blocked: the thank-you simply won't survive a reload
       }
+      if (data.live?.key) {
+        setLive(data.live);
+        saveLive({ live: data.live });
+        // A short pause on "Let me check if one of our team is available...", then the answer.
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setChecking(true);
+          checkTimer.current = window.setTimeout(() => setChecking(false), 1400);
+        }
+      }
       setStep("done");
     } catch {
       setSendError("Network problem. Please check your connection and try again.");
@@ -278,6 +422,13 @@ export default function ChatLauncher() {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (step === "done" && live) {
+      const text = draft.trim();
+      if (!text) return;
+      if (liveStatus === "OPEN") return void sendLive(text);
+      if (nps !== null && !npsSent) return void sendFeedback(nps, text);
+      return;
+    }
     if (!isTextField(step)) return;
     const result = validate(step, draft);
     if (result.error) return setFieldError(result.error);
@@ -294,9 +445,16 @@ export default function ChatLauncher() {
   function restart() {
     try {
       sessionStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(LIVE_KEY);
     } catch {
       // ignore
     }
+    setLive(null);
+    setLiveMsgs([]);
+    setLiveStatus("OPEN");
+    setNps(null);
+    setNpsSent(false);
+    lastId.current = 0;
     setAnswers({});
     setDraft("");
     setFieldError("");
@@ -307,7 +465,17 @@ export default function ChatLauncher() {
   const current = ORDER.indexOf(step as Field);
   const reached = current === -1 ? ORDER.length : current; // questions before this one are answered
   const canEdit = step !== "sending" && step !== "done";
-  const inputSpec = isTextField(step) ? INPUTS[step] : null;
+  const liveInput =
+    step === "done" && live && !checking
+      ? liveStatus === "OPEN"
+        ? LIVE_INPUT
+        : nps !== null && !npsSent
+          ? COMMENT_INPUT
+          : null
+      : null;
+  const inputSpec = isTextField(step) ? INPUTS[step] : liveInput;
+  const agent = live?.agentName ?? liveMsgs.findLast((m) => m.from === "agent")?.name ?? null;
+  const support = answers.area === "Support";
   const topic = answers.option && answers.option !== "Something else" ? answers.option : answers.area;
   const whatsappText = answers.name
     ? `Hi, I'm ${answers.name}. I just left my details on the FleetArabia website${topic ? ` about ${topic}` : ""}.`
@@ -327,16 +495,23 @@ export default function ChatLauncher() {
         aria-label={open ? "Close the FleetArabia chat" : "Talk to FleetArabia"}
         aria-expanded={open}
         aria-controls={open ? "chat-launcher-panel" : undefined}
-        className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 text-white shadow-lg shadow-cyan-500/40 ring-1 ring-white/25 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+        className="pointer-events-auto relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 text-white shadow-lg shadow-cyan-500/40 ring-1 ring-white/25 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
       >
         {open ? (
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
           </svg>
         ) : (
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 0 1-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z" />
-          </svg>
+          <>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 0 1-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z" />
+            </svg>
+            {unread && (
+              <span className="absolute right-0 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 ring-2 ring-white">
+                <span className="sr-only">New message from our team</span>
+              </span>
+            )}
+          </>
         )}
       </button>
 
@@ -361,7 +536,11 @@ export default function ChatLauncher() {
               </span>
               <div className="min-w-0">
                 <p className="text-lg font-black leading-tight tracking-tight text-white">Talk to FleetArabia</p>
-                <p className="text-[13px] text-white/90">Sales and support · We&apos;ll get back to you</p>
+                <p className="text-[13px] text-white/90">
+                  {live && live.agentsOnline && liveStatus === "OPEN" && !checking
+                    ? `You're chatting with ${agent ?? "our team"}`
+                    : "Sales and support · We'll get back to you"}
+                </p>
               </div>
             </div>
           </div>
@@ -422,7 +601,7 @@ export default function ChatLauncher() {
 
             {step === "sending" && <Typing />}
 
-            {step === "done" && (
+            {step === "done" && !live && (
               <>
                 <BotBubble>
                   Thank you, {firstName(answers.name)}.{" "}
@@ -470,6 +649,189 @@ export default function ChatLauncher() {
                     Send different details
                   </button>
                 </div>
+              </>
+            )}
+
+            {step === "done" && live && (
+              <>
+                <BotBubble>
+                  Thank you, {firstName(answers.name)}.{" "}
+                  {live.ref ? (
+                    <>
+                      Your {support ? "support request" : "enquiry"} is saved as <span className="font-semibold">{live.ref}</span>.
+                    </>
+                  ) : (
+                    "Your details are saved."
+                  )}{" "}
+                  Let me check if one of our team is available.
+                </BotBubble>
+                {checking ? (
+                  <Typing />
+                ) : live.agentsOnline ? (
+                  <BotBubble>
+                    Good news, {agent ?? "one of our team"} is online. I&apos;m connecting you now, please stay in this chat.
+                  </BotBubble>
+                ) : (
+                  <>
+                    <BotBubble>
+                      Our team is not online right now. We&apos;ll contact you
+                      {answers.phone ? (
+                        <>
+                          {" "}on <span className="font-semibold">{answers.phone}</span>
+                        </>
+                      ) : null}{" "}
+                      or by email. You can also leave a message here.
+                    </BotBubble>
+                    <BotBubble>
+                      You may also contact us on WhatsApp at{" "}
+                      <a href={whatsappHref(whatsappText)} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#087674] underline underline-offset-2">
+                        +971 58 586 8864<span className="sr-only"> (opens in a new tab)</span>
+                      </a>{" "}
+                      or by email at{" "}
+                      <a href="mailto:sales@fleetarabia.com" className="font-semibold text-[#087674] underline underline-offset-2">
+                        sales@fleetarabia.com
+                      </a>
+                      .
+                    </BotBubble>
+                    <div className="space-y-2 pl-9">
+                      <a
+                        href={whatsappHref(whatsappText)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2.5 rounded-xl bg-[#25D366] px-3.5 py-2.5 text-sm font-bold text-slate-950 shadow-sm hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+                      >
+                        <WhatsAppIcon />
+                        Chat on WhatsApp now
+                        <span className="sr-only">(opens in a new tab)</span>
+                      </a>
+                      <Link
+                        href="/contact#demo-form"
+                        onClick={() => setOpen(false)}
+                        className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 hover:border-[#087674] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-2"
+                      >
+                        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 text-[#087674]" fill="none" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z" />
+                        </svg>
+                        Book a demo
+                      </Link>
+                      <button type="button" onClick={restart} className="px-1 py-1 text-xs font-semibold text-slate-700 underline underline-offset-2 hover:text-[#087674]">
+                        Send different details
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {!checking &&
+                  liveMsgs.map((m) =>
+                    m.from === "visitor" ? (
+                      <div key={m.id} className="flex justify-end">
+                        <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-[#087674] px-3.5 py-2.5 text-sm text-white shadow-sm">{m.text}</p>
+                      </div>
+                    ) : m.from === "agent" ? (
+                      <AgentBubble key={m.id} name={m.name ?? agent}>
+                        {m.text}
+                      </AgentBubble>
+                    ) : (
+                      <p key={m.id} className="px-6 text-center text-xs text-slate-600">
+                        {m.text}
+                      </p>
+                    )
+                  )}
+
+                {!checking && liveStatus === "CLOSED" && (
+                  <>
+                    <BotBubble>
+                      {agent ?? "Our team"} has ended the chat. Thank you for talking to us, {firstName(answers.name)}.
+                    </BotBubble>
+                    {npsSent ? (
+                      <>
+                        <BotBubble>Thank you for your feedback. It helps us serve you better.</BotBubble>
+                        <BotBubble>
+                          You may also contact us on WhatsApp at{" "}
+                          <a href={whatsappHref(whatsappText)} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#087674] underline underline-offset-2">
+                            +971 58 586 8864<span className="sr-only"> (opens in a new tab)</span>
+                          </a>{" "}
+                          or by email at{" "}
+                          <a href="mailto:sales@fleetarabia.com" className="font-semibold text-[#087674] underline underline-offset-2">
+                            sales@fleetarabia.com
+                          </a>
+                          .
+                        </BotBubble>
+                        <div className="space-y-2 pl-9">
+                          <a
+                            href={whatsappHref(whatsappText)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2.5 rounded-xl bg-[#25D366] px-3.5 py-2.5 text-sm font-bold text-slate-950 shadow-sm hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+                          >
+                            <WhatsAppIcon />
+                            Chat on WhatsApp now
+                            <span className="sr-only">(opens in a new tab)</span>
+                          </a>
+                          <Link
+                            href="/contact#demo-form"
+                            onClick={() => setOpen(false)}
+                            className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 hover:border-[#087674] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-2"
+                          >
+                            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 text-[#087674]" fill="none" stroke="currentColor" strokeWidth={2}>
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z" />
+                            </svg>
+                            Book a demo
+                          </Link>
+                          <button type="button" onClick={restart} className="px-1 py-1 text-xs font-semibold text-slate-700 underline underline-offset-2 hover:text-[#087674]">
+                            Send different details
+                          </button>
+                        </div>
+                      </>
+                    ) : nps === null ? (
+                      <>
+                        <BotBubble>How likely are you to recommend FleetArabia to a friend or colleague?</BotBubble>
+                        <div className="pl-9">
+                          <div className="grid grid-cols-6 gap-1.5" role="group" aria-label="Score from 0, not likely, to 10, very likely">
+                            {Array.from({ length: 11 }, (_, n) => (
+                              <button
+                                key={n}
+                                type="button"
+                                onClick={() => setNps(n)}
+                                className="h-9 rounded-lg border border-[#087674]/40 bg-white text-sm font-bold text-[#065f5e] hover:bg-[#087674] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-1"
+                              >
+                                {n}
+                              </button>
+                            ))}
+                          </div>
+                          <p className="mt-1.5 flex justify-between text-xs text-slate-700">
+                            <span>0 = Not likely</span>
+                            <span>10 = Very likely</span>
+                          </p>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() => setNps(null)}
+                            aria-label={`${nps} out of 10. Change this answer`}
+                            className="group rounded-2xl rounded-br-md bg-[#087674] px-3.5 py-2.5 text-sm text-white shadow-sm hover:bg-[#065f5e]"
+                          >
+                            {nps} out of 10
+                            <span className="ml-2 text-xs text-cyan-100 group-hover:underline">Change</span>
+                          </button>
+                        </div>
+                        <BotBubble>Thank you. Anything we could do better? You can skip this.</BotBubble>
+                        <div className="pl-9">
+                          <button
+                            type="button"
+                            onClick={() => void sendFeedback(nps, "")}
+                            className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[13px] font-semibold text-slate-700 hover:border-[#087674] hover:text-[#065f5e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087674] focus-visible:ring-offset-1"
+                          >
+                            Skip
+                          </button>
+                        </div>
+                      </>
+                    )}
+                  </>
+                )}
               </>
             )}
 

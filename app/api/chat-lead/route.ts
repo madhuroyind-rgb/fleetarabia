@@ -2,6 +2,7 @@ import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { EMAIL_RE, normalizePhone } from "@/lib/phone";
+import { CHAT_KEY_RE, crmChat, liveChatOn } from "@/lib/crm-live-chat";
 
 // The "Talk to FleetArabia" chat (components/ChatLauncher.tsx): what the visitor is looking for
 // (area + option + optional details), then name, email and mobile. Sent to sales@ like the contact
@@ -36,10 +37,14 @@ const topicOf = (chat: Chat) => `${chat.kind}: ${[chat.area, chat.option].filter
 
 // The FleetArabia CRM's web form address, with its secret account code, set in Hostinger as
 // FA_CRM_WEBFORM_URL. Not set: the chat only emails, as before. The CRM makes the lead and
-// rings the salesperson. True when the CRM confirmed it has the chat.
-async function sendToCrm(chat: Chat): Promise<boolean> {
+// rings the salesperson. `ok` when the CRM confirmed it has the chat; with the live agent chat on
+// (lib/crm-live-chat.ts) the CRM also returns the chat key and the lead or ticket number.
+type CrmResult = { ok: boolean; chatKey?: string; ref?: string };
+
+async function sendToCrm(chat: Chat): Promise<CrmResult> {
   const url = process.env.FA_CRM_WEBFORM_URL;
-  if (!url) return false;
+  if (!url) return { ok: false };
+  const live = liveChatOn();
   try {
     const response = await fetch(url, {
       method: "POST",
@@ -53,17 +58,32 @@ async function sendToCrm(chat: Chat): Promise<boolean> {
         landing_page: chat.page,
         source: "WEBSITE",
         medium: "chat",
+        // Only with the live chat on, so today's lead form is sent exactly as the CRM expects it.
+        ...(live ? { kind: chat.kind, area: chat.area, option: chat.option, details: chat.details, live_chat: true } : {}),
       }),
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
-    const data = (await response.json().catch(() => ({}))) as { success?: boolean; status?: string };
-    if (response.ok && data.success === true) return true;
+    const data = (await response.json().catch(() => ({}))) as {
+      success?: boolean; status?: string; chat_key?: unknown; lead_no?: unknown; ticket_no?: unknown;
+    };
+    if (response.ok && data.success === true) {
+      const chatKey = live && typeof data.chat_key === "string" && CHAT_KEY_RE.test(data.chat_key) ? data.chat_key : undefined;
+      const ref = [data.ticket_no, data.lead_no].find((v): v is string => typeof v === "string" && v.length > 0 && v.length < 40);
+      return { ok: true, chatKey, ref };
+    }
     console.error("FleetArabia CRM did not take the chat:", response.status, data.status ?? "");
   } catch (error) {
     console.error("FleetArabia CRM could not be reached:", error);
   }
-  return false;
+  return { ok: false };
+}
+
+// Is someone from the team online to take this chat? Asked only once the CRM has made the lead or ticket.
+async function agentStatus(chatKey: string): Promise<{ agentsOnline: boolean; agentName: string | null }> {
+  const { status, data } = await crmChat("/status", { key: chatKey });
+  const name = typeof data.agent_name === "string" && data.agent_name.trim() ? data.agent_name.trim().slice(0, 40) : null;
+  return { agentsOnline: status === 200 && data.agents_online === true, agentName: name };
 }
 
 // The email to sales@. True when Resend took it.
@@ -155,12 +175,17 @@ export async function POST(request: Request) {
 
   // Both at once: the visitor is told it worked when either the CRM or sales@ has the chat.
   const chat: Chat = { name, email, phone, area, option, details, page, kind: area === "Support" ? "SUPPORT" : "SALES" };
-  const [inCrm, emailed] = await Promise.all([sendToCrm(chat), sendEmail(chat)]);
-  if (!inCrm && !emailed) {
+  const [crm, emailed] = await Promise.all([sendToCrm(chat), sendEmail(chat)]);
+  if (!crm.ok && !emailed) {
     return NextResponse.json(
       { ok: false, error: "We couldn't send your details. Please try again, or message us on WhatsApp." },
       { status: 502 }
     );
+  }
+  // Live agent chat: the browser keeps the chat key and talks to the team through /api/live-chat.
+  if (crm.chatKey) {
+    const agent = await agentStatus(crm.chatKey);
+    return NextResponse.json({ ok: true, live: { key: crm.chatKey, ref: crm.ref ?? null, ...agent } });
   }
   return NextResponse.json({ ok: true });
 }

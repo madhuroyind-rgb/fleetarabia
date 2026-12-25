@@ -1,9 +1,11 @@
+import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { EMAIL_RE, normalizePhone } from "@/lib/phone";
 
 // The "Talk to FleetArabia" chat (components/ChatLauncher.tsx): name, email and mobile,
-// plus what the visitor wants to talk about. Sent to sales@ like the contact form.
+// plus what the visitor wants to talk about. Sent to sales@ like the contact form, and
+// (owner 2026-12-25) made a lead in the FleetArabia CRM, company 6, at the same time.
 const MAX_LENGTH = { name: 120, email: 200, phone: 40, interest: 80, page: 200 };
 
 // Best-effort, per-instance throttle, the same as app/api/contact/route.ts.
@@ -25,6 +27,72 @@ function isRateLimited(ip: string) {
 }
 
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+
+type Chat = { name: string; email: string; phone: string; interest: string; page: string };
+
+// The FleetArabia CRM's web form address, with its secret account code, set in Hostinger as
+// FA_CRM_WEBFORM_URL. Not set: the chat only emails, as before. The CRM makes the lead and
+// rings the salesperson. True when the CRM confirmed it has the chat.
+async function sendToCrm(chat: Chat): Promise<boolean> {
+  const url = process.env.FA_CRM_WEBFORM_URL;
+  if (!url) return false;
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        submission_id: randomUUID(),
+        name: chat.name,
+        email: chat.email,
+        mobile: chat.phone,
+        message: chat.interest || "General",
+        landing_page: chat.page,
+        source: "WEBSITE",
+        medium: "chat",
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+    const data = (await response.json().catch(() => ({}))) as { success?: boolean; status?: string };
+    if (response.ok && data.success === true) return true;
+    console.error("FleetArabia CRM did not take the chat:", response.status, data.status ?? "");
+  } catch (error) {
+    console.error("FleetArabia CRM could not be reached:", error);
+  }
+  return false;
+}
+
+// The email to sales@. True when Resend took it.
+async function sendEmail(chat: Chat): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY;
+  // Fixed on purpose (owner, 2026-12-15): every enquiry goes to sales@.
+  const toEmail = "sales@fleetarabia.com";
+  const fromEmail = process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
+  if (!apiKey) {
+    console.error("RESEND_API_KEY is not set; chat enquiries cannot be emailed.");
+    return false;
+  }
+  const { error } = await new Resend(apiKey).emails.send({
+    from: `FleetArabia Website <${fromEmail}>`,
+    to: [toEmail],
+    replyTo: chat.email,
+    subject: `Website Chat: ${chat.interest || "General"} — ${chat.name}`,
+    text: [
+      `Name: ${chat.name}`,
+      `Email: ${chat.email}`,
+      `Mobile: ${chat.phone}`,
+      `Interested in: ${chat.interest || "Not chosen"}`,
+      `Page: ${chat.page || "N/A"}`,
+      "",
+      "Sent from the Talk to FleetArabia chat on www.fleetarabia.com.",
+    ].join("\n"),
+  });
+  if (error) {
+    console.error("Resend send failed:", error);
+    return false;
+  }
+  return true;
+}
 
 export async function POST(request: Request) {
   const ip =
@@ -74,36 +142,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Enter a valid mobile number with its country code." }, { status: 400 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  // Fixed on purpose (owner, 2026-12-15): every enquiry goes to sales@.
-  const toEmail = "sales@fleetarabia.com";
-  const fromEmail = process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
-  if (!apiKey) {
-    console.error("RESEND_API_KEY is not set; chat enquiries cannot be sent.");
-    return NextResponse.json(
-      { ok: false, error: "Our message service is not available right now. Please message us on WhatsApp." },
-      { status: 503 }
-    );
-  }
-
-  const { error } = await new Resend(apiKey).emails.send({
-    from: `FleetArabia Website <${fromEmail}>`,
-    to: [toEmail],
-    replyTo: email,
-    subject: `Website Chat: ${interest || "General"} — ${name}`,
-    text: [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Mobile: ${phone}`,
-      `Interested in: ${interest || "Not chosen"}`,
-      `Page: ${page || "N/A"}`,
-      "",
-      "Sent from the Talk to FleetArabia chat on www.fleetarabia.com.",
-    ].join("\n"),
-  });
-
-  if (error) {
-    console.error("Resend send failed:", error);
+  // Both at once: the visitor is told it worked when either the CRM or sales@ has the chat.
+  const chat: Chat = { name, email, phone, interest, page };
+  const [inCrm, emailed] = await Promise.all([sendToCrm(chat), sendEmail(chat)]);
+  if (!inCrm && !emailed) {
     return NextResponse.json(
       { ok: false, error: "We couldn't send your details. Please try again, or message us on WhatsApp." },
       { status: 502 }

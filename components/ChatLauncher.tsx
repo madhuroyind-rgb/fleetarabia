@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { EMAIL_RE, normalizePhone } from "@/lib/phone";
+import { nextAskIn } from "@/lib/live-chat-pace";
 
 // "Talk to FleetArabia" (owner 2026-12-25): greets the visitor by the time of day, asks what they are
 // looking for (area, then option), lets them add a line, then asks name, email and mobile, and sends it
@@ -186,6 +187,7 @@ export default function ChatLauncher() {
   const [nps, setNps] = useState<number | null>(null);
   const [npsSent, setNpsSent] = useState(false);
   const lastId = useRef(0);
+  const lastActivity = useRef(0); // when something was last said in the live chat (sets the pace)
   const checkTimer = useRef<number | undefined>(undefined);
 
   // Tablets (640-1023px): the cookie bar (components/AnalyticsConsent.tsx) spans the
@@ -242,35 +244,43 @@ export default function ChatLauncher() {
     []
   );
 
-  // Live agent chat: new messages every 3 s while the panel is open, every 10 s while it is closed
-  // (a reply then lights the button). Stops once the agent closes the chat.
+  // Live agent chat: new messages at the pace in lib/live-chat-pace.ts -- every 3 s while someone is talking,
+  // slower when the chat is quiet or the panel is closed (a reply then lights the button). Stops once the
+  // agent closes the chat.
   useEffect(() => {
     if (!live || liveStatus === "CLOSED") return;
     let stopped = false;
+    let timer: number | undefined;
+    lastActivity.current = Date.now(); // the chat starting, or the panel opening, counts as talking
     async function poll() {
-      if (document.hidden || !live) return;
-      try {
-        const response = await fetch(`/api/live-chat/messages?after=${lastId.current}`, {
-          headers: { "X-Chat-Key": live.key },
-          cache: "no-store",
-        });
-        if (stopped) return;
-        if (response.status === 410) return setLiveStatus("CLOSED");
-        if (!response.ok) return;
-        const data = (await response.json()) as { messages?: LiveMessage[]; status?: string };
-        if (stopped) return;
-        const fresh = addMessages(data.messages ?? []);
-        if (!open && fresh.some((m) => m.from === "agent")) setUnread(true);
-        if (data.status === "CLOSED") setLiveStatus("CLOSED");
-      } catch {
-        // offline for a moment: the next round tries again
+      let refused = false;
+      if (!document.hidden && live) {
+        try {
+          const response = await fetch(`/api/live-chat/messages?after=${lastId.current}`, {
+            headers: { "X-Chat-Key": live.key },
+            cache: "no-store",
+          });
+          if (stopped) return;
+          if (response.status === 410) return setLiveStatus("CLOSED");
+          refused = response.status === 429;
+          if (response.ok) {
+            const data = (await response.json()) as { messages?: LiveMessage[]; status?: string };
+            if (stopped) return;
+            const fresh = addMessages(data.messages ?? []);
+            if (fresh.length) lastActivity.current = Date.now();
+            if (!open && fresh.some((m) => m.from === "agent")) setUnread(true);
+            if (data.status === "CLOSED") return setLiveStatus("CLOSED");
+          }
+        } catch {
+          // offline for a moment: the next round tries again
+        }
       }
+      if (!stopped) timer = window.setTimeout(poll, nextAskIn(open, Date.now() - lastActivity.current, refused));
     }
     void poll();
-    const timer = window.setInterval(poll, open ? 3000 : 10000);
     return () => {
       stopped = true;
-      window.clearInterval(timer);
+      window.clearTimeout(timer);
     };
   }, [live, liveStatus, open]);
 
@@ -349,6 +359,7 @@ export default function ChatLauncher() {
   }
 
   async function sendLive(text: string) {
+    lastActivity.current = Date.now();
     const data = await liveCall("send", { message: text });
     if (!data) return;
     setDraft("");

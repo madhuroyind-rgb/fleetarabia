@@ -50,7 +50,7 @@ export default function IndustriesPage() {
               { icon: KeyRound, title: "Leasing companies", href: "/solutions/fleet-leasing", linkLabel: "Fleet Leasing", text: "Lease quotations your customer accepts, converted into agreements, with recurring lease billing and replacement vehicles against the lease." },
               { icon: CarTaxiFront, title: "Chauffeur and limousine services", href: "/solutions/chauffeur-transport", linkLabel: "Chauffeur & Limousine", text: "Inquiries and quotations, contracts, trips on a dispatch board, driver attendance, and billing per trip, hour, day or kilometer." },
               { icon: CarFront, title: "Car dealers", href: "/solutions/car-sales", linkLabel: "Car Sales", text: "Stock by chassis number, leads, quotations, bookings, trade-in and delivery, for new and used cars." },
-              { icon: Briefcase, title: "Company fleets", href: "/solutions/fleet-management", linkLabel: "Fleet Management", text: "A register of every vehicle, driver records with licence and document expiry dates, workshop jobs and fuel-card statement imports." },
+              { icon: Briefcase, title: "Company fleets", href: "/solutions/fleet-management", linkLabel: "Fleet Management", text: "A register of every vehicle, driver records with license and document expiry dates, workshop jobs and fuel-card statement imports." },
               { icon: Wrench, title: "Workshops", href: "/solutions/workshop-management", linkLabel: "Workshop Management", text: "From service booking and vehicle receipt to estimate and approval, job card, parts and labor, quality check and road test, release and invoice." },
               { icon: Building2, title: "Mobility groups", href: "/platform", linkLabel: "Cloud ERP", text: "Several companies and branches in one system, with role-based access, approval workflows and the finance of each company in the same ERP." },
             ],
@@ -98,7 +98,7 @@ export default function IndustriesPage() {
             items: [
               { title: "We only rent cars. Do we need the whole ERP?", text: "No. Start with car rental and billing. Finance, HR and payroll, procurement and the other modules can be added later on the same data." },
               { title: "We run rental and chauffeur trips. One system or two?", text: "One. Rental agreements and transport contracts are modules of the same system, with one customer list, one set of invoices and one ledger." },
-              { title: "Our vehicles are only for our own staff. Is it for us?", text: "Yes. Company fleets use fleet management: a register of vehicles and drivers, licence and document expiry dates, workshop jobs, fuel-card statements and accident cases." },
+              { title: "Our vehicles are only for our own staff. Is it for us?", text: "Yes. Company fleets use fleet management: a register of vehicles and drivers, license and document expiry dates, workshop jobs, fuel-card statements and accident cases." },
               { title: "Do you work outside the UAE?", text: "FleetArabia is built for the UAE today. For other countries, we set up the country's VAT and rules with you." },
               { title: "Is FleetArabia a rental company?", text: "No. FleetArabia makes the software. It does not rent, lease or sell vehicles." },
               { title: "How do we start?", text: "Book a demo and tell us which kinds of business you run. We show the modules for each, and the quotation covers the modules, branches and users you need." },

@@ -1,6 +1,7 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { createRateLimit } from "@/lib/rate-limit";
 import { EMAIL_RE, normalizePhone } from "@/lib/phone";
 import { CHAT_KEY_RE, crmChat, liveChatOn } from "@/lib/crm-live-chat";
 
@@ -9,23 +10,7 @@ import { CHAT_KEY_RE, crmChat, liveChatOn } from "@/lib/crm-live-chat";
 // form, and (owner 2026-12-25) made a lead in the FleetArabia CRM, company 6, at the same time.
 const MAX_LENGTH = { name: 120, email: 200, phone: 40, area: 80, option: 80, details: 1000, page: 200 };
 
-// Best-effort, per-instance throttle, the same as app/api/contact/route.ts.
-const RATE_LIMIT = 5;
-const RATE_WINDOW_MS = 10 * 60 * 1000;
-const recentRequests = new Map<string, number[]>();
-
-function isRateLimited(ip: string) {
-  const now = Date.now();
-  const hits = (recentRequests.get(ip) ?? []).filter((time) => now - time < RATE_WINDOW_MS);
-  hits.push(now);
-  recentRequests.set(ip, hits);
-  if (recentRequests.size > 5000) {
-    for (const [key, times] of recentRequests) {
-      if (times.every((time) => now - time >= RATE_WINDOW_MS)) recentRequests.delete(key);
-    }
-  }
-  return hits.length > RATE_LIMIT;
-}
+const isRateLimited = createRateLimit({ perVisitor: 5, total: 100 });
 
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
@@ -122,11 +107,7 @@ async function sendEmail(chat: Chat): Promise<boolean> {
 }
 
 export async function POST(request: Request) {
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip")?.trim() ||
-    "";
-  if (ip && isRateLimited(ip)) {
+  if (isRateLimited(request)) {
     return NextResponse.json(
       { ok: false, error: "Too many requests. Please try again in a few minutes, or message us on WhatsApp." },
       { status: 429 }

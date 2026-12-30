@@ -30,7 +30,7 @@ export default function ContactPage() {
         caption: "What happens next",
         steps: [
           { label: "Tell us about your operation", detail: "Use the form below or email sales@fleetarabia.com", icon: Send },
-          { label: "We reply as soon as we can", detail: "From our team in the UAE or India", icon: Clock },
+          { label: "We usually reply within one working day", detail: "From our team in the UAE or India", icon: Clock },
           { label: "A demo of the modules that fit you", detail: "Free, with no obligation to buy", icon: Presentation },
         ],
       }}

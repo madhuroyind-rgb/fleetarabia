@@ -139,7 +139,7 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="bg-[#065f5e] text-white">
+    <section className="@container bg-[#065f5e] text-white">
       <div className="grid lg:grid-cols-[1.45fr_0.55fr]">
         <div className={`px-5 pb-8 pt-8 sm:px-6 lg:flex lg:flex-col lg:justify-center lg:py-12 lg:pr-12 ${HERO_TEXT_LEFT}`}>
           <h1 className="max-w-4xl text-[1.75rem] font-extrabold leading-[1.15] tracking-tight sm:text-[2.25rem] xl:text-[2.625rem]">

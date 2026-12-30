@@ -1,10 +1,11 @@
 // Needs Chrome started with --remote-debugging-port=9333 (see README).
 // For every page and several widths: the content edge (box edge + its own padding) of the
-// header, every full-width container and the footer must be identical.
+// header, every full-width container and the footer must be identical, and the h1 must start on it.
+// CHECK_WIDTHS=1366,390 checks only those widths, so the widths can run side by side.
 import { PAGES } from "./site-pages.mjs";
 const BASE = (process.argv[2] || "http://localhost:3002").replace(/\/$/, "");
 const PORT = Number(process.env.CHROME_DEBUG_PORT || 9333);
-const WIDTHS = [1920, 1440, 1366, 1024, 390];
+const WIDTHS = (process.env.CHECK_WIDTHS || "1920,1440,1366,1024,390").split(",").map(Number);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const tab = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: "PUT" })).json();
@@ -23,11 +24,18 @@ const MEASURE = `(() => {
   return els.map((el) => {
     const r = el.getBoundingClientRect(); const cs = getComputedStyle(el);
     if (r.width === 0 || cs.display === "none") return null;
+    // The hero's container runs to the screen's edge on small screens; its children carry the padding.
+    if (r.left <= 0 && parseFloat(cs.paddingLeft) === 0) {
+      const kids = [...el.children].map((k) => [k.getBoundingClientRect(), getComputedStyle(k)]).filter(([b]) => b.width > 0);
+      return { where: "main", left: Math.round(Math.min(...kids.map(([b, c]) => b.left + parseFloat(c.paddingLeft)))),
+               right: Math.round(Math.max(...kids.map(([b, c]) => b.right - parseFloat(c.paddingRight)))) };
+    }
     return { where: el.closest("header") ? "header" : el.closest("footer") ? "footer" : "main",
              // a container that is itself a card (rounded, padded) aligns by its outer edge
              left: Math.round(r.left + (el.className.includes("rounded-3xl") ? 0 : parseFloat(cs.paddingLeft))), right: Math.round(r.right - (el.className.includes("rounded-3xl") ? 0 : parseFloat(cs.paddingRight))) };
   }).filter(Boolean);
 })()`;
+const H1_LEFT = `Math.round(document.querySelector("main h1")?.getBoundingClientRect().left ?? -1)`;
 
 // Warm-up: the first navigation in a freshly started browser is unreliable, so spend it here.
 await send("Page.navigate", { url: BASE + "/" });
@@ -48,7 +56,8 @@ for (const width of WIDTHS) {
     }
     await sleep(300);
     m = (await evaluate(MEASURE)) || [];
-    const lefts = [...new Set(m.map((x) => x.left))], rights = [...new Set(m.map((x) => x.right))];
+    const h1 = await evaluate(H1_LEFT);
+    const lefts = [...new Set([...m.map((x) => x.left), h1])], rights = [...new Set(m.map((x) => x.right))];
     if (lefts.length !== 1 || rights.length !== 1) { bad++; summary.push(`${p} left=${lefts.join("/")} right=${rights.join("/")} (${m.length} containers)`); }
     else summary.push(null);
     if (p === "/") console.log(`${width}px  homepage: ${m.length} containers, content edge left=${lefts.join("/")} right=${rights.join("/")}`);

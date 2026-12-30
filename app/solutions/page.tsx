@@ -140,7 +140,7 @@ export default function SolutionsPage() {
             { title: "Data Imports & APIs" },
             { title: "Android App for Field Staff" },
             { title: "Multi-Company, Multi-Branch" },
-            { title: "Real-Time Executive Dashboards" },
+            { title: "Executive Dashboards" },
             { title: "Cloud or On-Premise" },
           ],
         },

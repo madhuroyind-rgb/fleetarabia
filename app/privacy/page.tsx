@@ -5,7 +5,7 @@ import LegalPage from "@/components/LegalPage";
 export const metadata: Metadata = {
   title: "Privacy Policy | FleetArabia",
   description:
-    "What this website collects through its contact form and optional Google Analytics cookies, how it is used and shared, and how to access or delete it.",
+    "What this website collects through its contact form, chat and optional Google Analytics cookies, how it is used and shared, and how to access or delete it.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/privacy" },
   openGraph: pageOpenGraph("/privacy"),
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy" lastUpdated="20 September 2026">
+    <LegalPage eyebrow="Legal" title="Privacy Policy" lastUpdated="30 December 2026">
       <p>
         This Privacy Policy explains how FleetArabia Technology LLC (&quot;FleetArabia&quot;,
         &quot;we&quot;, &quot;us&quot;) collects,
@@ -28,16 +28,29 @@ export default function PrivacyPage() {
         <p className="mt-2">
           When you submit our contact form, we collect your name, company name, email
           address, phone number (if provided), the area you&apos;re inquiring about, and the
-          message you send us. If you accept analytics cookies, we also collect standard
-          usage data when you browse the site — pages viewed, approximate location (city/country level), device
-          and browser type, and the site that referred you — via Google Analytics 4.
+          message you send us.
+        </p>
+        <p className="mt-2">
+          When you use the &quot;Talk to FleetArabia&quot; chat, we collect your name, email
+          address, mobile number, what you are looking for, anything else you write in the
+          chat, and the page you were on. Your answers are also kept in your own browser
+          until you close the tab, so the chat does not start again on every page.
+        </p>
+        <p className="mt-2">
+          If you accept analytics cookies, we also collect standard usage data when you
+          browse the site — pages viewed, approximate location (city/country level), device
+          and browser type, and the site that referred you — via Google Analytics 4. To stop
+          misuse of our forms, the site briefly checks how many requests come from the same
+          IP address.
         </p>
       </div>
 
       <div>
         <h2 className="text-base font-black text-slate-900">How We Use Information</h2>
         <p className="mt-2">
-          Contact form submissions are used solely to respond to your inquiry. Usage data
+          Contact form and chat details are used to respond to your inquiry and to follow it
+          up by email, phone or WhatsApp. They are saved as a sales inquiry or a support
+          request in our own customer system, the FleetArabia CRM. Usage data
           from analytics is used in aggregate to understand how visitors use the site and to
           improve its content and performance. We do not use your information for automated
           decision-making, and we do not send marketing emails to anyone who has not
@@ -59,17 +72,21 @@ export default function PrivacyPage() {
       <div>
         <h2 className="text-base font-black text-slate-900">Data Sharing</h2>
         <p className="mt-2">
-          Contact form submissions are delivered to our inbox using Resend, our email
-          delivery provider. Website analytics data is processed by Google as part of
-          Google Analytics 4. We do not sell your personal information to third parties, and
-          we do not share it with anyone else outside of these two service providers.
+          We use these service providers: Resend delivers contact form and chat details to
+          our inbox, Hostinger hosts this website, and Google processes analytics data if you
+          accept analytics cookies. We do not sell your personal information to third
+          parties.
+        </p>
+        <p className="mt-2">
+          If you choose to message us on WhatsApp, the conversation takes place in WhatsApp
+          and its own privacy policy applies.
         </p>
       </div>
 
       <div>
         <h2 className="text-base font-black text-slate-900">Data Retention</h2>
         <p className="mt-2">
-          We retain contact form submissions for as long as reasonably necessary to respond
+          We retain contact form and chat details for as long as reasonably necessary to respond
           to and follow up on your inquiry. Analytics data is retained according to Google
           Analytics&apos; standard retention settings.
         </p>

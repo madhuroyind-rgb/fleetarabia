@@ -108,7 +108,7 @@ export default function PortalsMobileAppsPage() {
             screens: [
               { src: staffHome, caption: "Staff home", alt: "FleetArabia Android app home screen for staff, with approvals, tasks, vehicle movements and the fleet overview" },
               { src: creditNoteApproval, caption: "Approve a request", alt: "A credit note request in the FleetArabia app, with the amount, reason and documents, and Reject, Send back and Approve buttons" },
-              { src: newCustomer, caption: "New customer", alt: "Adding a new customer in the FleetArabia app, with buttons to scan the passport, driving licence and Emirates ID" },
+              { src: newCustomer, caption: "New customer", alt: "Adding a new customer in the FleetArabia app, with buttons to scan the passport, driving license and Emirates ID" },
               { src: inspectionPhotos, caption: "Inspection photos", alt: "Vehicle photographs taken during a handover inspection in the FleetArabia app: front, rear, sides and interior" },
               { src: workshopPipeline, caption: "Workshop queue", alt: "The workshop screen in the FleetArabia app, showing how many vehicles are at each stage from receipt to release" },
               { src: driverTripSheet, caption: "Driver trip sheet", alt: "The driver's trip sheet for the day in the FleetArabia app, with trips, distance and driving time" },

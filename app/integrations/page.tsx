@@ -144,7 +144,7 @@ export default function IntegrationsPage() {
           title: "Send your finance to the ERP your group already uses",
           text: "Some groups keep their books in SAP, Microsoft Dynamics or Oracle. FleetArabia then runs the rental, leasing and workshop work, and its ERP Integration Hub sends the finance to that ERP.",
           items: [
-            { title: "What is sent", text: "Posted invoices, debit and credit notes, customer receipts, supplier invoices and journals, with the ledger accounts and cost centres they use." },
+            { title: "What is sent", text: "Posted invoices, debit and credit notes, customer receipts, supplier invoices and journals, with the ledger accounts and cost centers they use." },
             { title: "In the right order", text: "A new customer or supplier is sent before the first document that needs it, so your ERP never receives an invoice for a customer it does not know." },
             { title: "Formats for each ERP", text: "SAP S/4HANA, SAP ECC 6.0, Microsoft Dynamics 365 Finance and Operations, Dynamics 365 Business Central and Oracle Fusion Cloud ERP. Other systems over REST or through your middleware." },
             { title: "Two ways to deliver", text: "Directly over an HTTPS API, or as files in a secure folder that your SFTP account or middleware collects." },

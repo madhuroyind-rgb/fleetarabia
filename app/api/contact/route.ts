@@ -1,6 +1,7 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { createRateLimit } from "@/lib/rate-limit";
 
 // The "Schedule your demo" form on /contact (components/ContactForm.tsx). Every request goes to sales@ and
 // (owner 2026-12-26: "demo request come to leads") becomes a lead in the FleetArabia CRM at the same time,
@@ -12,26 +13,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Matches the maxLength values on the form; anything longer is not a real submission.
 const MAX_LENGTH = { name: 120, company: 160, email: 200, phone: 40, area: 80, message: 4000 };
 
-// Best-effort, per-instance throttle so the form cannot be used to flood the inbox
-// or burn the email quota. Not a substitute for a shared store if this ever scales out.
-const RATE_LIMIT = 5;
-const RATE_WINDOW_MS = 10 * 60 * 1000;
-const recentRequests = new Map<string, number[]>();
-
-function isRateLimited(ip: string) {
-  const now = Date.now();
-  const hits = (recentRequests.get(ip) ?? []).filter((time) => now - time < RATE_WINDOW_MS);
-  hits.push(now);
-  recentRequests.set(ip, hits);
-
-  if (recentRequests.size > 5000) {
-    for (const [key, times] of recentRequests) {
-      if (times.every((time) => now - time >= RATE_WINDOW_MS)) recentRequests.delete(key);
-    }
-  }
-
-  return hits.length > RATE_LIMIT;
-}
+const isRateLimited = createRateLimit({ perVisitor: 5, total: 100 });
 
 type DemoRequest = { name: string; company: string; email: string; phone: string; area: string; message: string };
 
@@ -107,14 +89,7 @@ async function sendEmail(demo: DemoRequest): Promise<boolean> {
 }
 
 export async function POST(request: Request) {
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip")?.trim() ||
-    "";
-
-  // If the host does not forward a client IP, every visitor would share one bucket
-  // and real leads could be refused — so only throttle when the IP is known.
-  if (ip && isRateLimited(ip)) {
+  if (isRateLimited(request)) {
     return NextResponse.json(
       { ok: false, error: "Too many requests. Please try again in a few minutes or email us directly." },
       { status: 429 }

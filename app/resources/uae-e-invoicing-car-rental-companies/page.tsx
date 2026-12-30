@@ -6,7 +6,7 @@ import { articleJsonLd, breadcrumbJsonLd, pageOpenGraph } from "@/lib/seo";
 
 // Every rule here was read on 2026-12-16 in the official texts of the Ministry of Finance:
 // Ministerial Decision 243 of 2025 (scope, credit notes, notice to the provider) as amended by
-// 197 of 2026 (14 BUSINESS days, tax groups); 244 of 2025 (dates, consumers) as amended by 66 of
+// 197 of 2026 (14 BUSINESS days, tax groups) and 269 of 2026 (more exclusions; read 2026-12-30); 244 of 2025 (dates, consumers) as amended by 66 of
 // 2026 (October 30); Cabinet Decision 173 of 2026 (penalties, replaces 106 of 2025); Electronic
 // Invoicing Guidelines, October 2026 (6.2 scope, 10.2 buyer not ready, scenarios 4 and 5, 17.1.1
 // advance payments); Mandatory Fields V1.1, October 28, 2026 (51 fields for a tax invoice).
@@ -19,7 +19,8 @@ const DESCRIPTION =
   "Which rental and lease invoices must be electronic from January 1 or July 1, 2027, the dates, the penalties, and how to prepare your customer records.";
 
 const UPLOADS = "https://mof.gov.ae/wp-content/uploads";
-const DECISION_243 = `${UPLOADS}/2025/10/Ministerial-Decision-no.-243-of-2025-on-the-Electronic-Invoicing-System.pdf`;
+const DECISION_243 = `${UPLOADS}/2026/12/Ministerial-Decision-No.-243-of-2025-and-its-amendments-%E2%80%93-Consolidated-version-En.pdf`;
+const DECISION_269 = `${UPLOADS}/2026/12/Ministerial-Decision-No.-269-of-2026-amending-MD-No.-243-of-2025-En.pdf`;
 const DECISION_244 = `${UPLOADS}/2025/10/Ministerial-Decision-No.-244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf`;
 const DECISION_66 = `${UPLOADS}/2026/05/Ministerial-Resolution-No.-66-of-2026-Amending-Certain-Provisions-of-Ministerial-Resolution-No.-244-of-2025-Regarding-the-Implementation-of-the-Electronic-Invoicing-System-En-20260514.pdf`;
 const DECISION_197 = `${UPLOADS}/2026/10/Ministerial-Decision-No.-197-of-2026-%E2%80%93-Amending-Certain-Provisions-of-Ministerial-Decision-No.-243-of-2025-on-the-Electronic-Invoicing-System_En.pdf`;
@@ -45,7 +46,7 @@ function Source({ href, children }: { href: string; children: React.ReactNode })
 export default function EInvoicingGuidePage() {
   return (
     <>
-      <JsonLd data={articleJsonLd(PATH, HEADLINE, DESCRIPTION, "2026-12-16")} />
+      <JsonLd data={articleJsonLd(PATH, HEADLINE, DESCRIPTION, "2026-12-16", "2026-12-30")} />
       <JsonLd data={breadcrumbJsonLd(PATH)} />
       <GuidePage
         eyebrow="Guide"
@@ -78,7 +79,9 @@ export default function EInvoicingGuidePage() {
             means the gross income in the financial statements of your most recent accounting period.
           </p>
           <p>
-            The rules apply to anyone doing business in the UAE, also without VAT registration. If your company is in the first group and has no
+            The rules apply to companies doing business in the UAE, also without VAT registration. Sales by an individual
+            who is not registered, and not required to register, for VAT are excluded, under{" "}
+            <Source href={DECISION_269}>Decision 269 of 2026</Source>. If your company is in the first group and has no
             provider yet, do that first: the deadline has passed.
           </p>
         </GuideSection>
@@ -219,7 +222,7 @@ export default function EInvoicingGuidePage() {
         </GuideSection>
 
         <p className="border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
-          Published December 16, 2026, from the official texts available on that date. Rules can change. This is general
+          Published December 16, 2026, updated December 30, 2026, from the official texts available on that date. Rules can change. This is general
           information, not tax advice: confirm your own case with a tax adviser.
         </p>
       </GuidePage>

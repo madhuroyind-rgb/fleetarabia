@@ -9,4 +9,6 @@ export const ARROW = "h-4 w-4 shrink-0 transition group-hover:translate-x-1";
 export const LINK_ON_TEAL =
   "group inline-flex items-center justify-center gap-2 whitespace-nowrap py-2 text-base font-bold text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white";
 // On wide screens the text starts under the logo while a photo runs to the screen's edge.
-export const HERO_TEXT_LEFT = "xl:pl-[max(1.5rem,calc((100vw-77rem)/2))]";
+// cqw, not vw: vw includes the scrollbar and pushed the text 7px to the right. The hero's <section>
+// must have the @container class.
+export const HERO_TEXT_LEFT = "xl:pl-[max(1.5rem,calc((100cqw-77rem)/2))]";

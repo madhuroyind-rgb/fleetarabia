@@ -30,7 +30,7 @@ export default function ContactPage() {
         caption: "What happens next",
         steps: [
           { label: "Tell us about your operation", detail: "Use the form below or email sales@fleetarabia.com", icon: Send },
-          { label: "We reply as soon as we can", detail: "From our team in Dubai or Patna", icon: Clock },
+          { label: "We reply as soon as we can", detail: "From our team in Sharjah or Patna", icon: Clock },
           { label: "A demo of the modules that fit you", detail: "Free, with no obligation to buy", icon: Presentation },
         ],
       }}
@@ -92,9 +92,9 @@ export default function ContactPage() {
         {
           eyebrow: "FleetArabia Offices",
           title: "Our teams in the UAE and India",
-          text: "FleetArabia has offices in Dubai, UAE and Patna, India.",
+          text: "FleetArabia has offices in Sharjah, UAE and Patna, India.",
           items: [
-            { title: "UAE Office", text: "Dubai, Free Zone, UAE" },
+            { title: "UAE Office", text: "Sharjah Media City, Sharjah, UAE" },
             { title: "India Office", text: "Patna, Bihar, India 800002" },
             { title: "Email", text: "sales@fleetarabia.com" },
             { title: "UAE Phone", text: "+971 58 586 8864" },

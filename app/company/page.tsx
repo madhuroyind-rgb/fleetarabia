@@ -6,8 +6,9 @@ import { Building2, CalendarDays, Cloud, Code2, Eye, Layers, MapPin, Target, Wre
 
 // Owner, 2026-12-21: "we are one mobility solution provider and full ERP", a software company,
 // not a car rental company. About text, vision, mission and core focus: the owner's own text of
-// 2026-12-21 (established December 2025 in Dubai), with "trusted" and "intelligent software" left
-// out under the site rules. Offices in Dubai and Patna. Product facts: product-fact-validation.md D.
+// 2026-12-21, with "trusted" and "intelligent software" left
+// out under the site rules. Location and date from the license and
+// certificate of formation (Sharjah Media City, December 29, 2026). Product facts: product-fact-validation.md D.
 export const metadata: Metadata = {
   title: "About FleetArabia | Mobility Solutions & Cloud ERP Provider",
   description:
@@ -33,8 +34,8 @@ export default function CompanyPage() {
           caption: "FleetArabia at a glance",
           facts: [
             { label: "Company", detail: "FleetArabia Technology LLC", icon: Building2 },
-            { label: "Established", detail: "December 2025, Dubai", icon: CalendarDays },
-            { label: "Offices", detail: "Dubai, UAE · Patna, India", icon: MapPin },
+            { label: "Established", detail: "December 29, 2026, Sharjah", icon: CalendarDays },
+            { label: "Offices", detail: "Sharjah, UAE · Patna, India", icon: MapPin },
             { label: "Product", detail: "16 modules on one cloud ERP", icon: Layers },
           ],
         }}
@@ -43,7 +44,7 @@ export default function CompanyPage() {
             eyebrow: "About Us",
             look: "split",
             title: "About FleetArabia Technology LLC",
-            text: "Established in December 2025 in Dubai, United Arab Emirates, FleetArabia Technology LLC is a software and technology company. We develop integrated cloud ERP solutions for the mobility and automotive industries.",
+            text: "Established on December 29, 2026 in Sharjah Media City, Sharjah, United Arab Emirates, FleetArabia Technology LLC is a software and technology company. We develop integrated cloud ERP solutions for the mobility and automotive industries.",
             items: [
               { title: "Our flagship platform", text: "FleetArabia is designed to simplify and connect business operations across car rental, vehicle leasing, chauffeur services, limousine operations, car sales, automotive workshops and corporate fleet management." },
               { title: "More than fleet software", text: "FleetArabia brings operational management and enterprise business functions together in one platform, in the cloud or on-premise, with modules for Finance & Accounting, CRM, Sales, Purchasing, Inventory, Human Resources and Payroll." },
@@ -114,7 +115,7 @@ export default function CompanyPage() {
             items: [
               { title: "Is FleetArabia a car rental company?", text: "No. FleetArabia is a software company. We provide the system; car rental, leasing, transport and fleet companies use it to run their business." },
               { title: "Who is FleetArabia for?", text: "Car rental and leasing companies, chauffeur and limousine services, car dealers, workshops, company fleets, and groups that run several of these businesses." },
-              { title: "Where is the team?", text: "Our offices are in Dubai, UAE and Patna, India. Write to sales@fleetarabia.com or book a demo." },
+              { title: "Where is the team?", text: "Our offices are in Sharjah, UAE and Patna, India. Write to sales@fleetarabia.com or book a demo." },
               { title: "How is FleetArabia priced?", text: "By subscription, or as an on-premise installation. Tell us your modules, branches and users, and we send you a quotation." },
             ],
           },

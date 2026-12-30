@@ -142,7 +142,7 @@ export default function Footer() {
             </h2>
 
             <div className="mt-4 space-y-2.5 text-sm leading-6 text-slate-300">
-              <p>Dubai, Free Zone, UAE</p>
+              <p>Sharjah Media City, Sharjah, UAE</p>
               <p>Patna, Bihar, India 800002</p>
               <p>
                 <a

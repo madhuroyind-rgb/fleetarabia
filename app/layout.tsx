@@ -33,7 +33,7 @@ const organizationJsonLd = {
   "@id": ORGANIZATION_ID,
   name: "FleetArabia",
   legalName: "FleetArabia Technology LLC",
-  foundingDate: "2025-12",
+  foundingDate: "2026-12-29",
   url: SITE_URL,
   logo: `${SITE_URL}/icon.svg`,
   image: `${SITE_URL}/opengraph-image`,
@@ -41,13 +41,14 @@ const organizationJsonLd = {
     "FleetArabia is one mobility platform and cloud ERP for rental, leasing, transport and workshop businesses in the UAE.",
   email: "sales@fleetarabia.com",
   sameAs: [LINKEDIN_URL],
-  // Dubai first: the UAE office is the primary market. addressRegion is the emirate
-  // ("Free Zone" is not a region). Street and free-zone name to be added when confirmed.
+  // Sharjah first: the UAE office is the primary market. addressRegion is the emirate
+  // ("Free Zone" is not a region). Address and founding date as on the certificate of formation.
   address: [
     {
       "@type": "PostalAddress",
-      addressLocality: "Dubai",
-      addressRegion: "Dubai",
+      streetAddress: "Sharjah Media City",
+      addressLocality: "Sharjah",
+      addressRegion: "Sharjah",
       addressCountry: "AE",
     },
     {

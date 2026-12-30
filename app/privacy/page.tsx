@@ -37,6 +37,10 @@ export default function PrivacyPage() {
           until you close the tab, so the chat does not start again on every page.
         </p>
         <p className="mt-2">
+          If you email us a CV or a job application, we use it only to consider you for work
+          with us.
+        </p>
+        <p className="mt-2">
           If you accept analytics cookies, we also collect standard usage data when you
           browse the site — pages viewed, approximate location (city/country level), device
           and browser type, and the site that referred you — via Google Analytics 4. To stop

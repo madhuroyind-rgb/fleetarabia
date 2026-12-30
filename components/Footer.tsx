@@ -143,6 +143,7 @@ export default function Footer() {
 
             <div className="mt-4 space-y-2.5 text-sm leading-6 text-slate-300">
               <p>Sharjah Media City, Sharjah, UAE</p>
+              <p>Office 218, Amanora Ascent Avenue, Hadapsar, Pune, India 411028</p>
               <p>Patna, Bihar, India 800002</p>
               <p>
                 <a

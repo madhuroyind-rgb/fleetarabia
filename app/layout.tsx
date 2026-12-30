@@ -53,6 +53,14 @@ const organizationJsonLd = {
     },
     {
       "@type": "PostalAddress",
+      streetAddress: "Office 218, Amanora Ascent Avenue, Amanora Township, Hadapsar",
+      addressLocality: "Pune",
+      addressRegion: "Maharashtra",
+      postalCode: "411028",
+      addressCountry: "IN",
+    },
+    {
+      "@type": "PostalAddress",
       addressLocality: "Patna",
       addressRegion: "Bihar",
       postalCode: "800002",

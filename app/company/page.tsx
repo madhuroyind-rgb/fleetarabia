@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageOpenGraph } from "@/lib/seo";
 import EnterprisePage from "@/components/EnterprisePage";
+import puneOffice from "@/app/_photos/pune-office.jpg";
 import { Building2, CalendarDays, Cloud, Code2, Eye, Layers, MapPin, Target, Wrench } from "lucide-react";
 
 // Owner, 2026-12-21: "we are one mobility solution provider and full ERP", a software company,
@@ -35,7 +36,7 @@ export default function CompanyPage() {
           facts: [
             { label: "Company", detail: "FleetArabia Technology LLC", icon: Building2 },
             { label: "Established", detail: "December 29, 2026, Sharjah", icon: CalendarDays },
-            { label: "Offices", detail: "Sharjah, UAE · Patna, India", icon: MapPin },
+            { label: "Offices", detail: "Sharjah, UAE · Pune and Patna, India", icon: MapPin },
             { label: "Product", detail: "16 modules on one cloud ERP", icon: Layers },
           ],
         }}
@@ -45,6 +46,11 @@ export default function CompanyPage() {
             look: "split",
             title: "About FleetArabia Technology LLC",
             text: "Established on December 29, 2026 in Sharjah Media City, Sharjah, United Arab Emirates, FleetArabia Technology LLC is a software and technology company. We develop integrated cloud ERP solutions for the mobility and automotive industries.",
+            picture: {
+              src: puneOffice,
+              alt: "Amanora Ascent Avenue, a glass office building with a rounded corner, in Hadapsar, Pune",
+              caption: "Our Pune office is in this building: Amanora Ascent Avenue, Hadapsar (building illustration).",
+            },
             items: [
               { title: "Our flagship platform", text: "FleetArabia is designed to simplify and connect business operations across car rental, vehicle leasing, chauffeur services, limousine operations, car sales, automotive workshops and corporate fleet management." },
               { title: "More than fleet software", text: "FleetArabia brings operational management and enterprise business functions together in one platform, in the cloud or on-premise, with modules for Finance & Accounting, CRM, Sales, Purchasing, Inventory, Human Resources and Payroll." },
@@ -115,7 +121,7 @@ export default function CompanyPage() {
             items: [
               { title: "Is FleetArabia a car rental company?", text: "No. FleetArabia is a software company. We provide the system; car rental, leasing, transport and fleet companies use it to run their business." },
               { title: "Who is FleetArabia for?", text: "Car rental and leasing companies, chauffeur and limousine services, car dealers, workshops, company fleets, and groups that run several of these businesses." },
-              { title: "Where is the team?", text: "Our offices are in Sharjah, UAE and Patna, India. Write to sales@fleetarabia.com or book a demo." },
+              { title: "Where is the team?", text: "Our offices are in Sharjah, UAE, and in Pune and Patna, India. Write to sales@fleetarabia.com or book a demo." },
               { title: "How is FleetArabia priced?", text: "By subscription, or as an on-premise installation. Tell us your modules, branches and users, and we send you a quotation." },
             ],
           },

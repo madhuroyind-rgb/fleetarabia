@@ -49,6 +49,8 @@ type Section = {
   anchors?: boolean;
   // Phone screens shown in a row under the items.
   screens?: Screen[];
+  // A picture under the text of a "split" section, with a caption.
+  picture?: Screen;
 };
 
 type Cta = { label: string; href: string };
@@ -227,6 +229,18 @@ function PageSection({ section, background }: { section: Section; background: st
           <h2 className={H2}>{section.title}</h2>
           {section.text && (
             <p className={`mt-3 text-base leading-relaxed md:text-lg ${look === "band" ? "text-cyan-50" : "text-slate-600"}`}>{section.text}</p>
+          )}
+          {section.picture && (
+            <figure className="mt-6">
+              <Image
+                src={section.picture.src}
+                alt={section.picture.alt}
+                placeholder="blur"
+                sizes="(min-width: 1280px) 467px, (min-width: 1024px) 38vw, 100vw"
+                className="h-auto w-full rounded-2xl"
+              />
+              <figcaption className="mt-2.5 text-[15px] leading-snug text-slate-700">{section.picture.caption}</figcaption>
+            </figure>
           )}
         </div>
         <Items section={section} look={look} />

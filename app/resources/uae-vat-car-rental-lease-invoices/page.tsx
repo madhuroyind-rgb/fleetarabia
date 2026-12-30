@@ -162,7 +162,7 @@ export default function VatInvoicesPage() {
           </p>
         </GuideSection>
 
-        <GuideSection title="Electronic invoicing is close">
+        <GuideSection title="Electronic invoicing has started">
           <p>
             From January 1, 2027, businesses with annual revenue of AED 50 million or more{" "}
             <a className={GUIDE_LINK} href="https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/" target="_blank" rel="noopener">

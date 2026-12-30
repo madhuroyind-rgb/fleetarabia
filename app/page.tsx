@@ -396,7 +396,7 @@ function Clients() {
           </div>
         </div>
         <div className="border-t border-slate-200 pt-7 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
-          <h2 className={H2}>UAE e-invoicing starts January 1, 2027</h2>
+          <h2 className={H2}>UAE e-invoicing has started: smaller companies join on July 1, 2027</h2>
           <p className="mt-4 leading-relaxed text-slate-600">
             Which rental and lease invoices must be electronic, the dates, the penalties, and a plan to prepare.
           </p>

@@ -8,7 +8,7 @@ export const LINKEDIN_URL = "https://www.linkedin.com/company/145205769/";
 // updated = the day the page's own text or title last changed (not a site-wide style change).
 // The sitemap sends it to search engines as lastmod, so change it whenever you edit a page's words.
 export const SITE_ROUTES = [
-  { path: "/", label: "Home", updated: "2026-12-24" },
+  { path: "/", label: "Home", updated: "2027-01-01" },
   { path: "/platform", label: "Platform", updated: "2026-12-24" },
   { path: "/solutions", label: "Solutions", updated: "2026-12-30" },
   { path: "/solutions/car-rental-software", label: "Car Rental Software", updated: "2026-12-24" },
@@ -31,11 +31,11 @@ export const SITE_ROUTES = [
   { path: "/services", label: "Services", updated: "2026-12-24" },
   { path: "/pricing", label: "Pricing", updated: "2026-12-24" },
   { path: "/company", label: "Company", updated: "2026-12-30" },
-  { path: "/resources", label: "Resources", updated: "2026-12-24" },
+  { path: "/resources", label: "Resources", updated: "2027-01-01" },
   { path: "/resources/recover-salik-tolls-from-rental-customers", label: "Recovering Salik Tolls", updated: "2026-12-16" },
   { path: "/resources/traffic-fines-on-rental-cars-uae", label: "Traffic Fines on Rental Cars", updated: "2026-12-16" },
   { path: "/resources/uae-e-invoicing-car-rental-companies", label: "UAE E-Invoicing for Rentals", updated: "2026-12-30" },
-  { path: "/resources/uae-vat-car-rental-lease-invoices", label: "VAT on Rental Invoices", updated: "2026-12-16" },
+  { path: "/resources/uae-vat-car-rental-lease-invoices", label: "VAT on Rental Invoices", updated: "2027-01-01" },
   { path: "/resources/vehicle-handover-inspection-checklist", label: "Vehicle Handover Checklist", updated: "2026-12-16" },
   { path: "/resources/fleet-digital-transformation-guide", label: "Moving Off Spreadsheets", updated: "2026-12-16" },
   { path: "/resources/erp-integration-checklist", label: "ERP Selection Checklist", updated: "2026-12-16" },

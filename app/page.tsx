@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight, Globe, Handshake, Smartphone } from "lucide-react";
+import NewYearGreeting from "@/components/NewYearGreeting";
 import Reveal from "@/components/Reveal";
 import { pageOpenGraph } from "@/lib/seo";
 import StepStrip from "@/components/StepStrip";
@@ -133,6 +134,7 @@ export default function Home() {
       <Roles />
       <Clients />
       <CTA />
+      <NewYearGreeting />
     </main>
   );
 }

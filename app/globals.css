@@ -154,6 +154,11 @@ a {
   }
 }
 
+/* The cookie bar waits until the New Year greeting (components/NewYearGreeting.tsx) is closed. */
+body:has([data-greeting][open]) [data-consent-bar] {
+  display: none;
+}
+
 /* Website chat (components/ChatLauncher.tsx): each new message slides in. */
 @keyframes fa-bubble {
   from { opacity: 0; transform: translateY(6px); }

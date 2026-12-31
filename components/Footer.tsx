@@ -183,7 +183,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-5 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 FleetArabia Technology LLC. All rights reserved.</p>
+          <p>© 2027 FleetArabia Technology LLC. All rights reserved.</p>
 
           <div className="flex flex-wrap gap-5">
             <Link href="/privacy" className="transition hover:text-cyan-300">

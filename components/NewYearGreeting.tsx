@@ -5,9 +5,9 @@ import Image from "next/image";
 import poster from "@/app/_photos/new-year-2027.jpg";
 
 // New Year greeting (owner 2026-12-31): opens in the center of the home page, once per visit,
-// from midnight on 1 January to the end of 7 January 2027, UAE time. After that it never shows,
+// from 31 December 2026 (owner: start now) to the end of 7 January 2027, UAE time. After that it never shows,
 // so this file, the photo and the line in app/page.tsx can be deleted.
-const START = Date.parse("2027-01-01T00:00:00+04:00");
+const START = Date.parse("2026-12-31T00:00:00+04:00");
 const END = Date.parse("2027-01-08T00:00:00+04:00");
 const STORAGE_KEY = "fa-new-year-2027";
 

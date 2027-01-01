@@ -9,10 +9,10 @@ import StepStrip from "@/components/StepStrip";
 import { ARROW, DEMO_BUTTON, H2, HERO_TEXT_LEFT, LINK_ON_TEAL, SECTION, WRAP } from "@/components/ui";
 import { slugify } from "@/lib/slug";
 import { MODULE_ICONS } from "@/lib/modules";
-import dubaiRoad from "./_photos/dubai-road.jpg";
+import fleetOverview from "./_photos/fleet-overview.jpg";
 import dubaiAerial from "./_photos/dubai-aerial.jpg";
-import carKeys from "./_photos/car-keys.jpg";
-import workshop from "./_photos/workshop.jpg";
+import bookingPlanner from "./_photos/booking-planner.jpg";
+import workshopDesk from "./_photos/workshop-desk.jpg";
 import officeDesk from "./_photos/office-desk.jpg";
 import appStaffHome from "./_photos/app/staff-home.jpg";
 import appInspectionPhotos from "./_photos/app/inspection-photos.jpg";
@@ -36,8 +36,8 @@ const mainModules: (Module & { title: string; text: string; link: string; photo?
     text: "Reservation, agreement, handover, return and invoice, for daily and monthly rentals.",
     href: "/solutions/car-rental-software",
     link: "Car Rental Software",
-    photo: carKeys,
-    alt: "A hand holding a car key",
+    photo: bookingPlanner,
+    alt: "FleetArabia booking planner on a laptop and a vehicle inspection on a tablet",
   },
   {
     name: "Workshop Management",
@@ -45,8 +45,8 @@ const mainModules: (Module & { title: string; text: string; link: string; photo?
     text: "Service bookings, estimates, job cards and quality checks, until the car is back on the road.",
     href: "/solutions/workshop-management",
     link: "Workshop Management",
-    photo: workshop,
-    alt: "A technician in gloves working under a car",
+    photo: workshopDesk,
+    alt: "A workshop employee using FleetArabia on a laptop, with cars on lifts behind",
   },
   {
     name: "Finance & Accounting",
@@ -170,13 +170,13 @@ function Hero() {
         </div>
         <div className="relative h-44 sm:h-64 lg:h-auto lg:min-h-[24rem]">
           <Image
-            src={dubaiRoad}
-            alt="Cars on a wide road between the towers of Dubai"
+            src={fleetOverview}
+            alt="FleetArabia on a laptop, tablet and phone: fleet overview, vehicle inspection and today's jobs"
             fill
             preload
             placeholder="blur"
             sizes="(min-width: 1024px) 28vw, 100vw"
-            className="object-cover object-[35%_70%]"
+            className="object-cover object-[9%_50%]"
           />
         </div>
       </div>
@@ -212,7 +212,7 @@ function Modules() {
                         fill
                         placeholder="blur"
                         sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-                        className={`object-cover ${item.name === "Car Rental Management" ? "object-bottom" : ""}`}
+                        className="object-cover"
                       />
                     </div>
                   )}

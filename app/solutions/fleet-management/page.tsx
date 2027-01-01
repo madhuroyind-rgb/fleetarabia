@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import EnterprisePage from "@/components/EnterprisePage";
-import dubaiAerial from "@/app/_photos/dubai-aerial.jpg";
+import fleetOverview from "@/app/_photos/fleet-overview.jpg";
 import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
 import {
   ArrowLeftRight,
@@ -49,7 +49,7 @@ export default function FleetManagementPage() {
         description="Keep one register of your vehicles and your drivers, with their documents and expiry dates. Move vehicles between branches, import fuel-card statements, and follow accidents from the police report to settlement, in the same cloud ERP as your contracts and finance."
         secondaryCta={{ label: "See the Cloud ERP", href: "/platform" }}
         proofPoints={["Vehicle Register", "Driver Documents & Expiry", "Fuel-Card Statements"]}
-        photo={{ src: dubaiAerial, alt: "Dubai from above, with its towers and highway junctions" }}
+        photo={{ src: fleetOverview, alt: "FleetArabia on a laptop, tablet and phone: fleet overview, vehicle inspection and today's jobs", position: "object-[30%_50%]" }}
         visual={{
           kind: "flow",
           caption: "One register, many records",

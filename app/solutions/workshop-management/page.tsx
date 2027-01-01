@@ -4,7 +4,7 @@ import EnterprisePage from "@/components/EnterprisePage";
 import workshopPipeline from "@/app/_photos/app/workshop-pipeline.jpg";
 import workshopJobProgress from "@/app/_photos/app/workshop-job-progress.jpg";
 import workshopJobWork from "@/app/_photos/app/workshop-job-work.jpg";
-import workshop from "@/app/_photos/workshop.jpg";
+import workshopDesk from "@/app/_photos/workshop-desk.jpg";
 import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
 import {
   CalendarCheck,
@@ -52,7 +52,7 @@ export default function WorkshopManagementPage() {
         description="For fleets that service their own vehicles: one workflow from the service booking to the vehicle's release, with receipt, inspection, estimate, approval, job card, bays, technicians, parts, labor and a quality check with road test in between."
         secondaryCta={{ label: "See the Cloud ERP", href: "/platform" }}
         proofPoints={["Booking to Release", "Parts & Labor Costing", "Quality Check & Road Test"]}
-        photo={{ src: workshop, alt: "A technician in gloves working under a car" }}
+        photo={{ src: workshopDesk, alt: "A workshop employee using FleetArabia on a laptop, with cars on lifts behind", position: "object-[62%_50%]" }}
         visual={{
           kind: "flow",
           caption: "One workshop visit",

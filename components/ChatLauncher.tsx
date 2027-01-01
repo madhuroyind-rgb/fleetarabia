@@ -17,7 +17,6 @@ const whatsappHref = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${
 const AREAS = [
   { value: "FleetArabia OneCloud ERP", label: "FleetArabia OneCloud ERP" },
   { value: "Custom development", label: "Custom development" },
-  { value: "Infrastructure", label: "Infrastructure: Oracle OCI & network" },
   { value: "Support", label: "Support for my FleetArabia system" },
 ];
 
@@ -28,7 +27,6 @@ const OPTIONS: Record<string, string[]> = {
     "All modules",
   ],
   "Custom development": ["Website development", "Android app", "iOS app", "Integration with other systems", "Something else"],
-  Infrastructure: ["Oracle Cloud (OCI)", "Network", "Other infrastructure"],
   Support: ["Login or access", "A screen or report", "Billing or invoices", "Something else"],
 };
 
@@ -61,7 +59,6 @@ function question(field: Field, answers: Answers, hello: string) {
       return `${hello}! Welcome to FleetArabia. How can I assist you today? Tell me what you're looking for.`;
     case "option":
       if (answers.area === "Custom development") return "Great. What would you like us to build?";
-      if (answers.area === "Infrastructure") return "Which infrastructure work do you need?";
       if (answers.area === "Support") return "Sorry to hear you need help. What is it about?";
       return "Great choice. Which part of FleetArabia OneCloud ERP interests you?";
     case "details":

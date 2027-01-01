@@ -68,6 +68,7 @@ export default function SolutionsPage() {
         ],
       }}
       finalCtaTitle="Not sure which modules you need? Ask us."
+      finalCtaLink={{ label: "See the Cloud ERP", href: "/platform" }}
       sections={[
         {
           eyebrow: "Rental, Transport and Sales",

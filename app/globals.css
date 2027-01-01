@@ -58,6 +58,7 @@
 }
 
 html {
+  --header-height: 78px;
   scroll-behavior: smooth;
   /* clip, not hidden: hidden makes a scroll box, and the header then stops being sticky. */
   overflow-x: clip;
@@ -77,17 +78,17 @@ a {
 }
 
 ::selection {
-  background: #1d4ed8;
+  background: #087674;
   color: white;
 }
 
 /* FleetArabia header final polish */
 .fleet-navbar {
-  min-height: 78px !important;
+  min-height: var(--header-height) !important;
 }
 
 .fleet-navbar-inner {
-  min-height: 78px !important;
+  min-height: var(--header-height) !important;
   gap: 20px !important;
 }
 
@@ -111,12 +112,8 @@ a {
 }
 
 @media (max-width: 1024px) {
-  .fleet-navbar {
-    min-height: 70px !important;
-  }
-
-  .fleet-navbar-inner {
-    min-height: 70px !important;
+  html {
+    --header-height: 70px;
   }
 
   .fleet-contact-cta {
@@ -151,6 +148,27 @@ a {
 @media (max-width: 639.98px) {
   body:has([data-consent-bar]) [data-chat-launcher] {
     bottom: 9rem; /* bar is ~133px tall on phones; leaves ~11px of air */
+  }
+}
+
+/* The open phone menu fills the screen; the chat button would cover its links. */
+@media (max-width: 1023.98px) {
+  body:has(#fleet-mobile-menu) [data-chat-launcher] {
+    display: none;
+  }
+}
+
+/* The row of section links (components/EnterprisePage.tsx) stays under the header, except on
+   very low screens, such as a phone on its side. A jump then stops below the header and the row. */
+@media (min-height: 600px) {
+  [data-section-links] {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 30;
+  }
+
+  main:has([data-section-links]) :is(section, li)[id] {
+    scroll-margin-top: calc(var(--header-height) + 45px);
   }
 }
 

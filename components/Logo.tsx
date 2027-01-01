@@ -16,8 +16,8 @@ export default function Logo({ className = "h-10 w-10" }: { className?: string }
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#22d3ee" />
-          <stop offset="100%" stopColor="#2563eb" />
+          <stop offset="0%" stopColor="#14b8a6" />
+          <stop offset="100%" stopColor="#087674" />
         </linearGradient>
       </defs>
       <rect width="40" height="40" rx="12" fill={`url(#${gradientId})`} />

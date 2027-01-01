@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, type LucideIcon } from "lucide-react";
 import HeroVisual, { type HeroVisualSpec } from "@/components/HeroVisual";
 import StepStrip from "@/components/StepStrip";
-import { ARROW, DEMO_BUTTON, H2, HERO_TEXT_LEFT, LINK_ON_TEAL, SECTION, WRAP } from "@/components/ui";
+import { ARROW, DEMO_BUTTON, H2, HERO_GRID, HERO_PICTURE, HERO_TITLE, LINK_ON_TEAL, SECTION, WRAP } from "@/components/ui";
 import { slugify } from "@/lib/slug";
 
 type Item = {
@@ -27,7 +27,7 @@ type Look =
   | "split"
   // The one dark teal band of a page. Use it once, and never as the last section.
   | "band"
-  // Questions and answers.
+  // Questions that open their answer when tapped.
   | "faq"
   // Titles only, with ticks.
   | "ticks";
@@ -68,11 +68,13 @@ type EnterprisePageProps = {
   // The hero's right-hand panel, specific to the page (see HeroVisual.tsx).
   visual: HeroVisualSpec;
   // A photo in place of the panel. A "flow" panel then becomes a row of steps under the hero.
-  // full: show the whole picture, never cropped (for pictures of our screens). Otherwise it fills the panel.
+  // full: show the whole picture, never cropped (for pictures of our screens). Otherwise it is cropped to 16:10.
   photo?: { src: StaticImageData; alt: string; full?: boolean };
   sections: Section[];
   finalCtaTitle?: string;
   finalCtaText?: string;
+  // The link beside "Book a Demo" at the end of the page.
+  finalCtaLink?: Cta;
   // Shown directly under the hero, before the sections.
   children?: ReactNode;
 };
@@ -105,21 +107,20 @@ export default function EnterprisePage({
   sections,
   finalCtaTitle = "Ready to modernize your mobility operations?",
   finalCtaText = "Tell us how your rental, leasing, transport or workshop operation runs today, and we'll show you how it looks in one system.",
+  finalCtaLink = { label: "View Solutions", href: "/solutions" },
   children,
 }: EnterprisePageProps) {
   const backgrounds = backgroundsFor(sections);
 
   return (
     <main className="bg-white text-slate-950">
-      <section className="@container bg-[#065f5e] text-white">
-        <div className={photo ? "grid lg:grid-cols-[1.05fr_0.95fr]" : `grid items-start lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 ${WRAP}`}>
+      <section className="bg-[#065f5e] text-white">
+        <div className={`${photo ? "" : "items-start"} ${HERO_GRID}`}>
           <div
-            className={`px-5 pb-7 pt-8 sm:px-6 lg:py-12 ${
-              photo ? `lg:flex lg:flex-col lg:justify-center lg:pr-12 ${HERO_TEXT_LEFT}` : "xl:px-0"
-            }`}
+            className={`px-5 pb-7 pt-8 sm:px-6 lg:py-12 xl:px-0 ${photo ? "lg:flex lg:flex-col lg:justify-center" : ""}`}
           >
             <p className="text-[15px] font-semibold text-cyan-100">{eyebrow}</p>
-            <h1 className="mt-2 max-w-2xl text-[1.875rem] font-extrabold leading-[1.12] tracking-tight sm:text-[2.5rem] xl:text-[2.875rem]">
+            <h1 className={`mt-2 max-w-2xl ${HERO_TITLE}`}>
               {highlight ? `${title} ${highlight}` : title}
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-cyan-50 md:text-lg">{description}</p>
@@ -146,26 +147,25 @@ export default function EnterprisePage({
           </div>
 
           {photo?.full ? (
-            <div className="lg:flex lg:items-center lg:py-10 lg:pr-6">
+            <div className={HERO_PICTURE}>
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 preload
                 placeholder="blur"
-                sizes="(min-width: 1024px) 47vw, 100vw"
-                className="h-auto w-full lg:max-w-[56rem] lg:rounded-2xl"
+                sizes="(min-width: 1280px) 563px, (min-width: 1024px) 44vw, 100vw"
+                className="h-auto w-full lg:rounded-2xl"
               />
             </div>
           ) : photo ? (
-            <div className="relative h-52 sm:h-80 lg:h-auto lg:min-h-[28rem]">
+            <div className={HERO_PICTURE}>
               <Image
                 src={photo.src}
                 alt={photo.alt}
-                fill
                 preload
                 placeholder="blur"
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
+                sizes="(min-width: 1280px) 563px, (min-width: 1024px) 44vw, 100vw"
+                className="h-52 w-full object-cover sm:h-80 lg:aspect-[16/10] lg:h-auto lg:rounded-2xl"
               />
             </div>
           ) : (
@@ -195,8 +195,8 @@ export default function EnterprisePage({
               Book a Demo
               <ArrowRight aria-hidden="true" className={ARROW} />
             </Link>
-            <Link href="/solutions" className={LINK_ON_TEAL}>
-              View Solutions
+            <Link href={finalCtaLink.href} className={LINK_ON_TEAL}>
+              {finalCtaLink.label}
               <ArrowRight aria-hidden="true" className={ARROW} />
             </Link>
           </div>
@@ -208,9 +208,10 @@ export default function EnterprisePage({
 
 function OnThisPage({ sections }: { sections: Section[] }) {
   return (
-    <nav aria-label="On this page" className="border-b border-slate-200 bg-white">
-      {/* One line that scrolls sideways on a phone; it wraps on a computer. */}
-      <ul className={`flex gap-x-6 overflow-x-auto px-5 [scrollbar-width:none] sm:px-6 lg:flex-wrap lg:gap-x-7 xl:px-0 ${WRAP}`}>
+    // Stays under the header while the page scrolls (see globals.css).
+    <nav aria-label="On this page" data-section-links="" className="border-b border-slate-200 bg-white">
+      {/* One line; it scrolls sideways when the screen is too narrow for it. */}
+      <ul className={`flex gap-x-6 overflow-x-auto lg:gap-x-5 px-5 [scrollbar-width:none] sm:px-6 xl:px-0 ${WRAP}`}>
         {sections.map((section) => (
           <li key={section.title} className="shrink-0">
             <a
@@ -305,14 +306,22 @@ function Items({ section, look }: { section: Section; look: Look }) {
 
   if (look === "faq") {
     return (
-      <dl className="divide-y divide-slate-200 border-y border-slate-200">
-        {items.map((item) => (
-          <div key={item.title} className="py-4">
-            <dt className="text-[17px] font-bold leading-snug">{item.title}</dt>
-            <dd className="mt-1.5 leading-relaxed text-slate-600">{item.text}</dd>
-          </div>
+      // The first answer is open, so it is clear that the others open too.
+      <div className="divide-y divide-slate-200 border-y border-slate-200">
+        {items.map((item, index) => (
+          <details key={item.title} open={index === 0} className="group/faq">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-bold leading-snug hover:text-[#087674] [&::-webkit-details-marker]:hidden">
+              {item.title}
+              <ChevronDown
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 text-[#087674] transition-transform group-open/faq:rotate-180 motion-reduce:transition-none"
+                strokeWidth={2.2}
+              />
+            </summary>
+            <p className="pb-4 pr-9 leading-relaxed text-slate-600">{item.text}</p>
+          </details>
         ))}
-      </dl>
+      </div>
     );
   }
 

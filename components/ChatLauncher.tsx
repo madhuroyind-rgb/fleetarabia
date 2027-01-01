@@ -133,7 +133,7 @@ function BotBubble({ children }: { children: ReactNode }) {
 function AgentBubble({ name, children }: { name: string | null; children: ReactNode }) {
   return (
     <div className="flex items-end gap-2 motion-safe:animate-[fa-bubble_0.25s_ease-out]">
-      <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-700 text-[11px] font-black text-white">
+      <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#043f3e] text-[11px] font-black text-white">
         {(name?.trim()[0] ?? "F").toUpperCase()}
       </span>
       <div className="max-w-[85%]">
@@ -506,7 +506,7 @@ export default function ChatLauncher() {
         aria-label={open ? "Close the FleetArabia chat" : "Talk to FleetArabia"}
         aria-expanded={open}
         aria-controls={open ? "chat-launcher-panel" : undefined}
-        className="pointer-events-auto relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 text-white shadow-lg shadow-cyan-500/40 ring-1 ring-white/25 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+        className="pointer-events-auto relative flex h-14 w-14 items-center justify-center rounded-full bg-[#087674] text-white shadow-lg shadow-slate-900/30 ring-2 ring-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#065f5e] hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#087674] focus-visible:ring-offset-2 focus-visible:ring-offset-white active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
       >
         {open ? (
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2.5}>
@@ -538,10 +538,8 @@ export default function ChatLauncher() {
           style={lift}
           className="pointer-events-auto mb-3 flex max-h-[min(34rem,calc(100dvh-7rem))] w-[min(23rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl bg-white shadow-[0_24px_60px_-12px_rgba(4,17,36,0.45)] ring-1 ring-slate-900/10 motion-safe:transition motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:translate-y-2 motion-safe:starting:opacity-0 max-sm:[body:has([data-consent-bar])_&]:max-h-[calc(100dvh-15rem)]"
         >
-          <div className="relative shrink-0 overflow-hidden bg-[linear-gradient(135deg,#087674_0%,#0e7490_55%,#1d4ed8_100%)] px-5 py-4">
-            <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-cyan-300/20 blur-2xl" />
-            <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 right-10 h-28 w-28 rounded-full border border-white/15" />
-            <div className="relative flex items-center gap-3">
+          <div className="shrink-0 bg-[#065f5e] px-5 py-4">
+            <div className="flex items-center gap-3">
               <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-sm font-black text-white ring-1 ring-white/30">
                 FA
               </span>

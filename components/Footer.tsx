@@ -69,7 +69,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h2 className="text-xs font-black uppercase tracking-[0.22em] text-cyan-200">
+      <h2 className="text-xs font-black uppercase tracking-[0.22em] text-[#99f6e4]">
         {title}
       </h2>
       <ul className="mt-3 space-y-2">
@@ -77,7 +77,7 @@ function FooterColumn({
           <li key={item.label}>
             <Link
               href={item.href}
-              className="text-sm leading-6 text-slate-400 transition hover:text-cyan-300"
+              className="text-sm leading-6 text-cyan-50/80 transition hover:text-[#5eead4]"
             >
               {item.label}
             </Link>
@@ -90,10 +90,8 @@ function FooterColumn({
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#041124] text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_10%_0%,rgba(34,211,238,0.14),transparent_32%),radial-gradient(circle_at_90%_20%,rgba(37,99,235,0.16),transparent_30%)]" />
-
-      <div className="relative mx-auto max-w-7xl px-5 py-9 sm:px-6 lg:pb-7 lg:pt-10">
+    <footer className="bg-[#043f3e] text-white">
+      <div className="mx-auto max-w-7xl px-5 py-9 sm:px-6 lg:pb-7 lg:pt-10">
         <div className="grid gap-6 lg:grid-cols-[1fr_2.5fr_0.95fr] lg:gap-8">
           <div>
             <Link href="/" className="inline-flex items-center gap-3">
@@ -101,15 +99,15 @@ export default function Footer() {
 
               <div>
                 <div className="text-2xl font-black leading-none tracking-tight">
-                  Fleet<span className="text-cyan-400">Arabia</span>
+                  Fleet<span className="text-[#5eead4]">Arabia</span>
                 </div>
-                <div className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
+                <div className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-cyan-50/80">
                   Mobility &amp; Cloud ERP
                 </div>
               </div>
             </Link>
 
-            <p className="mt-4 max-w-sm text-sm leading-7 text-slate-400">
+            <p className="mt-4 max-w-sm text-sm leading-7 text-cyan-50/80">
               FleetArabia is one mobility platform and cloud ERP for rental,
               leasing, transport and workshop businesses in the UAE.
             </p>
@@ -118,7 +116,7 @@ export default function Footer() {
               href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2.5 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-300/40 hover:text-cyan-300"
+              className="mt-4 inline-flex items-center gap-2.5 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-[#5eead4]/50 hover:text-[#5eead4]"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -138,19 +136,19 @@ export default function Footer() {
             ))}
           </div>
 
-          <div className="rounded-[1.75rem] border border-cyan-300/20 bg-cyan-300/[0.06] p-6">
-            <h2 className="text-xs font-black uppercase tracking-[0.22em] text-cyan-200">
+          <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-6">
+            <h2 className="text-xs font-black uppercase tracking-[0.22em] text-[#99f6e4]">
               Contact
             </h2>
 
-            <div className="mt-4 space-y-2.5 text-sm leading-6 text-slate-300">
+            <div className="mt-4 space-y-2.5 text-sm leading-6 text-cyan-50">
               <p>Sharjah Media City, Sharjah, UAE</p>
               <p>Office 218, Amanora Ascent Avenue, Hadapsar, Pune, India 411028</p>
               <p>Patna, Bihar, India 800002</p>
               <p>
                 <a
                   href="mailto:sales@fleetarabia.com"
-                  className="transition hover:text-cyan-300"
+                  className="transition hover:text-[#5eead4]"
                 >
                   sales@fleetarabia.com
                 </a>
@@ -158,7 +156,7 @@ export default function Footer() {
               <p>
                 <a
                   href="tel:+919060002063"
-                  className="transition hover:text-cyan-300"
+                  className="transition hover:text-[#5eead4]"
                 >
                   +91 90600 02063 (India)
                 </a>
@@ -166,7 +164,7 @@ export default function Footer() {
               <p>
                 <a
                   href="tel:+971585868864"
-                  className="transition hover:text-cyan-300"
+                  className="transition hover:text-[#5eead4]"
                 >
                   +971 58 586 8864 (UAE)
                 </a>
@@ -183,20 +181,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-5 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
+        <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-5 text-xs text-cyan-50/80 md:flex-row md:items-center md:justify-between">
           <p>© 2027 FleetArabia Technology LLC. All rights reserved.</p>
 
           <div className="flex flex-wrap gap-5">
-            <Link href="/privacy" className="transition hover:text-cyan-300">
+            <Link href="/privacy" className="transition hover:text-[#5eead4]">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="transition hover:text-cyan-300">
+            <Link href="/terms" className="transition hover:text-[#5eead4]">
               Terms of Use
             </Link>
-            <Link href="/sitemap" className="transition hover:text-cyan-300">
+            <Link href="/sitemap" className="transition hover:text-[#5eead4]">
               Sitemap
             </Link>
-            <CookieSettingsButton className="transition hover:text-cyan-300" />
+            <CookieSettingsButton className="transition hover:text-[#5eead4]" />
           </div>
         </div>
       </div>

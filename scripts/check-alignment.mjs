@@ -26,7 +26,9 @@ const MEASURE = `(() => {
     if (r.width === 0 || cs.display === "none") return null;
     // The hero's container runs to the screen's edge on small screens; its children carry the padding.
     if (r.left <= 0 && parseFloat(cs.paddingLeft) === 0) {
-      const kids = [...el.children].map((k) => [k.getBoundingClientRect(), getComputedStyle(k)]).filter(([b]) => b.width > 0);
+      // A picture that fills the whole width of a phone is meant to: it is not a content edge.
+      const picture = (k, b) => !k.innerText.trim() && b.left <= 0 && b.right >= innerWidth;
+      const kids = [...el.children].map((k) => [k.getBoundingClientRect(), getComputedStyle(k), k]).filter(([b, , k]) => b.width > 0 && !picture(k, b));
       return { where: "main", left: Math.round(Math.min(...kids.map(([b, c]) => b.left + parseFloat(c.paddingLeft)))),
                right: Math.round(Math.max(...kids.map(([b, c]) => b.right - parseFloat(c.paddingRight)))) };
     }

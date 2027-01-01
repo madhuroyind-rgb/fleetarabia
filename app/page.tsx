@@ -6,7 +6,7 @@ import NewYearGreeting from "@/components/NewYearGreeting";
 import Reveal from "@/components/Reveal";
 import { pageOpenGraph } from "@/lib/seo";
 import StepStrip from "@/components/StepStrip";
-import { ARROW, DEMO_BUTTON, H2, HERO_TEXT_LEFT, LINK_ON_TEAL, SECTION, WRAP } from "@/components/ui";
+import { ARROW, DEMO_BUTTON, H2, HERO_GRID, HERO_PICTURE, HERO_TITLE, LINK_ON_TEAL, SECTION, WRAP } from "@/components/ui";
 import { slugify } from "@/lib/slug";
 import { MODULE_ICONS } from "@/lib/modules";
 import fleetOverview from "./_photos/fleet-overview.jpg";
@@ -141,10 +141,10 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="@container bg-[#065f5e] text-white">
-      <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
-        <div className={`px-5 pb-8 pt-8 sm:px-6 lg:flex lg:flex-col lg:justify-center lg:py-12 lg:pr-12 ${HERO_TEXT_LEFT}`}>
-          <h1 className="max-w-4xl text-[1.75rem] font-extrabold leading-[1.15] tracking-tight sm:text-[2.25rem] xl:text-[2.625rem]">
+    <section className="bg-[#065f5e] text-white">
+      <div className={HERO_GRID}>
+        <div className="px-5 pb-8 pt-8 sm:px-6 lg:flex lg:flex-col lg:justify-center lg:py-12 xl:px-0">
+          <h1 className={HERO_TITLE}>
             One mobility platform and cloud ERP for rental, leasing and fleet businesses in the UAE and the GCC
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-cyan-50 md:text-lg">
@@ -169,14 +169,14 @@ function Hero() {
           </div>
         </div>
         {/* The whole picture, never cropped: it shows a laptop, a tablet and a phone side by side. */}
-        <div className="lg:flex lg:items-center lg:py-10 lg:pr-6">
+        <div className={HERO_PICTURE}>
           <Image
             src={fleetOverview}
             alt="FleetArabia on a laptop, tablet and phone: fleet overview, vehicle inspection and today's jobs"
             preload
             placeholder="blur"
-            sizes="(min-width: 1024px) 47vw, 100vw"
-            className="h-auto w-full lg:max-w-[56rem] lg:rounded-2xl"
+            sizes="(min-width: 1280px) 563px, (min-width: 1024px) 44vw, 100vw"
+            className="h-auto w-full lg:rounded-2xl"
           />
         </div>
       </div>
@@ -351,7 +351,7 @@ function Roles() {
   return (
     <section className={`bg-[#065f5e] text-white ${SECTION}`}>
       <div className={WRAP}>
-        <h2 className="max-w-3xl text-[1.75rem] font-extrabold leading-[1.15] tracking-tight md:text-[2.75rem]">
+        <h2 className={`max-w-3xl ${H2}`}>
           Built by people who know fleet operations
         </h2>
         <dl className="mt-6 grid gap-5 md:mt-7 md:grid-cols-3 md:gap-10">

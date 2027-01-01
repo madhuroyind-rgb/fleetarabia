@@ -109,7 +109,7 @@ function isActive(pathname: string, item: NavItem) {
   return hrefs.some((href) => pathname === href || pathname.startsWith(`${href}/`));
 }
 
-const GROUP_TITLE = "text-[11px] font-black uppercase tracking-[0.16em] text-cyan-200";
+const GROUP_TITLE = "text-[11px] font-black uppercase tracking-[0.16em] text-[#99f6e4]";
 
 function Chevron({ up = false }: { up?: boolean }) {
   return (
@@ -173,8 +173,8 @@ export default function Navbar() {
       href={link.href}
       onClick={onNavigate}
       aria-current={pathname === link.href ? "page" : undefined}
-      className={`block rounded-lg font-bold transition hover:bg-white/10 hover:text-cyan-300 ${
-        pathname === link.href ? "text-cyan-300" : "text-slate-100"
+      className={`block rounded-lg font-bold transition hover:bg-white/10 hover:text-[#5eead4] ${
+        pathname === link.href ? "text-[#5eead4]" : "text-slate-100"
       } ${className}`}
     >
       {link.label}
@@ -186,7 +186,7 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="fleet-navbar sticky top-0 z-50 border-b border-white/10 bg-[#041124]/95 text-white backdrop-blur-xl"
+      className="fleet-navbar sticky top-0 z-50 border-b border-white/10 bg-[#043f3e] text-white"
     >
       <div className="fleet-navbar-inner mx-auto flex h-[64px] max-w-7xl items-center justify-between px-5 sm:px-6">
         <Link href="/" className="flex items-center gap-3">
@@ -194,9 +194,9 @@ export default function Navbar() {
 
           <div>
             <div className="fleet-logo-title text-xl font-black leading-none tracking-tight">
-              Fleet<span className="text-cyan-400">Arabia</span>
+              Fleet<span className="text-[#5eead4]">Arabia</span>
             </div>
-            <div className="fleet-logo-subtitle mt-1 text-[10px] font-medium tracking-wide text-slate-400">
+            <div className="fleet-logo-subtitle mt-1 text-[10px] font-medium tracking-wide text-cyan-50/80">
               Mobility Solutions &amp; Cloud ERP
             </div>
           </div>
@@ -208,8 +208,8 @@ export default function Navbar() {
         >
           {nav.map((item) => {
             const active = isActive(pathname, item);
-            const linkClass = `inline-flex items-center gap-1.5 border-b-2 py-2 transition hover:text-cyan-300 ${
-              active ? "border-cyan-400 text-white" : "border-transparent text-slate-200"
+            const linkClass = `inline-flex items-center gap-1.5 border-b-2 py-2 transition hover:text-[#5eead4] ${
+              active ? "border-[#5eead4] text-white" : "border-transparent text-slate-200"
             }`;
 
             if (!item.children && !item.groups) {
@@ -249,7 +249,7 @@ export default function Navbar() {
                 </button>
 
                 {expanded && item.children && (
-                  <ul className="absolute left-0 top-full w-60 rounded-b-xl border border-white/10 bg-[#041124] p-2 shadow-2xl shadow-black/40">
+                  <ul className="absolute left-0 top-full w-60 rounded-b-xl border border-white/10 bg-[#043f3e] p-2 shadow-2xl shadow-black/40">
                     {item.children.map((child) => (
                       <li key={child.href}>{menuLink(child, "px-3 py-2.5 text-sm", closeMenu)}</li>
                     ))}
@@ -257,7 +257,7 @@ export default function Navbar() {
                 )}
 
                 {expanded && item.groups && (
-                  <div className="absolute left-1/2 top-full w-[min(54rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-b-2xl border border-white/10 bg-[#041124] shadow-2xl shadow-black/40">
+                  <div className="absolute left-1/2 top-full w-[min(54rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-b-2xl border border-white/10 bg-[#043f3e] shadow-2xl shadow-black/40">
                     <div className="grid grid-cols-3 gap-x-4 gap-y-5 px-5 pb-5 pt-5">
                       {item.groups.map((group) => (
                         <div key={group.title}>
@@ -318,7 +318,7 @@ export default function Navbar() {
         <nav
           id="fleet-mobile-menu"
           aria-label="Main"
-          className="max-h-[calc(100dvh-70px)] overflow-y-auto overscroll-contain border-t border-white/10 bg-[#041124] px-4 py-3 sm:px-6 lg:hidden"
+          className="max-h-[calc(100dvh-70px)] overflow-y-auto overscroll-contain border-t border-white/10 bg-[#043f3e] px-4 py-3 sm:px-6 lg:hidden"
         >
           <ul>
             {nav.map((item) => {

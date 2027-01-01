@@ -27,6 +27,11 @@ const trustPoints = [
   "A reply from our team, usually within one working day",
 ];
 
+// Screen readers already hear "required" from the field itself.
+function Required() {
+  return <span aria-hidden="true" className="ml-0.5 text-red-700">*</span>;
+}
+
 type Status = "idle" | "submitting" | "success" | "error";
 
 export default function ContactForm() {
@@ -153,9 +158,14 @@ export default function ContactForm() {
             className="absolute left-[-9999px] top-auto h-0 w-0 overflow-hidden"
           />
 
+          <p className="mb-4 text-sm text-slate-600">
+            Fields marked <Required /> are required.
+          </p>
+
           <div className="grid gap-5 sm:grid-cols-2 lg:gap-4">
             <label className="block text-sm font-bold text-slate-700">
               Full Name
+              <Required />
               <input
                 required
                 type="text"
@@ -169,6 +179,7 @@ export default function ContactForm() {
 
             <label className="block text-sm font-bold text-slate-700">
               Company Name
+              <Required />
               <input
                 required
                 type="text"
@@ -182,6 +193,7 @@ export default function ContactForm() {
 
             <label className="block text-sm font-bold text-slate-700">
               Email
+              <Required />
               <input
                 required
                 type="email"
@@ -194,7 +206,7 @@ export default function ContactForm() {
             </label>
 
             <label className="block text-sm font-bold text-slate-700">
-              Phone
+              Phone <span className="font-normal text-slate-600">(optional)</span>
               <input
                 type="tel"
                 maxLength={40}
@@ -223,6 +235,7 @@ export default function ContactForm() {
 
           <label className="mt-5 block text-sm font-bold text-slate-700 lg:mt-4">
             Message
+            <Required />
             <textarea
               required
               rows={3}

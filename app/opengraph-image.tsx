@@ -16,7 +16,7 @@ export default function Image() {
           alignItems: "flex-start",
           justifyContent: "center",
           padding: "80px",
-          backgroundImage: "linear-gradient(135deg, #087674 0%, #041124 100%)",
+          backgroundImage: "linear-gradient(135deg, #087674 0%, #043f3e 100%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -24,8 +24,8 @@ export default function Image() {
           <svg width="84" height="84" viewBox="0 0 40 40">
             <defs>
               <linearGradient id="og-logo-gradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#22d3ee" />
-                <stop offset="100%" stopColor="#2563eb" />
+                <stop offset="0%" stopColor="#14b8a6" />
+                <stop offset="100%" stopColor="#087674" />
               </linearGradient>
             </defs>
             <rect width="40" height="40" rx="12" fill="url(#og-logo-gradient)" />
@@ -35,7 +35,7 @@ export default function Image() {
           </svg>
           <div style={{ display: "flex", fontSize: 58, fontWeight: 800, color: "white" }}>
             <span>Fleet</span>
-            <span style={{ color: "#22d3ee" }}>Arabia</span>
+            <span style={{ color: "#5eead4" }}>Arabia</span>
           </div>
         </div>
 

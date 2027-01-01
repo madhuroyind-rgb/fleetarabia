@@ -51,6 +51,8 @@ type Section = {
   screens?: Screen[];
   // A picture under the text of a "split" section, with a caption.
   picture?: Screen;
+  // A cut-out picture of a phone (transparent, with its shadow) beside a "split" section, with the text on the left.
+  phone?: { src: StaticImageData; alt: string };
 };
 
 type Cta = { label: string; href: string };
@@ -233,6 +235,28 @@ function columnsFor(count: number) {
 function PageSection({ section, background }: { section: Section; background: string }) {
   const look = section.look ?? (section.items.every((item) => item.href) ? "cards" : "plain");
   const beside = look === "split" || look === "faq";
+
+  if (section.phone) {
+    return (
+      <section id={sectionId(section)} className={`scroll-mt-[70px] lg:scroll-mt-[78px] ${SECTION} ${background}`}>
+        <div className={`grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 ${WRAP}`}>
+          <div>
+            <h2 className={H2}>{section.title}</h2>
+            {section.text && <p className="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-slate-600 md:text-lg">{section.text}</p>}
+            <div className="mt-6">
+              <Items section={section} look={look} />
+            </div>
+          </div>
+          <Image
+            src={section.phone.src}
+            alt={section.phone.alt}
+            sizes="(min-width: 1024px) 368px, 320px"
+            className="mx-auto h-auto w-80 lg:-my-4 lg:w-[23rem]"
+          />
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id={sectionId(section)} className={`scroll-mt-[70px] lg:scroll-mt-[78px] ${SECTION} ${background}`}>

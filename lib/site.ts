@@ -21,7 +21,7 @@ export const SITE_ROUTES = [
   { path: "/solutions/finance-accounting", label: "Finance & Accounting", updated: "2026-12-16" },
   { path: "/solutions/crm-sales", label: "CRM & Sales", updated: "2026-12-24" },
   { path: "/solutions/procurement-inventory", label: "Procurement & Inventory", updated: "2026-12-24" },
-  { path: "/solutions/hr-payroll", label: "HR & Payroll", updated: "2026-12-16" },
+  { path: "/solutions/hr-payroll", label: "HR & Payroll", updated: "2027-01-01" },
   { path: "/solutions/employee-self-service", label: "Employee & Manager Self-Service", updated: "2026-12-16" },
   { path: "/solutions/portals-mobile-apps", label: "Portals & Mobile Apps", updated: "2026-12-30" },
   { path: "/solutions/car-sales", label: "Car Sales", updated: "2026-12-24" },

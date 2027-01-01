@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import hrPayroll from "@/app/_photos/hr-payroll.jpg";
+import selfServicePhone from "@/app/_photos/self-service-phone.webp";
 import EnterprisePage from "@/components/EnterprisePage";
 import { breadcrumbJsonLd, pageOpenGraph, webPageJsonLd } from "@/lib/seo";
 import {
@@ -103,6 +104,18 @@ export default function HrPayrollPage() {
               { icon: HandCoins, title: "Loans and advances", text: "Request, approval, monthly deductions and the amount that is left. A deduction can be held for a month." },
               { icon: Landmark, title: "WPS salary file", text: "Prepares the file for the UAE Wages Protection System, and lists the employees who cannot be in it and why." },
               { icon: Scale, title: "Gratuity and settlement", text: "Monthly provision for gratuity, leave and tickets, and a final settlement on the last working day." },
+            ],
+          },
+          {
+            id: "on-a-phone",
+            eyebrow: "On a Phone",
+            look: "split",
+            title: "HR for people who do not sit at a desk",
+            text: "Drivers, technicians and counter staff use self-service from a phone, and the approved request goes straight to HR and payroll.",
+            phone: { src: selfServicePhone, alt: "The FleetArabia self-service home screen on a phone, with leave, attendance, expenses and payslips" },
+            items: [
+              { icon: Clock, title: "Employees", text: "Clock in with the location, ask for leave, and open a payslip." },
+              { icon: UserCheck, title: "Managers", text: "Approve or reject the requests of the team while you are out.", href: "/solutions/employee-self-service", linkLabel: "Self-Service" },
             ],
           },
           {

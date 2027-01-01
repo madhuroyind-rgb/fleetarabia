@@ -142,7 +142,7 @@ export default function Home() {
 function Hero() {
   return (
     <section className="@container bg-[#065f5e] text-white">
-      <div className="grid lg:grid-cols-[1.45fr_0.55fr]">
+      <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
         <div className={`px-5 pb-8 pt-8 sm:px-6 lg:flex lg:flex-col lg:justify-center lg:py-12 lg:pr-12 ${HERO_TEXT_LEFT}`}>
           <h1 className="max-w-4xl text-[1.75rem] font-extrabold leading-[1.15] tracking-tight sm:text-[2.25rem] xl:text-[2.625rem]">
             One mobility platform and cloud ERP for rental, leasing and fleet businesses in the UAE and the GCC
@@ -168,15 +168,15 @@ function Hero() {
             </Link>
           </div>
         </div>
-        <div className="relative h-44 sm:h-64 lg:h-auto lg:min-h-[24rem]">
+        {/* The whole picture, never cropped: it shows a laptop, a tablet and a phone side by side. */}
+        <div className="lg:flex lg:items-center lg:py-10 lg:pr-6">
           <Image
             src={fleetOverview}
             alt="FleetArabia on a laptop, tablet and phone: fleet overview, vehicle inspection and today's jobs"
-            fill
             preload
             placeholder="blur"
-            sizes="(min-width: 1024px) 28vw, 100vw"
-            className="object-cover object-[9%_50%]"
+            sizes="(min-width: 1024px) 47vw, 100vw"
+            className="h-auto w-full lg:max-w-[56rem] lg:rounded-2xl"
           />
         </div>
       </div>
@@ -205,7 +205,7 @@ function Modules() {
                   className="group flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-[#087674] hover:shadow-lg hover:shadow-slate-900/5"
                 >
                   {item.photo && (
-                    <div className="relative h-32 overflow-hidden md:h-44">
+                    <div className="relative aspect-video overflow-hidden">
                       <Image
                         src={item.photo}
                         alt={item.alt ?? ""}

@@ -47,7 +47,7 @@ export default function CarRentalSoftwarePage() {
         description="FleetArabia is a car rental system that runs a rental from the first booking to the final invoice: rental agreements, handover and return inspections, replacement vehicles, Salik and traffic-fine charges, and UAE VAT on every invoice line, in one cloud ERP."
         secondaryCta={{ label: "See the Cloud ERP", href: "/platform" }}
         proofPoints={["Daily & Monthly Rentals", "Salik & Fines Matched", "UAE VAT Invoicing"]}
-        photo={{ src: bookingPlanner, alt: "FleetArabia booking planner on a laptop and a vehicle inspection on a tablet" }}
+        photo={{ src: bookingPlanner, alt: "FleetArabia booking planner on a laptop and a vehicle inspection on a tablet", full: true }}
         visual={{
           kind: "flow",
           caption: "One rental, one record",

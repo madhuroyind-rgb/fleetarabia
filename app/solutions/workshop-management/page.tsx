@@ -52,7 +52,7 @@ export default function WorkshopManagementPage() {
         description="For fleets that service their own vehicles: one workflow from the service booking to the vehicle's release, with receipt, inspection, estimate, approval, job card, bays, technicians, parts, labor and a quality check with road test in between."
         secondaryCta={{ label: "See the Cloud ERP", href: "/platform" }}
         proofPoints={["Booking to Release", "Parts & Labor Costing", "Quality Check & Road Test"]}
-        photo={{ src: workshopDesk, alt: "A workshop employee using FleetArabia on a laptop, with cars on lifts behind", position: "object-[62%_50%]" }}
+        photo={{ src: workshopDesk, alt: "A workshop employee using FleetArabia on a laptop, with cars on lifts behind", full: true }}
         visual={{
           kind: "flow",
           caption: "One workshop visit",

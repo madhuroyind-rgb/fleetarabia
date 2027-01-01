@@ -54,7 +54,7 @@ export default function HrPayrollPage() {
         description="Keep employees, documents, leave, attendance and payroll in one system. Salaries are worked out from approved records, the WPS salary file is prepared for your bank, and the entry goes to the ledger."
         secondaryCta={{ label: "Employee Self-Service", href: "/solutions/employee-self-service" }}
         proofPoints={["UAE Gratuity Rules", "WPS Salary File", "Posts to the Ledger"]}
-        photo={{ src: hrPayroll, alt: "FleetArabia HR and payroll on a laptop, and employee self-service on a phone", position: "object-[45%_50%]" }}
+        photo={{ src: hrPayroll, alt: "FleetArabia HR and payroll on a laptop, and employee self-service on a phone", full: true }}
         visual={{
           kind: "flow",
           caption: "One pay month",

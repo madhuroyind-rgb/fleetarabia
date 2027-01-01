@@ -49,7 +49,7 @@ export default function FleetManagementPage() {
         description="Keep one register of your vehicles and your drivers, with their documents and expiry dates. Move vehicles between branches, import fuel-card statements, and follow accidents from the police report to settlement, in the same cloud ERP as your contracts and finance."
         secondaryCta={{ label: "See the Cloud ERP", href: "/platform" }}
         proofPoints={["Vehicle Register", "Driver Documents & Expiry", "Fuel-Card Statements"]}
-        photo={{ src: fleetOverview, alt: "FleetArabia on a laptop, tablet and phone: fleet overview, vehicle inspection and today's jobs", position: "object-[30%_50%]" }}
+        photo={{ src: fleetOverview, alt: "FleetArabia on a laptop, tablet and phone: fleet overview, vehicle inspection and today's jobs", full: true }}
         visual={{
           kind: "flow",
           caption: "One register, many records",

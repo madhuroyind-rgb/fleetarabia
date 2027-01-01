@@ -66,7 +66,8 @@ type EnterprisePageProps = {
   // The hero's right-hand panel, specific to the page (see HeroVisual.tsx).
   visual: HeroVisualSpec;
   // A photo in place of the panel. A "flow" panel then becomes a row of steps under the hero.
-  photo?: { src: StaticImageData; alt: string; position?: string };
+  // full: show the whole picture, never cropped (for pictures of our screens). Otherwise it fills the panel.
+  photo?: { src: StaticImageData; alt: string; full?: boolean };
   sections: Section[];
   finalCtaTitle?: string;
   finalCtaText?: string;
@@ -142,7 +143,18 @@ export default function EnterprisePage({
             </ul>
           </div>
 
-          {photo ? (
+          {photo?.full ? (
+            <div className="lg:flex lg:items-center lg:py-10 lg:pr-6">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                preload
+                placeholder="blur"
+                sizes="(min-width: 1024px) 47vw, 100vw"
+                className="h-auto w-full lg:max-w-[56rem] lg:rounded-2xl"
+              />
+            </div>
+          ) : photo ? (
             <div className="relative h-52 sm:h-80 lg:h-auto lg:min-h-[28rem]">
               <Image
                 src={photo.src}
@@ -151,7 +163,7 @@ export default function EnterprisePage({
                 preload
                 placeholder="blur"
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className={`object-cover ${photo.position ?? ""}`}
+                className="object-cover"
               />
             </div>
           ) : (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import EnterprisePage from "@/components/EnterprisePage";
+import chauffeurBooking from "@/app/_photos/chauffeur-booking.jpg";
 import trips from "@/app/_photos/app/trips.jpg";
 import tripAssign from "@/app/_photos/app/trip-assign.jpg";
 import driverAttendance from "@/app/_photos/app/driver-attendance.jpg";
@@ -28,6 +29,7 @@ import {
 // NOT claimed: airport transfers, flight tracking, a passenger or parent
 // app, staff transport as a feature, route optimisation, live trip tracking or GPS, student
 // tracking or RFID attendance.
+// The hero picture shows a booking on a phone: the owner chose it (2027-01-01). The text still does not claim a passenger app.
 const PATH = "/solutions/chauffeur-transport";
 const TITLE = "Chauffeur & Limousine Management Software | FleetArabia";
 const DESCRIPTION =
@@ -52,6 +54,7 @@ export default function ChauffeurTransportPage() {
         description="The Transport module takes a job from the first inquiry to the invoice: quotation, booking, dispatch to a driver and vehicle, the trip itself, and billing per trip, hour, day, kilometer or passenger. A single limousine ride and a monthly contract with a driver use the same steps."
         secondaryCta={{ label: "See the Cloud ERP", href: "/platform" }}
         proofPoints={["Inquiry to Invoice", "Dispatch Board", "Trips in the Driver App"]}
+        photo={{ src: chauffeurBooking, alt: "A chauffeur booking on a phone, in front of a black car", full: true }}
         visual={{
           kind: "flow",
           caption: "One transport job",

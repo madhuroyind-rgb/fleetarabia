@@ -40,6 +40,7 @@ export const SITE_ROUTES = [
   { path: "/resources/fleet-digital-transformation-guide", label: "Moving Off Spreadsheets", updated: "2026-12-16" },
   { path: "/resources/erp-integration-checklist", label: "ERP Selection Checklist", updated: "2026-12-16" },
   { path: "/careers", label: "Careers", updated: "2026-12-30" },
+  { path: "/investors", label: "Investors", updated: "2027-01-01" },
   { path: "/contact", label: "Contact", updated: "2026-12-30" },
   { path: "/sitemap", label: "Sitemap", updated: "2026-12-21" },
   { path: "/privacy", label: "Privacy Policy", updated: "2026-12-30" },

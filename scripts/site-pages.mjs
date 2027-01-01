@@ -22,4 +22,4 @@ export const PAGES = ["/", "/platform", "/solutions", ...SOLUTION_PAGES, "/indus
   "/resources/recover-salik-tolls-from-rental-customers",
   "/resources/traffic-fines-on-rental-cars-uae", "/resources/uae-vat-car-rental-lease-invoices",
   "/resources/vehicle-handover-inspection-checklist", "/resources/erp-integration-checklist",
-  "/resources/fleet-digital-transformation-guide", "/careers", "/contact", "/sitemap", "/privacy", "/terms"];
+  "/resources/fleet-digital-transformation-guide", "/careers", "/investors", "/contact", "/sitemap", "/privacy", "/terms"];

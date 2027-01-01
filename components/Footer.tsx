@@ -54,6 +54,7 @@ const columns: { title: string; items: FooterLink[] }[] = [
       { label: "Pricing", href: "/pricing" },
       { label: "Resources", href: "/resources" },
       { label: "Careers", href: "/careers" },
+      { label: "Investors", href: "/investors" },
       { label: "Contact", href: "/contact#demo-form" },
     ],
   },

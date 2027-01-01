@@ -91,6 +91,7 @@ const nav: NavItem[] = [
       { label: "Services", href: "/services" },
       { label: "Pricing", href: "/pricing" },
       { label: "Careers", href: "/careers" },
+      { label: "Investors", href: "/investors" },
       { label: "Contact", href: "/contact" },
     ],
   },
